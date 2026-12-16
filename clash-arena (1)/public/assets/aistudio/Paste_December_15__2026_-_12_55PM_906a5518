@@ -1,0 +1,980 @@
+# MASTER GAME DEVELOPMENT PROMPT — CLASH ARENA
+## Build a Complete Interactive 3D Fighting Game + Playable Worlds + Physics + Mobile Controls + Optional XR/Genie Modules
+
+Act as a senior game developer, Three.js specialist, gameplay programmer, 3D environment artist, character designer, UI/UX designer, sound designer, and technical architect.
+
+Create a complete, polished, playable browser-based 3D fighting game named **CLASH ARENA**.
+
+This is a fresh project. Do not make a static demo, landing page, UI-only prototype, or non-interactive 3D showcase. Build an actual playable game with real-time movement, physics, combat interactions, collision detection, character animations, responsive controls, arenas, sound effects, and working game states.
+
+The game should feel like a small, polished 3D arcade fighting game that can run on desktop and mobile browsers.
+
+---
+
+# 1. CORE DEVELOPMENT DIRECTION
+
+Build the primary game using:
+
+- Three.js for real-time 3D rendering and scenes.
+- JavaScript or TypeScript for game logic.
+- React for UI and menus if the project environment supports it.
+- A suitable physics engine such as Rapier for character movement, collision detection, and environmental physics.
+- CSS for responsive menus, HUD, buttons, and mobile controls.
+- Web Audio API for sound effects and audio management.
+- Animation system using procedural animation, skeletal animation, or a suitable animation library.
+
+### Important development requirements
+
+1. Create a real 3D game world, not a collection of flat images.
+2. Use actual 3D character models or well-constructed procedural 3D characters.
+3. Use real-time lighting, shadows, materials, textures, and environmental details.
+4. Implement working character controls and game physics.
+5. Implement actual hit detection and damage calculations.
+6. Make every menu button and game control functional.
+7. Optimize the game for Android, iPhone, tablets, and desktop.
+8. Keep the architecture modular so new fighters, arenas, moves, and game modes can be added later.
+9. Do not create fake loading screens, fake multiplayer, fake XR buttons, or non-functional features.
+10. If a feature requires an unavailable external API, SDK, model, or service, explain the dependency and build a working fallback instead of pretending it is integrated.
+
+---
+
+# 2. GAME IDENTITY AND VISUAL STYLE
+
+**Game Name:** CLASH ARENA
+
+**Genre:** 3D Arcade Fighting Game
+
+**Visual Style:** High-quality stylized 3D / cartoon-realistic characters.
+
+**Camera:** 2.5D fighting camera with 3D environments and characters.
+
+**World:** Fully interactive 3D arenas.
+
+### Visual direction
+
+- Characters should be large, clearly visible, and visually distinctive.
+- Use attractive stylized 3D proportions.
+- Characters should have strong shoulders, properly proportioned arms and legs, expressive faces, and recognizable outfits.
+- Avoid tiny characters or overly thin, weak-looking models.
+- Characters must not look like simple cubes, capsules, or primitive placeholders in the final version.
+- Use detailed hair, clothing, shoes, facial expressions, and character-specific accessories.
+- Use cinematic lighting and soft shadows.
+- Add atmospheric effects where appropriate.
+- Keep the game colorful, polished, and visually consistent.
+
+### Camera requirements
+
+- Keep both fighters visible during combat.
+- Dynamically adjust camera distance based on the distance between fighters.
+- Prevent characters from disappearing outside the camera frame.
+- Add subtle camera shake during strong special moves.
+- Add cinematic camera effects for special attacks and victory moments without making gameplay confusing.
+- Provide a camera reset option.
+
+---
+
+# 3. THE EIGHT PLAYABLE FIGHTERS
+
+Create exactly these eight playable characters.
+
+Preserve the spelling of every name exactly as written.
+
+1. DARSHIL
+2. SMRT
+3. DRSHTI
+4. GNJN
+5. DU-SANT
+6. C-YAN
+7. CHO-2
+8. MNOJ
+
+Do not rename, merge, remove, or duplicate any character.
+
+Each character must have:
+
+- Unique 3D appearance.
+- Unique face and hairstyle.
+- Unique outfit and color palette.
+- Different body proportions and personality.
+- Unique idle animation.
+- Unique walking and running animation.
+- Unique jump and landing animation.
+- Unique punch and kick animations.
+- Unique blocking and hit-reaction animations.
+- Unique special attack.
+- Unique special attack visual effects.
+- Unique victory and defeat animation.
+- A distinct voice identity.
+- Original Hindi/Hinglish dialogue.
+
+### Character size and proportions
+
+Make characters visually large and powerful enough to occupy a meaningful portion of the screen.
+
+Do not simply scale up a small primitive model. Improve the actual character proportions, anatomy, clothing, and animation.
+
+DARSHIL should be the tallest and most physically powerful-looking character.
+
+### Character gender and voice
+
+- DARSHIL and SMRT: Male character design and natural male Hindi voice.
+- DRSHTI and GNJN: Female character design and natural female Hindi voice.
+- DU-SANT, C-YAN, CHO-2, and MNOJ: Design their gender and personality appropriately. Their voice must match the final character design.
+- Never assign a male voice to DRSHTI or GNJN.
+- Do not use the same voice for every character.
+- Avoid robotic text-to-speech delivery.
+
+---
+
+# 4. CHARACTER COMBAT AND SPECIAL ATTACKS
+
+Each character must have a unique fighting style.
+
+### DARSHIL
+
+- Role: Main powerful fighter.
+- Appearance: Tallest, strongest-looking character.
+- Fighting style: Heavy punches, powerful kicks, aggressive movement.
+- Special move: DARSHIL DESTRUCTION.
+- Special damage: 60% of opponent's maximum health.
+- Dialogue:
+  "Mera naam hai Darshil aur main hoon tumhara papa. Mujhse takkar mat lena, meri jaan!"
+
+### SMRT
+
+- Role: Fast and confident fighter.
+- Fighting style: Quick punches, fast kicks, counterattacks.
+- Special move: SMRT POWER STRIKE.
+- Special damage: 40% of opponent's maximum health.
+- Dialogue:
+  "Aaj tak zindagi mein bas ek hi cheez se haara hoon, woh hai NEET. Tere ko to peet doonga."
+
+### DRSHTI
+
+- Role: Skilled female fighter.
+- Fighting style: Fast movement, agile kicks, quick combos.
+- Special move: DRSHTI STORM.
+- Special damage: 40% of opponent's maximum health.
+- Dialogue:
+  "Mujhe kamzor samajhne ki galti mat karna! Mera har vaar tumhe yaad rahega!"
+
+### GNJN
+
+- Role: Strategic female fighter.
+- Fighting style: Balanced attacks, evasive movement, special counterattacks.
+- Special move: GNJN SHADOW IMPACT.
+- Special damage: 40% of opponent's maximum health.
+- Dialogue:
+  "Khel abhi shuru hua hai! Meri asli taqat dekhna baaki hai!"
+
+### DU-SANT
+
+- Role: Create a distinctive personality and fighting style.
+- Special move: Invent an original, memorable move name.
+- Special damage: 40% of opponent's maximum health.
+- Create original Hindi/Hinglish dialogue.
+
+### C-YAN
+
+- Role: Create a distinctive personality and fighting style.
+- Special move: Invent an original, memorable move name.
+- Special damage: 40% of opponent's maximum health.
+- Create original Hindi/Hinglish dialogue.
+
+### CHO-2
+
+- Role: Create a distinctive personality and fighting style.
+- Special move: Invent an original, memorable move name.
+- Special damage: 40% of opponent's maximum health.
+- Create original Hindi/Hinglish dialogue.
+
+### MNOJ
+
+- Role: Create a distinctive personality and fighting style.
+- Special move: Invent an original, memorable move name.
+- Special damage: 40% of opponent's maximum health.
+- Create original Hindi/Hinglish dialogue.
+
+### Special attack rules
+
+- DARSHIL special attack deals exactly 60% of opponent's maximum health.
+- Every other character's special attack deals exactly 40% of opponent's maximum health.
+- Damage must be calculated from the opponent's maximum health, not current health.
+- Special attacks require a full special meter.
+- Special meter should recharge through successful gameplay actions.
+- Add a visible cooldown or meter indicator.
+- Prevent repeated special attacks while the meter is unavailable.
+- Special attacks must have a clear animation, sound effect, visual effect, hit detection, and opponent reaction.
+- Make the special attack powerful but not excessively long.
+- Keep all combat effects stylized and non-graphic.
+
+---
+
+# 5. CHARACTER ANIMATION AND PHYSICS
+
+This is one of the most important parts of the game.
+
+Characters must not look stiff, robotic, or like sliding statues.
+
+### Required animations
+
+- Idle
+- Walk
+- Run
+- Jump
+- Landing
+- Crouch
+- Block
+- Punch
+- Kick
+- Combo
+- Special attack
+- Hit reaction
+- Knockback
+- Recovery
+- Victory
+- Defeat
+
+### Animation details
+
+**Punch:**
+- Arm should extend properly.
+- Shoulder and torso should rotate.
+- Body weight should transfer toward the attack.
+- Arm should return naturally.
+
+**Kick:**
+- Leg should lift and extend.
+- Hip and torso should rotate.
+- The character should regain balance after the kick.
+
+**Jump:**
+- Character should bend slightly before takeoff.
+- Character should move upward naturally.
+- Landing should include a small recovery animation.
+
+**Hit reaction:**
+- Opponent should visibly react.
+- Apply controlled knockback.
+- Return the character to a valid combat state.
+
+### Physics requirements
+
+- Use collision detection between fighters.
+- Prevent fighters from passing through each other.
+- Prevent characters from falling through the ground.
+- Use arena boundaries.
+- Add proper gravity and jump physics.
+- Add attack hitboxes with appropriate active frames.
+- Apply damage only when an attack actually connects.
+- Avoid repeated damage from a single attack animation.
+- Add a short hit-stun and recovery period.
+- Keep movement responsive and consistent.
+
+Do not use random damage or fake collision detection.
+
+---
+
+# 6. SMART SOCIAL-MEDIA-INSPIRED CHARACTER DIALOGUES
+
+Research modern Indian social media communication before creating the dialogue system.
+
+Study the general style of:
+
+- Instagram Reels humour.
+- YouTube Shorts dialogue formats.
+- Indian meme culture.
+- Natural Hinglish conversations.
+- Short reaction dialogues.
+- Funny comebacks.
+- Confident one-liners.
+- Playful roasting.
+- Unexpected punchlines.
+- College and everyday-life humour.
+- Gaming and internet culture.
+
+Use current trends as inspiration, but do not copy copyrighted movie dialogues, songs, creators' original catchphrases, or viral audio word-for-word.
+
+The dialogues must feel original, natural, funny, memorable, and suitable for an Indian audience.
+
+### Dialogue writing rules
+
+1. Use natural Roman Hindi/Hinglish as the default.
+2. Keep most dialogues short, approximately 3–12 seconds.
+3. Avoid overly formal textbook Hindi.
+4. Avoid forcing slang into every sentence.
+5. Give each fighter a different humour style and personality.
+6. Make dialogues suitable for short-form social-media clips.
+7. Add occasional clever references to everyday situations, college life, exams, internet culture, and gaming.
+8. Do not make every character speak in the same style.
+9. Avoid repetitive or meaningless dialogue.
+10. Keep the humour playful rather than abusive or hateful.
+
+### Dialogue personality examples
+
+- DARSHIL: Confident, dramatic, powerful, slightly funny.
+- SMRT: Fast, witty, sarcastic, college-style humour.
+- DRSHTI: Confident, clever, sharp comebacks.
+- GNJN: Calm, mysterious, witty, strategic.
+- DU-SANT: Give a unique personality.
+- C-YAN: Give a unique personality.
+- CHO-2: Give a unique personality.
+- MNOJ: Give a unique personality.
+
+Create a dialogue library for every character with at least:
+
+- 3 introduction dialogues.
+- 3 opponent reaction dialogues.
+- 3 successful combo dialogues.
+- 3 special attack dialogues.
+- 2 comeback dialogues.
+- 2 victory dialogues.
+- 2 defeat dialogues.
+- 2 funny reaction dialogues.
+
+The dialogue library should contain enough variety to avoid repetition.
+
+### Context-aware dialogue triggers
+
+Do not play dialogue continuously.
+
+Play dialogue only during meaningful events:
+
+- Character introduction.
+- Match start.
+- Successful 2–3 hit combo.
+- Special attack activation.
+- Opponent's successful counterattack.
+- Significant health comeback.
+- Final round.
+- Victory.
+- Defeat.
+
+### Dialogue timing system
+
+- Add an 8–12 second cooldown between normal character dialogues.
+- Never play two character voices simultaneously.
+- Do not repeat the same dialogue consecutively.
+- Use priority rules for special attacks and victory dialogues.
+- Stop or reduce background music while important dialogue plays.
+- Display synchronized subtitles.
+- Show the speaker's name with the subtitle.
+- Allow subtitles to be turned on or off.
+- Allow dialogue volume to be adjusted.
+
+### Audio implementation
+
+Use real playable audio assets or a properly integrated voice-generation service where available.
+
+If voice generation is unavailable, create a clean audio architecture with replaceable audio files and clearly document how to add them.
+
+Do not claim that a character has a voice if the game only displays text.
+
+---
+
+# 7. FOUR INTERACTIVE 3D ARENAS
+
+Create four detailed, visually different arenas.
+
+Each arena should feel like a real 3D location with depth, lighting, background objects, ground details, and interactive environmental elements where practical.
+
+## ARENA 1: DCI COACHING — OUTSIDE FIGHT
+
+Create an outdoor fight arena in front of a coaching institute or school building.
+
+Include:
+
+- Large coaching institute building in the background.
+- Visible entrance gate.
+- Road and footpath.
+- Trees and plants.
+- Street details.
+- Building windows and signage.
+- Proper outdoor daylight and shadows.
+- A clear fighting area in front of the building.
+
+The school/coaching building should remain visible behind the fighters.
+
+## ARENA 2: CAFE SHOWDOWN
+
+Create a modern cafe interior.
+
+Include:
+
+- Cafe counter.
+- Tables and chairs.
+- Warm hanging lights.
+- Large windows.
+- Wall decorations.
+- Coffee machine and menu board.
+- Decorative plants.
+- Realistic cafe floor and materials.
+- Clear combat space in the middle.
+
+Environmental objects may react subtly to impacts if safe and technically practical.
+
+## ARENA 3: SHIV LEHARI STREET FIGHT
+
+Create a lively Indian street outside cafes and food stalls.
+
+Include:
+
+- Street-food counters.
+- Small cafes.
+- Shop signs.
+- Seating areas.
+- Road and footpath.
+- Decorative lights.
+- Food stall details.
+- Buildings and shop windows.
+- Indian street atmosphere.
+
+The fighting area should be outside the shops, with the environment visible behind the characters.
+
+## ARENA 4: BALCHANDPARA — MOHALLA GROUND
+
+Create a detailed Indian residential mohalla/open-ground arena.
+
+The fight takes place in an open residential area between houses and narrow lanes.
+
+Include:
+
+- Indian residential houses.
+- Narrow mohalla lanes.
+- House doors and windows.
+- Balconies.
+- Rooftops.
+- Electric poles and overhead wires.
+- Street lights.
+- Plants and small trees.
+- Walls, gates, and house entrances.
+- Local residential details.
+- Natural Indian neighbourhood atmosphere.
+- A central open ground suitable for fighting.
+
+### Mandatory wall text
+
+One visible house exterior wall must contain this exact readable text:
+
+**DHai Din Ka Jhopara**
+
+Requirements:
+
+- Preserve the exact spelling and capitalization.
+- Put the text on the house wall as part of the 3D environment.
+- Do not put it in the game menu, HUD, loading screen, or subtitle.
+- Make the wall text readable from the normal gameplay camera.
+- Use a texture, decal, or 3D text mesh if necessary.
+
+---
+
+# 8. INTERACTIVE 3D WORLD DESIGN
+
+Make the arenas feel like actual playable worlds rather than static backgrounds.
+
+Implement:
+
+- 3D ground and environment geometry.
+- Realistic depth and perspective.
+- Dynamic lighting.
+- Shadows.
+- Environment-specific ambience.
+- Background animations where useful.
+- Camera movement.
+- Arena boundaries.
+- Character collision with the ground.
+- Interactive environment props where practical.
+- Subtle particle effects.
+- Dust effects during heavy movement.
+- Visual effects during special attacks.
+
+Use optimized geometry, textures, and lighting.
+
+Do not overload the scene with unnecessary objects that reduce mobile performance.
+
+---
+
+# 9. GAME MODES
+
+Create these fully functional game modes.
+
+## Mode 1: PLAYER VS COMPUTER
+
+- Player selects one character.
+- Computer selects an opponent.
+- AI opponent should move, block, attack, jump, and use special attacks.
+- AI difficulty options: Easy, Medium, Hard.
+- AI should not cheat by ignoring collision or cooldown rules.
+
+## Mode 2: PLAYER VS PLAYER
+
+- Two players fight on the same device.
+- Desktop keyboard controls must support both players.
+- On mobile, provide an appropriate two-player control layout only if the screen can support it.
+- Do not advertise online multiplayer unless a real networking system is implemented.
+
+## Mode 3: TOURNAMENT
+
+- All eight fighters participate.
+- Create an eight-character elimination bracket.
+- Show the next opponent.
+- Allow the player to progress through matches.
+- Display the champion at the end.
+
+## Mode 4: TRAINING
+
+- Practice movement, jumping, blocking, punches, kicks, combos, and special moves.
+- Add a training dummy or practice opponent.
+- Display damage and combo information.
+- Allow the player to reset the training session.
+
+---
+
+# 10. DESKTOP CONTROLS
+
+### Player 1
+
+- A: Move left.
+- D: Move right.
+- W: Jump.
+- S: Crouch.
+- J: Punch.
+- K: Kick.
+- L: Block.
+- U: Special attack.
+
+### Player 2
+
+- Left Arrow: Move left.
+- Right Arrow: Move right.
+- Up Arrow: Jump.
+- Down Arrow: Crouch.
+- 1: Punch.
+- 2: Kick.
+- 3: Block.
+- 4: Special attack.
+
+Controls must respond immediately and should not conflict with browser shortcuts unnecessarily.
+
+Add a control settings screen.
+
+---
+
+# 11. MOBILE CONTROLS — VERY IMPORTANT
+
+The game must be comfortable to play on Android and iPhone.
+
+Do not simply shrink the desktop interface.
+
+Create a dedicated mobile control layout.
+
+### Mobile layout
+
+- Prefer landscape orientation.
+- Show a friendly rotate-device suggestion when the player opens the game in portrait mode.
+- Do not permanently block gameplay if orientation locking is unsupported.
+- Left side: virtual joystick or directional pad.
+- Right side: large attack buttons.
+- P: Punch.
+- K: Kick.
+- B: Block.
+- S: Special attack.
+- Include jump and crouch controls in the left-side control area.
+
+### Mobile usability
+
+- Buttons must be large enough for thumbs.
+- Maintain comfortable spacing between buttons.
+- Support simultaneous multi-touch.
+- Prevent accidental page scrolling during gameplay.
+- Prevent unwanted browser zoom during gameplay.
+- Keep health bars and timer away from touch controls.
+- Make buttons responsive with press animations.
+- Add vibration feedback only where supported and appropriate.
+- Provide adjustable control size.
+- Provide a control visibility option.
+- Support Android Chrome and iPhone Safari.
+- Make the interface responsive across common phone screen sizes.
+
+### Mobile performance
+
+- Optimize 3D models and textures.
+- Use efficient shadows and lighting.
+- Avoid unnecessarily high polygon counts.
+- Limit expensive post-processing effects on low-end phones.
+- Provide a graphics quality setting: Low, Medium, High.
+- Maintain smooth gameplay on supported devices.
+
+---
+
+# 12. GAME HUD AND USER INTERFACE
+
+Create a polished fighting-game interface.
+
+### Main menu
+
+- CLASH ARENA logo.
+- Play button.
+- Character Selection.
+- Arena Selection.
+- Game Modes.
+- How to Play.
+- Settings.
+- Credits.
+
+### Character selection
+
+- Show all eight characters.
+- Display each character's name, appearance, special move, and short personality description.
+- Show a character preview.
+- Allow the player to select and confirm a fighter.
+- Clearly indicate locked/unlocked states only if a real unlock system exists.
+
+### Arena selection
+
+- Show all four arena previews.
+- Display the arena name.
+- Allow the player to select an arena.
+
+### In-game HUD
+
+- Player 1 health bar.
+- Player 2 health bar.
+- Character names.
+- Match timer.
+- Round indicator.
+- Special meter.
+- Combo counter.
+- Pause button.
+- Sound and dialogue indicators.
+
+### Match rules
+
+- Default match timer: 60 seconds.
+- Best of 3 rounds.
+- Winner is decided by remaining health when time expires.
+- Display clear round results.
+- Show a victory screen with the winner's character and replay option.
+
+---
+
+# 13. HOW TO PLAY TUTORIAL
+
+Create an interactive tutorial.
+
+Explain:
+
+- Movement.
+- Jump.
+- Crouch.
+- Punch.
+- Kick.
+- Block.
+- Special attack.
+- Health.
+- Special meter.
+- Combo system.
+
+Use simple animations and visual demonstrations.
+
+Provide separate desktop and mobile control instructions.
+
+Allow users to skip the tutorial.
+
+---
+
+# 14. SOUND AND MUSIC
+
+Create a complete audio system.
+
+Include:
+
+- Main menu background music.
+- Arena-specific background music.
+- Punch sound effects.
+- Kick sound effects.
+- Block sound effects.
+- Jump and landing sounds.
+- Special attack sounds.
+- Victory and defeat sounds.
+- Character dialogue audio.
+
+### Music direction
+
+Use original or properly licensed music.
+
+The music should match the arena atmosphere.
+
+- DCI Coaching: energetic, youthful, competitive.
+- Cafe Showdown: stylish, upbeat background music.
+- Shiv Leh ari Street Fight: energetic urban street atmosphere.
+- Balchandpara: lively neighbourhood atmosphere with cinematic fighting-game energy.
+
+Keep dialogue clear and audible above background music.
+
+Add separate volume controls for music, sound effects, and dialogue.
+
+Respect browser autoplay restrictions. Start audio after the user interacts with the game.
+
+---
+
+# 15. THREE.JS PLAYABLE WORLD ARCHITECTURE
+
+The main deliverable must be a working Three.js game.
+
+Use a modular architecture such as:
+
+- GameManager
+- SceneManager
+- RendererManager
+- CameraManager
+- PhysicsManager
+- InputManager
+- CharacterManager
+- CharacterController
+- CombatSystem
+- HitDetectionSystem
+- AnimationManager
+- DialogueManager
+- AudioManager
+- ArenaManager
+- UIManager
+- MobileControls
+- TournamentManager
+- SaveSettingsManager
+
+Use clean reusable code.
+
+Separate character data from character behaviour.
+
+Store character information in configuration files or structured data so additional characters can be added easily.
+
+Use proper state management for:
+
+- Main menu.
+- Character selection.
+- Arena selection.
+- Match loading.
+- Active match.
+- Paused match.
+- Round result.
+- Match result.
+- Tournament progress.
+
+Do not put the entire game in one giant component.
+
+---
+
+# 16. OPTIONAL ADVANCED MODULE: GENIE 4 REAL-TIME VIDEO WORLDS
+
+Investigate whether the current development environment provides an official, accessible Genie 4 API, SDK, or supported integration.
+
+If an actual integration is available:
+
+- Build a separate experimental real-time video-world module.
+- Allow the user to explore or interact with a generated world where supported.
+- Provide clear loading and error states.
+- Keep the core fighting game independent from this module.
+
+If Genie 4 access or integration is not available:
+
+- Do not invent an API.
+- Do not simulate a real Genie 4 connection.
+- Do not display a fake "Genie 4 Connected" status.
+- Keep this feature disabled and clearly label it as an optional future integration.
+- Continue using the Three.js arenas as the actual playable worlds.
+
+The normal CLASH ARENA game must remain fully playable without Genie 4.
+
+---
+
+# 17. OPTIONAL ADVANCED MODULE: XR BLOCKS AND WEBXR
+
+Investigate whether the current environment supports the official XR Blocks tools, SDK, or documentation.
+
+If supported, create a separate XR Blocks-based spatial experience.
+
+Explore:
+
+- Spatial 3D environment.
+- Interactive 3D objects.
+- Spatial placement.
+- Object selection.
+- Basic spatial interactions.
+- XR-compatible user interface.
+- Immersive or AR/VR mode where the device supports it.
+
+If XR Blocks is not directly available, investigate the standard WebXR Device API as a fallback.
+
+### XR safety and usability
+
+- Do not force users into immersive mode.
+- Provide a normal 3D browser mode as the default.
+- Check device and browser support before enabling XR.
+- Provide a clear exit button.
+- Show permission and compatibility messages.
+- Do not claim that XR is working unless a real XR session can be started.
+- Do not break the normal desktop or mobile game when XR is unsupported.
+
+The XR experience should be a separate optional mode, not a requirement for the core fighting game.
+
+---
+
+# 18. PERFORMANCE, ACCESSIBILITY, AND RELIABILITY
+
+- Optimize loading time.
+- Add a real loading progress indicator.
+- Load heavy assets efficiently.
+- Dispose of unused Three.js resources.
+- Avoid memory leaks.
+- Handle browser resize events.
+- Handle tab visibility changes.
+- Pause or reduce game activity when the tab is hidden.
+- Handle audio restrictions.
+- Add fallback graphics settings.
+- Add clear error messages.
+- Save basic settings locally where appropriate.
+- Make all text readable.
+- Use clear button labels.
+- Support keyboard navigation in menus where practical.
+
+The game must not crash if an optional module is unavailable.
+
+---
+
+# 19. DEVELOPMENT AND TESTING REQUIREMENTS
+
+Build the project in phases.
+
+Do not attempt to create every advanced feature in one untested code dump.
+
+### Phase 1 — Core playable game
+
+- Set up the project.
+- Create Three.js scene.
+- Create ground and camera.
+- Create two working characters.
+- Implement movement and jumping.
+- Implement collision and basic attacks.
+- Implement health bars and timer.
+- Verify that the game is actually playable.
+
+### Phase 2 — Full character system
+
+- Add all eight fighters.
+- Add unique character appearances.
+- Add special attacks.
+- Add animations.
+- Add character selection.
+- Verify damage calculations.
+
+### Phase 3 — Arenas and world details
+
+- Add all four arenas.
+- Add lighting and environment details.
+- Add arena selection.
+- Verify the exact Balchandpara wall text.
+
+### Phase 4 — Game modes and AI
+
+- Add Player vs Computer.
+- Add Player vs Player.
+- Add Tournament.
+- Add Training.
+- Test AI behaviour.
+
+### Phase 5 — Dialogue and audio
+
+- Add the dialogue library.
+- Add contextual dialogue triggers.
+- Add voice assets or a real supported voice-generation integration.
+- Add subtitles and audio settings.
+- Test voice cooldown and priority.
+
+### Phase 6 — Mobile optimization
+
+- Add mobile controls.
+- Test landscape and portrait layouts.
+- Test touch and multi-touch.
+- Optimize performance.
+- Test Android and iPhone browser compatibility.
+
+### Phase 7 — Optional XR and Genie modules
+
+- Investigate actual integration availability.
+- Implement only supported features.
+- Keep the main game independent.
+
+### Phase 8 — Final quality testing
+
+Test:
+
+- All eight characters.
+- All four arenas.
+- Every attack.
+- Every special attack.
+- Damage percentages.
+- Collision detection.
+- Character boundaries.
+- AI difficulty.
+- Tournament progression.
+- Mobile controls.
+- Audio and subtitles.
+- Pause and restart.
+- Browser resizing.
+- Performance on lower-end devices.
+
+Fix errors before declaring the game complete.
+
+---
+
+# 20. FINAL ACCEPTANCE CHECKLIST
+
+The project is not complete until these core requirements work:
+
+1. The game opens successfully.
+2. The main menu works.
+3. All eight characters appear in character selection.
+4. All four arenas can be selected.
+5. The player can move, jump, crouch, punch, kick, and block.
+6. Attacks connect through actual hit detection.
+7. Health decreases correctly.
+8. DARSHIL's special attack deals 60% of opponent maximum health.
+9. Every other character's special attack deals 40% of opponent maximum health.
+10. Special meter and cooldown work.
+11. Character animations respond to player actions.
+12. Contextual dialogue does not repeat constantly.
+13. Female characters have female voices.
+14. Subtitles work.
+15. Player vs Computer works.
+16. Player vs Player works on the same device where supported.
+17. Tournament mode works.
+18. Training mode works.
+19. Mobile controls work.
+20. The game is responsive on mobile.
+21. The Balchandpara arena contains the exact wall text "DHai Din Ka Jhopara".
+22. The game runs without requiring Genie 4 or XR support.
+23. Optional XR/Genie modules are clearly identified as real, unavailable, or experimental.
+24. There are no fake buttons or misleading feature claims.
+
+---
+
+# FINAL INSTRUCTION
+
+Prioritize a genuinely playable, polished Three.js fighting game over an impressive-looking but non-functional interface.
+
+Start by creating the project structure and the first working playable version. Then implement the remaining phases systematically.
+
+After each phase:
+
+- Check for build errors.
+- Check browser console errors.
+- Test the actual gameplay.
+- Fix broken controls and interactions.
+- Preserve all completed features while adding new ones.
+
+Do not remove existing requirements to simplify development.
+
+If a requested feature is technically unavailable, explain the limitation and provide the closest honest working alternative.
+
+**The final result should feel like a real, interactive 3D arcade fighting game — not a static website or a visual mockup.**
