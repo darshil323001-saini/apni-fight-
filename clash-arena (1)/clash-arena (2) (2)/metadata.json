@@ -1,0 +1,8 @@
+{
+  "name": "CLASH ARENA",
+  "description": "An interactive 3D arcade fighting game with 8 unique Indian street & campus fighters, 4 detailed 3D arenas, Rapier physics, Hinglish contextual dialogues, mobile multi-touch controls, and optional WebXR / Genie 4 Playable Worlds modules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
