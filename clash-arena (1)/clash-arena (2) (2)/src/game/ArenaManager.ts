@@ -132,6 +132,9 @@ export class ArenaManager {
     }
 
     this.buildAmbientMotes(arenaId, quality);
+    if (quality !== 'low') {
+      this.buildVolumetricLightBeams(arenaId);
+    }
   }
 
   triggerCrowdCheer(intensity = 0.8): void {
@@ -597,7 +600,7 @@ export class ArenaManager {
 
   private addSkyDome(topHex: string, bottomHex: string): void {
     const canvas = document.createElement('canvas');
-    canvas.width = 16;
+    canvas.width = 512;
     canvas.height = 256;
     const ctx = canvas.getContext('2d')!;
     const grad = ctx.createLinearGradient(0, 0, 0, 256);
@@ -605,7 +608,27 @@ export class ArenaManager {
     grad.addColorStop(0.55, bottomHex);
     grad.addColorStop(1, bottomHex);
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, 16, 256);
+    ctx.fillRect(0, 0, 512, 256);
+
+    // Subtle twilight/night stars if skyTop is dark indigo
+    const isNight = topHex.startsWith('#1') || topHex.startsWith('#2');
+    if (isNight) {
+      ctx.fillStyle = 'rgba(255,255,255,0.68)';
+      for (let i = 0; i < 60; i++) {
+        ctx.fillRect(Math.random() * 512, Math.random() * 98, 1.8, 1.8);
+      }
+    }
+
+    // Soft atmospheric cloud wisps near upper horizon
+    ctx.fillStyle = isNight ? 'rgba(251, 146, 60, 0.08)' : 'rgba(255, 255, 255, 0.14)';
+    for (let i = 0; i < 24; i++) {
+      const cx = (i / 24) * 512 + (Math.random() - 0.5) * 32;
+      const cy = 62 + Math.random() * 68;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 34 + Math.random() * 38, 10 + Math.random() * 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
     const skyTex = this.trackTex(new THREE.CanvasTexture(canvas));
     skyTex.colorSpace = THREE.SRGBColorSpace;
 
@@ -620,6 +643,38 @@ export class ArenaManager {
       ),
     );
     this.container.add(sky);
+  }
+
+  private buildVolumetricLightBeams(arenaId: ArenaId): void {
+    const beamColor =
+      arenaId === 'SHIV_LEHARI'
+        ? 0xfb923c
+        : arenaId === 'ROYAL_COLOSSEUM'
+          ? 0xfde047
+          : arenaId === 'CAFE_SHOWDOWN'
+            ? 0xfbbf24
+            : 0xfff3d6;
+
+    const beamGeo = this.trackGeo(
+      new THREE.CylinderGeometry(0.45, 2.55, 10.2, 16, 1, true),
+    );
+    const beamMat = this.trackMat(
+      new THREE.MeshBasicMaterial({
+        color: beamColor,
+        transparent: true,
+        opacity: arenaId === 'SHIV_LEHARI' ? 0.042 : 0.036,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }),
+    );
+
+    for (const bx of [-3.6, 0, 3.6]) {
+      const beam = new THREE.Mesh(beamGeo, beamMat);
+      beam.position.set(bx, 4.9, -0.4);
+      beam.rotation.z = bx * -0.045;
+      this.container.add(beam);
+    }
   }
 
   private buildTree(x: number, z: number, scale = 1): void {

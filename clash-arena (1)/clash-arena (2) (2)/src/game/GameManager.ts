@@ -153,7 +153,7 @@ export class GameManager extends xb.Script {
 
       rawRenderer.outputColorSpace = THREE.SRGBColorSpace;
       rawRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      rawRenderer.toneMappingExposure = 1.12;
+      rawRenderer.toneMappingExposure = 1.18;
       rawRenderer.shadowMap.type = THREE.PCFSoftShadowMap;
       this.applyGraphicsQuality();
 
@@ -162,6 +162,7 @@ export class GameManager extends xb.Script {
         const pmrem = new THREE.PMREMGenerator(rawRenderer);
         this.envMapTexture = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
         xb.scene.environment = this.envMapTexture;
+        (xb.scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = 1.25;
         pmrem.dispose();
       } catch {
         // Fallback safely if PMREM fails
@@ -180,12 +181,14 @@ export class GameManager extends xb.Script {
     this.stageRoot.add(this.arenaManager.container);
     this.stageRoot.add(this.particleSystem.group);
 
-    // Subtle dedicated hero fighter fill & cool rim light so faces & clothing pop cleanly in every arena
-    const heroFaceFill = new THREE.DirectionalLight(0xfff4e2, 0.72);
-    heroFaceFill.position.set(1.6, 3.8, 5.2);
-    const heroBackRim = new THREE.DirectionalLight(0x93c5fd, 0.65);
-    heroBackRim.position.set(-2.2, 4.2, -4.6);
-    this.stageRoot.add(heroFaceFill, heroBackRim);
+    // Dramatic 3-point hero lighting rig so fighter anatomy, rim edges & arena sheen stand out
+    const heroFaceFill = new THREE.DirectionalLight(0xfff6e5, 0.85);
+    heroFaceFill.position.set(1.8, 3.9, 5.4);
+    const heroBackRim = new THREE.DirectionalLight(0x7dd3fc, 0.82);
+    heroBackRim.position.set(-2.2, 4.4, -4.8);
+    const heroOverheadSpot = new THREE.PointLight(0xfff1d6, 1.45, 16, 1.4);
+    heroOverheadSpot.position.set(0, 5.2, 1.8);
+    this.stageRoot.add(heroFaceFill, heroBackRim, heroOverheadSpot);
 
     this.arenaManager.loadArena(
       this.selectedArena,

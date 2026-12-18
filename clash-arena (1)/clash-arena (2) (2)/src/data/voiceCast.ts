@@ -27,10 +27,10 @@ export const VOICE_CAST: Record<FighterId, CharacterVoiceAssignment> = {
     gender: 'male',
     neuralVoice: 'hi-IN-MadhurNeural',
     voiceDisplayName: 'Boss Baritone Hindi Male (Madhur)',
-    pitch: '-9%',
-    rate: '-5%',
+    pitch: '-3%',
+    rate: '+6%',
     personalityTone:
-      'Deep Indian male baritone with heavy chest resonance, slow dramatic pauses, and commanding boss authority',
+      'Commanding Indian male boss — natural heavy confidence, crisp conversational authority without slow AI drag',
   },
   SMRT: {
     fighterId: 'SMRT',
@@ -39,10 +39,10 @@ export const VOICE_CAST: Record<FighterId, CharacterVoiceAssignment> = {
     gender: 'male',
     neuralVoice: 'hi-IN-MadhurNeural',
     voiceDisplayName: 'Young Energetic Hindi Male (Madhur)',
-    pitch: '+4%',
-    rate: '+7%',
+    pitch: '+3%',
+    rate: '+14%',
     personalityTone:
-      'Young, quick-witted, slightly nerdy Indian male with energetic NEET/Biology comedic timing',
+      'Fast, witty Indian college/NEET student — lively conversational humour',
   },
   DRSHTI: {
     fighterId: 'DRSHTI',
@@ -51,10 +51,10 @@ export const VOICE_CAST: Record<FighterId, CharacterVoiceAssignment> = {
     gender: 'female',
     neuralVoice: 'hi-IN-SwaraNeural',
     voiceDisplayName: 'Crisp Gen-Z Hindi Female (Swara)',
-    pitch: '+5%',
-    rate: '+5%',
+    pitch: '+4%',
+    rate: '+14%',
     personalityTone:
-      'Expressive, crisp young Indian female with sarcastic Gen-Z Hinglish delivery',
+      'Expressive, snappy Gen-Z Indian female with fast sarcastic Hinglish banter',
   },
   GNJN: {
     fighterId: 'GNJN',
@@ -63,10 +63,10 @@ export const VOICE_CAST: Record<FighterId, CharacterVoiceAssignment> = {
     gender: 'female',
     neuralVoice: 'hi-IN-SwaraNeural',
     voiceDisplayName: 'Forceful Hindi Female (Swara)',
-    pitch: '-5%',
-    rate: '+1%',
+    pitch: '-2%',
+    rate: '+11%',
     personalityTone:
-      'Strong medium-low register Indian female, aggressive, confident, and forceful',
+      'Strong, confident Indian female fighter — sharp, punchy attitude',
   },
   'DU-SANT': {
     fighterId: 'DU-SANT',
@@ -75,10 +75,10 @@ export const VOICE_CAST: Record<FighterId, CharacterVoiceAssignment> = {
     gender: 'male',
     neuralVoice: 'hi-IN-MadhurNeural',
     voiceDisplayName: 'Stylish Boastful Hindi Male (Madhur)',
-    pitch: '+3%',
-    rate: '+1%',
+    pitch: '+2%',
+    rate: '+12%',
     personalityTone:
-      'Stylish, overconfident, rich boastful Indian male mixing Hindi-English naturally',
+      'Stylish, cocky rich Indian braggart with fast conversational swagger',
   },
   'C-YAN': {
     fighterId: 'C-YAN',
@@ -87,10 +87,10 @@ export const VOICE_CAST: Record<FighterId, CharacterVoiceAssignment> = {
     gender: 'male',
     neuralVoice: 'hi-IN-MadhurNeural',
     voiceDisplayName: 'Relaxed Foodie Hindi Male (Madhur)',
-    pitch: '-3%',
-    rate: '-7%',
+    pitch: '-2%',
+    rate: '+5%',
     personalityTone:
-      'Relaxed, slightly lazy conversational Indian male who erupts when hungry or disturbed',
+      'Chilled-out everyday friend who speaks naturally until hungry or disturbed',
   },
   'CHO-2': {
     fighterId: 'CHO-2',
@@ -99,10 +99,10 @@ export const VOICE_CAST: Record<FighterId, CharacterVoiceAssignment> = {
     gender: 'male',
     neuralVoice: 'hi-IN-MadhurNeural',
     voiceDisplayName: 'Rough Power Hindi Male (Madhur)',
-    pitch: '-6%',
-    rate: '+4%',
+    pitch: '+1%',
+    rate: '+14%',
     personalityTone:
-      'Deep, rough, fearless Indian male projection with humorous accident-survivor punchlines',
+      'Punchy street-smart survivor with fast, fearless comedic punchlines',
   },
   MNOJ: {
     fighterId: 'MNOJ',
@@ -111,10 +111,10 @@ export const VOICE_CAST: Record<FighterId, CharacterVoiceAssignment> = {
     gender: 'male',
     neuralVoice: 'hi-IN-MadhurNeural',
     voiceDisplayName: 'Rustic Desi Hindi Male (Madhur)',
-    pitch: '-10%',
-    rate: '-5%',
+    pitch: '-4%',
+    rate: '+7%',
     personalityTone:
-      'Deep rustic North Indian male with subtle natural desi flavour and straightforward grit',
+      'Straight-talking North Indian powerhouse — grounded natural tone',
   },
   'BALLU MAMA': {
     fighterId: 'BALLU MAMA',
@@ -123,10 +123,10 @@ export const VOICE_CAST: Record<FighterId, CharacterVoiceAssignment> = {
     gender: 'male',
     neuralVoice: 'hi-IN-MadhurNeural',
     voiceDisplayName: 'Theatrical Uncle Hindi Male (Madhur)',
-    pitch: '-5%',
-    rate: '-1%',
+    pitch: '-2%',
+    rate: '+9%',
     personalityTone:
-      'Mature, warm, slightly husky Indian male with theatrical anime-fan uncle delivery',
+      'Lively, warm anime-loving Indian uncle with expressive theatrical energy',
   },
 };
 

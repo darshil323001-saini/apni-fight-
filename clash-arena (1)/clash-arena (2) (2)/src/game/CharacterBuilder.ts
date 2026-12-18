@@ -566,13 +566,19 @@ function createFaceTexture(config: FighterConfig): THREE.CanvasTexture {
   ctx.fillStyle = skinHex;
   ctx.fillRect(0, 0, 256, 256);
 
-  // Subtle tonal modeling strictly inside the central face oval so outer borders match pure skinMat seamlessly
-  const grad = ctx.createRadialGradient(128, 118, 18, 128, 124, 108);
-  grad.addColorStop(0, 'rgba(255,250,242,0.14)');
-  grad.addColorStop(0.62, 'rgba(255,244,232,0.03)');
-  grad.addColorStop(1, 'rgba(38,16,8,0)');
+  // Subtle tonal modeling strictly inside the central face oval + crisp nose-bridge sheen
+  const grad = ctx.createRadialGradient(128, 114, 16, 128, 124, 108);
+  grad.addColorStop(0, 'rgba(255,252,246,0.2)');
+  grad.addColorStop(0.55, 'rgba(255,244,232,0.05)');
+  grad.addColorStop(1, 'rgba(38,16,8,0.06)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 256, 256);
+
+  const noseHighlight = ctx.createLinearGradient(124, 108, 132, 146);
+  noseHighlight.addColorStop(0, 'rgba(255,250,245,0.24)');
+  noseHighlight.addColorStop(1, 'rgba(255,250,245,0)');
+  ctx.fillStyle = noseHighlight;
+  ctx.fillRect(124, 108, 8, 36);
 
   // Subtle forehead hairline contour
   ctx.fillStyle = hairHex;
@@ -945,7 +951,14 @@ function createOutfitFabricTexture(
     ctx.stroke();
   }
 
-  // Subtle horizontal chest yoke panel & stitched seam
+  // Subtle horizontal chest yoke panel, athletic pec-fold vignette & stitched seam
+  const torsoDepth = ctx.createLinearGradient(0, 0, 0, 256);
+  torsoDepth.addColorStop(0, 'rgba(255,255,255,0.12)');
+  torsoDepth.addColorStop(0.42, 'rgba(255,255,255,0.02)');
+  torsoDepth.addColorStop(1, 'rgba(0,0,0,0.22)');
+  ctx.fillStyle = torsoDepth;
+  ctx.fillRect(0, 0, 256, 256);
+
   ctx.fillStyle = secHex;
   ctx.globalAlpha = 0.24;
   ctx.fillRect(0, 0, 256, 62);

@@ -5,6 +5,12 @@ export class AudioManager {
   private musicGain: GainNode | null = null;
   private sfxGain: GainNode | null = null;
   private dialogueGain: GainNode | null = null;
+  private voiceHighPass: BiquadFilterNode | null = null;
+  private voiceLowShelf: BiquadFilterNode | null = null;
+  private voicePresence: BiquadFilterNode | null = null;
+  private voiceAir: BiquadFilterNode | null = null;
+  private voiceCompressor: DynamicsCompressorNode | null = null;
+  private voiceRoomSend: GainNode | null = null;
   private musicVolume = 0.45;
   private sfxVolume = 0.85;
   private dialogueVolume = 0.95;
@@ -29,6 +35,50 @@ export class AudioManager {
       this.musicGain.connect(this.ctx.destination);
       this.sfxGain.connect(this.ctx.destination);
       this.dialogueGain.connect(this.ctx.destination);
+
+      // Cinematic Web Audio Vocal Mastering Chain:
+      // HighPass(65Hz) -> LowShelf(140Hz) -> Presence(3kHz) -> Air(6.5kHz) -> Compressor -> Dry + Subtle Room Tap
+      this.voiceHighPass = this.ctx.createBiquadFilter();
+      this.voiceHighPass.type = 'highpass';
+      this.voiceHighPass.frequency.value = 65;
+
+      this.voiceLowShelf = this.ctx.createBiquadFilter();
+      this.voiceLowShelf.type = 'lowshelf';
+      this.voiceLowShelf.frequency.value = 140;
+
+      this.voicePresence = this.ctx.createBiquadFilter();
+      this.voicePresence.type = 'peaking';
+      this.voicePresence.frequency.value = 3000;
+      this.voicePresence.Q.value = 1.1;
+
+      this.voiceAir = this.ctx.createBiquadFilter();
+      this.voiceAir.type = 'highshelf';
+      this.voiceAir.frequency.value = 6500;
+
+      this.voiceCompressor = this.ctx.createDynamicsCompressor();
+      this.voiceCompressor.threshold.value = -17;
+      this.voiceCompressor.knee.value = 10;
+      this.voiceCompressor.ratio.value = 4;
+      this.voiceCompressor.attack.value = 0.008;
+      this.voiceCompressor.release.value = 0.18;
+
+      const roomDelay = this.ctx.createDelay(0.1);
+      roomDelay.delayTime.value = 0.028;
+      const roomTone = this.ctx.createBiquadFilter();
+      roomTone.type = 'lowpass';
+      roomTone.frequency.value = 2600;
+      this.voiceRoomSend = this.ctx.createGain();
+      this.voiceRoomSend.gain.value = 0.08;
+
+      this.voiceHighPass.connect(this.voiceLowShelf);
+      this.voiceLowShelf.connect(this.voicePresence);
+      this.voicePresence.connect(this.voiceAir);
+      this.voiceAir.connect(this.voiceCompressor);
+      this.voiceCompressor.connect(this.dialogueGain);
+      this.voiceCompressor.connect(roomDelay);
+      roomDelay.connect(roomTone);
+      roomTone.connect(this.voiceRoomSend);
+      this.voiceRoomSend.connect(this.dialogueGain);
 
       // Pre-allocate 0.4s decaying white noise buffer once (zero runtime GC allocation!)
       const len = Math.floor(this.ctx.sampleRate * 0.4);
@@ -72,6 +122,35 @@ export class AudioManager {
 
   getDialogueGain(): GainNode | null {
     return this.dialogueGain;
+  }
+
+  /**
+   * Configures the Web Audio vocal mastering chain for the active character & emotion,
+   * and returns the input node to route dialogue buffers through cleanly.
+   */
+  configureAndGetVoiceInput(tuning?: {
+    lowShelfGainDb: number;
+    presenceGainDb: number;
+    highShelfGainDb: number;
+    roomMix: number;
+    compressionThresholdDb: number;
+  }): AudioNode | null {
+    if (!this.ctx || !this.voiceHighPass || !this.voiceLowShelf || !this.voicePresence || !this.voiceAir || !this.voiceCompressor || !this.voiceRoomSend) {
+      return this.dialogueGain;
+    }
+    if (tuning) {
+      const now = this.ctx.currentTime;
+      this.voiceLowShelf.gain.setTargetAtTime(tuning.lowShelfGainDb, now, 0.015);
+      this.voicePresence.gain.setTargetAtTime(tuning.presenceGainDb, now, 0.015);
+      this.voiceAir.gain.setTargetAtTime(tuning.highShelfGainDb, now, 0.015);
+      this.voiceCompressor.threshold.setTargetAtTime(tuning.compressionThresholdDb, now, 0.015);
+      this.voiceRoomSend.gain.setTargetAtTime(
+        Math.max(0, Math.min(0.16, tuning.roomMix)),
+        now,
+        0.015,
+      );
+    }
+    return this.voiceHighPass;
   }
 
   setVolumes(music: number, sfx: number, dialogue: number): void {

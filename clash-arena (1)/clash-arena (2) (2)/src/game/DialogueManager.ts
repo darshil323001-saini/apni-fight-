@@ -11,6 +11,10 @@ import {
   isVoiceGenderConsistent,
   type NeuralHindiVoiceId,
 } from '../data/voiceCast.ts';
+import {
+  resolveDialoguePerformance,
+  type DialoguePerformanceProfile,
+} from '../data/voicePerformance.ts';
 import type {
   ActiveSubtitle,
   DialogueCategory,
@@ -91,6 +95,7 @@ export interface AudioDiagnosticRecord {
   assignedVoice: string;
   dialogueId: string;
   category: MappedDialogueCategory;
+  performanceMode?: string;
   triggerReason?: string;
   assetUrl: string | null;
   loadStatus: AudioLoadStatus;
@@ -270,6 +275,7 @@ export class DialogueManager {
       voice: rec.assignedVoice,
       dialogueId: rec.dialogueId,
       category: rec.category,
+      ...(rec.performanceMode ? { performanceMode: rec.performanceMode } : {}),
       ...(rec.triggerReason ? { triggerReason: rec.triggerReason } : {}),
       assetUrl: rec.assetUrl,
       loadStatus: rec.loadStatus,
@@ -657,6 +663,8 @@ export class DialogueManager {
       return;
     }
 
+    const perf = resolveDialoguePerformance(fighter.id, category, triggerReason);
+
     const rec = this.recordDiagnostic({
       seqId,
       timestamp: new Date().toISOString(),
@@ -666,6 +674,7 @@ export class DialogueManager {
       assignedVoice: `${voiceCast.voiceDisplayName} [${voiceCast.neuralVoice}]`,
       dialogueId: entry.dialogueId,
       category,
+      performanceMode: perf.mode,
       triggerReason,
       assetUrl: entry.assetUrl,
       loadStatus: this.rawAudioCache.has(entry.dialogueId) ? 'cache-hit' : 'fetching',
@@ -704,7 +713,7 @@ export class DialogueManager {
 
     rec.loadStatus = rawResult.fromCache ? 'cache-hit' : 'loaded';
 
-    // 4. Primary playback: Web Audio API (consistent across Desktop Chrome, Android Chrome, iOS)
+    // 4. Primary playback: Web Audio API routed through character EQ/compression mastering chain
     const playedViaWebAudio = await this.playWebAudioDialogue(
       entry,
       rawResult.buffer,
@@ -713,6 +722,7 @@ export class DialogueManager {
       isPreview,
       seqId,
       rec,
+      perf,
       followUp,
       triggerReason,
     );
@@ -730,6 +740,7 @@ export class DialogueManager {
       estimatedMs,
       seqId,
       rec,
+      perf,
       followUp,
       triggerReason,
     );
@@ -861,12 +872,13 @@ export class DialogueManager {
     isPreview: boolean,
     seqId: number,
     rec: AudioDiagnosticRecord,
+    perf: DialoguePerformanceProfile,
     followUp?: DialogueFollowUp,
     triggerReason?: string,
   ): Promise<boolean> {
     const ctx = this.audio.getContext();
-    const dialogueGain = this.audio.getDialogueGain();
-    if (!ctx || !dialogueGain) return false;
+    const voiceInput = this.audio.configureAndGetVoiceInput(perf);
+    if (!ctx || !voiceInput) return false;
 
     const running = await this.audio.ensureResumed();
     if (seqId !== this.playSeqId) return true;
@@ -881,10 +893,14 @@ export class DialogueManager {
 
     const src = ctx.createBufferSource();
     src.buffer = buffer;
-    src.connect(dialogueGain);
+    src.playbackRate.value = perf.speedTarget;
+    src.connect(voiceInput);
     this.currentSourceNode = src;
 
-    const realMs = Math.max(400, Math.ceil(buffer.duration * 1000));
+    const realMs = Math.max(
+      400,
+      Math.ceil((buffer.duration / Math.max(0.75, perf.speedTarget)) * 1000),
+    );
     src.onended = () => {
       if (this.currentSourceNode === src) {
         try {
@@ -948,6 +964,7 @@ export class DialogueManager {
     fallbackMs: number,
     seqId: number,
     rec: AudioDiagnosticRecord,
+    perf: DialoguePerformanceProfile,
     followUp?: DialogueFollowUp,
     triggerReason?: string,
   ): void {
@@ -957,6 +974,8 @@ export class DialogueManager {
     const el = new Audio(blobUrl);
     el.preload = 'auto';
     el.volume = this.dialogueVolume;
+    el.playbackRate = perf.speedTarget;
+    el.preservesPitch = true;
     this.currentAudioEl = el;
 
     const fighter = FIGHTER_MAP[entry.fighterId];
