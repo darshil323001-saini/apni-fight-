@@ -250,6 +250,10 @@ export class PreviewRenderer {
       // Frame the unobstructed "ढाई दिन का झोपड़ा" wall, side houses, courtyard ring, and crowd
       camera.position.set(0, 2.75, 9.8);
       camera.lookAt(0, 2.25, -4.5);
+    } else if (arenaId === 'ROYAL_COLOSSEUM') {
+      // Wide majestic angle showing tiered sandstone amphitheater, arches, torches & banners
+      camera.position.set(0, 3.85, 11.2);
+      camera.lookAt(0, 2.25, -5.2);
     } else if (arenaId === 'CAFE_SHOWDOWN') {
       // Frame the open sunlit street windows, outdoor street, espresso bar, and pastry display
       camera.position.set(0, 2.55, 8.9);

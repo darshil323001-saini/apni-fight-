@@ -69,6 +69,23 @@ export const ARENAS: ArenaConfig[] = [
     geniePrompt:
       'First-person walking POV moving forward across an open Indian residential mohalla courtyard ground surrounded by colorful plaster terraced houses, narrow lanes, iron-grilled balconies, rooftop parapets, concrete electric poles with overhead wires, potted doorway plants, and warm golden late-afternoon sunlight. Crisp footsteps on packed earth and stone, gentle breeze and distant neighbourhood bird calls, continuous POV with no cuts.',
   },
+  {
+    id: 'ROYAL_COLOSSEUM',
+    name: 'ROYAL COLOSSEUM — MAHARAJA AKHADA',
+    subtitle: 'Ancient Sandstone Amphitheater & Tiered Stands',
+    description:
+      'Grand Raja-Maharaja era sandstone amphitheater inspired by ancient colosseums and vintage sports grounds, featuring carved arches, royal silk banners, blazing mashal torches, and 360-degree packed cheering crowds.',
+    skyTop: '#1e3a8a',
+    skyBottom: '#fb923c',
+    fogColor: 0xd99b66,
+    fogNear: 28,
+    fogFar: 82,
+    ambientColor: 0xffe0b5,
+    accentHex: '#eab308',
+    musicStyle: 'royal',
+    geniePrompt:
+      'First-person walking POV moving forward into a monumental ancient Indian Raja-Maharaja sandstone colosseum amphitheater under dramatic golden-hour sunlight, surrounded by tiered stone spectator stands, carved Rajputana arches, fluttering saffron royal banners, blazing brass mashal torches, cracked sandstone arena floor markings, and roaring stadium crowds. Deep sandstone echo acoustics, cheering crowd roar, golden atmospheric dust motes, continuous POV with no cuts.',
+  },
 ];
 
 export const ARENA_MAP: Record<ArenaId, ArenaConfig> = ARENAS.reduce(

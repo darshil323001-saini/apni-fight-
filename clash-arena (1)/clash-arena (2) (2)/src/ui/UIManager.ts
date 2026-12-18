@@ -517,10 +517,13 @@ export class UIManager {
     if (!showHud) return;
 
     const p1Cfg = FIGHTER_MAP[snap.p1Id];
-    const p2Cfg = FIGHTER_MAP[snap.p2Id];
+    const p2Name =
+      snap.p2Id === 'BEAST_BULL'
+        ? 'RAGING BULL'
+        : FIGHTER_MAP[snap.p2Id].displayName;
     const nextP1Name = p1Cfg.displayName;
     const nextP2Name =
-      snap.mode === 'TRAINING' ? `${p2Cfg.displayName} (DUMMY)` : p2Cfg.displayName;
+      snap.mode === 'TRAINING' ? `${p2Name} (DUMMY)` : p2Name;
 
     if (this.lastP1Name !== nextP1Name) {
       this.p1NameEl.textContent = nextP1Name;
@@ -666,7 +669,10 @@ export class UIManager {
         ? `HINDI · ${sub.voiceName.toUpperCase()}`
         : 'HINDI SUBTITLE';
 
-    const speakerName = FIGHTER_MAP[sub.speaker]?.displayName ?? sub.speaker;
+    const speakerName =
+      sub.speaker === 'BEAST_BULL'
+        ? 'RAGING BULL'
+        : FIGHTER_MAP[sub.speaker]?.displayName ?? sub.speaker;
     this.subtitleBox.style.borderLeftColor = sub.accentHex;
     this.subtitleBox.classList.toggle('sub-interactive', Boolean(sub.isPreview));
     this.subtitleBox.innerHTML = `
@@ -839,7 +845,7 @@ export class UIManager {
           <div class="menu-matchup-strip">
             <span style="color:${p1.accentHex}">${p1.displayName}</span>
             <span class="vs-sep">VS</span>
-            <span style="color:${p2.accentHex}">${p2.displayName}</span>
+            <span style="color:${this.game.getGameMode() === 'BEAST_TRIAL' ? '#ef4444' : p2.accentHex}">${this.game.getGameMode() === 'BEAST_TRIAL' ? 'RAGING BULL' : p2.displayName}</span>
             <span class="arena-sep">·</span>
             <span>${arena.name}</span>
           </div>
@@ -849,7 +855,7 @@ export class UIManager {
           <div class="menu-primary-row">
             <button type="button" class="btn-arcade btn-play-hero" id="mm-play">PLAY FIGHT</button>
             <button type="button" class="btn-arcade" id="mm-chars">CHARACTERS (${FIGHTERS.length})</button>
-            <button type="button" class="btn-arcade" id="mm-arenas">ARENAS (4)</button>
+            <button type="button" class="btn-arcade" id="mm-arenas">ARENAS (${ARENAS.length})</button>
             <button type="button" class="btn-arcade" id="mm-modes">GAME MODES</button>
           </div>
           <div class="menu-secondary-row">
@@ -1143,7 +1149,7 @@ export class UIManager {
       <div class="screen-dock-layout screen-enter">
         <div class="screen-top-bar">
           <button type="button" class="btn-back" id="as-back">← MENU</button>
-          <div class="screen-heading">ARENA SELECTION — 4 AUTHENTIC 3D STAGES</div>
+          <div class="screen-heading">ARENA SELECTION — ${ARENAS.length} AUTHENTIC 3D STAGES</div>
           <button type="button" class="btn-arcade btn-play-hero" id="as-fight">START MATCH</button>
         </div>
 
@@ -1221,10 +1227,16 @@ export class UIManager {
         desc: 'All eight fighters enter a single-elimination championship bracket (Quarterfinals → Semifinals → Grand Final).',
       },
       {
+        id: 'BEAST_TRIAL',
+        name: 'BEAST TRIAL (VS BULL)',
+        tag: 'ANIMAL BOSS BOUT',
+        desc: 'Face the muscular Raging Bull in any of the 5 arenas! Read its hoof-scrape horn charge telegraphs and survive Stampede Fury.',
+      },
+      {
         id: 'TRAINING',
         name: 'TRAINING DOJO',
         tag: 'PRACTICE & COMBOS',
-        desc: 'Practice movement, punches, kicks, Main Moves, blocks, 3-hit combos, and Mega Moves with live damage readouts and dummy AI modes.',
+        desc: 'Practice movement, punches, kicks, Main Moves, throws (Block+Punch), dashes, combos, and Mega Moves with live damage readouts.',
       },
     ];
 
@@ -1265,7 +1277,7 @@ export class UIManager {
           <div class="modal-actions">
             <button type="button" class="btn-ghost" id="gm-chars">Pick Fighters</button>
             <button type="button" class="btn-arcade btn-play-hero" id="gm-launch">
-              ${curMode === 'TOURNAMENT' ? 'START 8-FIGHTER TOURNAMENT' : 'LAUNCH MATCH'}
+              ${curMode === 'TOURNAMENT' ? 'START 8-FIGHTER TOURNAMENT' : curMode === 'BEAST_TRIAL' ? 'FIGHT RAGING BULL' : 'LAUNCH MATCH'}
             </button>
           </div>
         </div>
@@ -1417,14 +1429,19 @@ export class UIManager {
   private renderMatchResultModal(): void {
     const snap = this.game.getSnapshot();
     const winnerId = snap.matchWinnerSlot === 1 ? snap.p1Id : snap.p2Id;
-    const winner = FIGHTER_MAP[winnerId];
+    const winnerName =
+      winnerId === 'BEAST_BULL'
+        ? 'RAGING BULL'
+        : FIGHTER_MAP[winnerId].displayName;
+    const winnerAccent =
+      winnerId === 'BEAST_BULL' ? '#ef4444' : FIGHTER_MAP[winnerId].accentHex;
     const isTournament = snap.mode === 'TOURNAMENT';
 
     this.menuLayer.innerHTML = `
       <div class="modal-center-wrap modal-bottom-offset screen-enter">
-        <div class="modal-card modal-compact victory-card" style="border-top:4px solid ${winner.accentHex}">
+        <div class="modal-card modal-compact victory-card" style="border-top:4px solid ${winnerAccent}">
           <div class="vic-tag">VICTORY</div>
-          <h2 style="color:${winner.accentHex}">${winner.displayName} WINS!</h2>
+          <h2 style="color:${winnerAccent}">${winnerName} WINS!</h2>
           <p class="vic-sub">Score: ${snap.p1Rounds} – ${snap.p2Rounds} · ${ARENA_MAP[snap.arenaId].name}</p>
           <div class="modal-stack-btns">
             ${
@@ -1898,7 +1915,7 @@ export class UIManager {
           <div class="credits-body">
             <p><strong>CLASH ARENA</strong> — Real-Time 3D Hindi Comedy Arcade Fighter</p>
             <p><strong>Roster:</strong> ${FIGHTERS.map((c) => c.displayName).join(', ')}</p>
-            <p><strong>Arenas:</strong> DCI Coaching · Cafe Showdown · Shiv Lehari Street · Balchandpara Mohalla Ground</p>
+            <p><strong>Arenas:</strong> DCI Coaching · Cafe Showdown · Shiv Lehari Street · Balchandpara Mohalla Ground · Royal Colosseum</p>
             <p><strong>3D Engine & Physics:</strong> Three.js PBR + RoomEnvironment + Rapier3D (${this.game.physicsManager.usingRapier ? 'WASM Active' : 'Deterministic Fallback'}) + XR Blocks Spatial Runtime</p>
             <p><strong>Audio & Voices:</strong> Procedural Web Audio Synth + Pre-Generated Indian Hindi Character Voices (Male: Madhur · Female: Swara)</p>
             <p><strong>Optional Modules:</strong> WebXR Spatial Arena & Genie 4 Live Interactive Worlds (core game runs 100% independently)</p>

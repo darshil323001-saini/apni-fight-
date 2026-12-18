@@ -784,7 +784,7 @@ button:disabled {
 
 .arena-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 10px;
 }
 .arena-card {
@@ -906,8 +906,12 @@ button:disabled {
 /* GAME MODES */
 .mode-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 10px;
+}
+.mode-card[data-mode="BEAST_TRIAL"] {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: linear-gradient(145deg, rgba(69, 10, 10, 0.85), rgba(18, 25, 43, 0.95));
 }
 .mode-card {
   text-align: left;
@@ -1427,11 +1431,16 @@ button:disabled {
 }
 .hp-track {
   position: relative;
-  height: 20px;
-  background: rgba(10, 14, 24, 0.88);
-  border: 2px solid rgba(255, 255, 255, 0.65);
+  height: 22px;
+  background: rgba(10, 14, 24, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.72);
   border-radius: 4px;
+  transform: skewX(-10deg);
   overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+}
+.hp-track-right {
+  transform: skewX(10deg);
 }
 .hp-track-right .hp-fill,
 .hp-track-right .hp-trail {
@@ -1443,8 +1452,8 @@ button:disabled {
   top: 0;
   bottom: 0;
   left: 0;
-  background: #fde047;
-  transition: width 0.45s ease;
+  background: linear-gradient(90deg, #fef08a, #dc2626);
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hp-fill {
   position: absolute;
@@ -1598,16 +1607,21 @@ button:disabled {
   justify-content: space-between;
   pointer-events: none;
 }
+@keyframes comboPop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
 .combo-badge {
   font-family: 'Chakra Petch', sans-serif;
-  font-weight: 700;
-  font-size: 1.35rem;
+  font-weight: 800;
+  font-size: 1.42rem;
   color: var(--gold);
   text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
-  background: rgba(239, 68, 68, 0.86);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.92), rgba(234, 88, 12, 0.92));
   border: 2px solid var(--gold);
-  padding: 4px 14px;
+  padding: 4px 16px;
   border-radius: 8px;
+  animation: comboPop 0.55s ease-in-out infinite;
 }
 
 /* FLOATING COMBAT DAMAGE POPUPS */
@@ -1736,6 +1750,10 @@ button:disabled {
 }
 
 /* ================= SUBTITLE & TOAST ================= */
+@keyframes subSlideUp {
+  0% { opacity: 0; transform: translate(-50%, 10px); }
+  100% { opacity: 1; transform: translate(-50%, 0); }
+}
 .subtitle-box {
   position: fixed;
   bottom: max(18px, env(safe-area-inset-bottom));
@@ -1750,6 +1768,7 @@ button:disabled {
   z-index: 55;
   pointer-events: none;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  animation: subSlideUp 0.18s ease-out both;
 }
 .subtitle-box.sub-interactive {
   pointer-events: auto;

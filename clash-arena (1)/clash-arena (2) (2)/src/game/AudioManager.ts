@@ -1,4 +1,4 @@
-export type MusicTrackId = 'menu' | 'coaching' | 'cafe' | 'street' | 'mohalla';
+export type MusicTrackId = 'menu' | 'coaching' | 'cafe' | 'street' | 'mohalla' | 'royal';
 
 export class AudioManager {
   private ctx: AudioContext | null = null;
@@ -148,6 +148,12 @@ export class AudioManager {
         lead: [440, 493.88, 554.37, 659.25, 554.37, 493.88, 440, 0],
         wave: 'sawtooth',
       },
+      royal: {
+        bpm: 126,
+        bass: [98, 98, 130.8, 146.8, 110, 130.8, 146.8, 164.8],
+        lead: [392, 523.25, 587.33, 0, 659.25, 587.33, 523.25, 493.88],
+        wave: 'sawtooth',
+      },
     };
 
     const pat = config[track];
@@ -257,6 +263,11 @@ export class AudioManager {
       | 'victory'
       | 'defeat'
       | 'entrance'
+      | 'dash'
+      | 'grab_throw'
+      | 'bull_snort'
+      | 'bull_charge'
+      | 'crowd_roar'
       | 'ui_click'
       | 'whiff',
   ): void {
@@ -454,6 +465,76 @@ export class AudioManager {
           osc.start(now + i * 0.07);
           osc.stop(now + i * 0.07 + 0.3);
         });
+        break;
+      }
+      case 'dash': {
+        this.synthNoiseBurst(now, 0.11, 2400, 0.28);
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(420, now + 0.1);
+        g.gain.setValueAtTime(0.16, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(g);
+        g.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.12);
+        break;
+      }
+      case 'grab_throw': {
+        this.synthKick(now + 0.12, this.sfxGain, 0.96);
+        this.synthNoiseBurst(now + 0.12, 0.16, 850, 0.54);
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + 0.26);
+        g.gain.setValueAtTime(0.36, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(g);
+        g.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.29);
+        break;
+      }
+      case 'bull_snort': {
+        this.synthNoiseBurst(now, 0.18, 620, 0.58);
+        this.synthNoiseBurst(now + 0.12, 0.14, 920, 0.42);
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(108, now);
+        osc.frequency.exponentialRampToValueAtTime(64, now + 0.26);
+        g.gain.setValueAtTime(0.4, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(g);
+        g.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.29);
+        break;
+      }
+      case 'bull_charge': {
+        for (let i = 0; i < 4; i++) {
+          this.synthKick(now + i * 0.085, this.sfxGain, 0.88);
+        }
+        this.synthNoiseBurst(now, 0.36, 540, 0.62);
+        const roar = this.ctx.createOscillator();
+        const rg = this.ctx.createGain();
+        roar.type = 'sawtooth';
+        roar.frequency.setValueAtTime(124, now);
+        roar.frequency.exponentialRampToValueAtTime(54, now + 0.44);
+        rg.gain.setValueAtTime(0.46, now);
+        rg.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+        roar.connect(rg);
+        rg.connect(this.sfxGain);
+        roar.start(now);
+        roar.stop(now + 0.48);
+        break;
+      }
+      case 'crowd_roar': {
+        this.synthNoiseBurst(now, 0.55, 1100, 0.26);
+        this.synthNoiseBurst(now + 0.08, 0.48, 1950, 0.18);
         break;
       }
       case 'ui_click': {

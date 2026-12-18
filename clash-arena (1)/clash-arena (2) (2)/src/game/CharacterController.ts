@@ -4,9 +4,11 @@ import type {
   FighterAnimState,
   FighterConfig,
   FighterId,
+  OpponentId,
   PlayerInputState,
 } from '../types.ts';
 import { AnimationManager, type AttackVariant } from './AnimationManager.ts';
+import { buildBullRig } from './BullBuilder.ts';
 import {
   buildFighterRig,
   disposeFighterRig,
@@ -17,7 +19,7 @@ import { GRAVITY } from './PhysicsManager.ts';
 
 export interface ActiveAttackData {
   id: number;
-  kind: 'punch' | 'kick' | 'combo' | 'mainMove' | 'special';
+  kind: 'punch' | 'kick' | 'combo' | 'throw' | 'mainMove' | 'special';
   variant: AttackVariant;
   limb:
     | 'leftFist'
@@ -43,11 +45,12 @@ export interface ActiveAttackData {
 export interface HitResult {
   connected: boolean;
   blocked: boolean;
+  isThrow?: boolean;
   damage: number;
   isMainMove: boolean;
   isSpecial: boolean;
   isComboFinisher: boolean;
-  kind: 'punch' | 'kick' | 'combo' | 'mainMove' | 'special';
+  kind: 'punch' | 'kick' | 'combo' | 'throw' | 'mainMove' | 'special';
   hitX: number;
   hitY: number;
   attackerCombo: number;
@@ -106,6 +109,8 @@ export class CharacterController {
   readonly slot: 1 | 2;
   config: FighterConfig;
   rig: FighterRig;
+  isBeast = false;
+  opponentId: OpponentId;
 
   // Physics kinematics
   x = 0;
@@ -113,7 +118,7 @@ export class CharacterController {
   vx = 0;
   vy = 0;
   facing: 1 | -1 = 1;
-  readonly radius = 0.54;
+  radius = 0.54;
   isGrounded = true;
 
   // Combat stats
@@ -143,11 +148,16 @@ export class CharacterController {
 
   private runTimer = 0;
   private lastMoveDir = 0;
+  private lastTapDir = 0;
+  private lastTapTime = -1;
+  private dashTimer = 0;
+  private dashDir = 0;
   private landDustCallback: ((x: number, driftX?: number) => void) | null = null;
 
   constructor(slot: 1 | 2, fighterId: FighterId) {
     this.slot = slot;
     this.config = FIGHTER_MAP[fighterId];
+    this.opponentId = fighterId;
     this.maxHealth = this.config.maxHealth;
     this.health = this.maxHealth;
     this.rig = buildFighterRig(this.config);
@@ -159,13 +169,66 @@ export class CharacterController {
   }
 
   swapFighter(fighterId: FighterId, parent: THREE.Object3D): void {
-    if (this.config.id === fighterId) return;
+    if (!this.isBeast && this.config.id === fighterId) return;
     parent.remove(this.rig.root);
     disposeFighterRig(this.rig);
+    this.isBeast = false;
+    this.radius = 0.54;
     this.config = FIGHTER_MAP[fighterId];
+    this.opponentId = fighterId;
     this.maxHealth = this.config.maxHealth;
     this.health = this.maxHealth;
     this.rig = buildFighterRig(this.config);
+    parent.add(this.rig.root);
+    this.syncTransform();
+  }
+
+  swapToBull(parent: THREE.Object3D): void {
+    if (this.isBeast) return;
+    parent.remove(this.rig.root);
+    disposeFighterRig(this.rig);
+    this.isBeast = true;
+    this.radius = 0.78;
+    const base = FIGHTER_MAP['MNOJ'];
+    this.config = {
+      ...base,
+      displayName: 'RAGING BULL',
+      title: 'The Colosseum Beast',
+      accentHex: '#ef4444',
+      maxHealth: 2850,
+      moveSpeed: 6.3,
+      jumpForce: 8.6,
+      punchDamage: 145,
+      kickDamage: 175,
+      comboDamage: 245,
+      attackSpeed: 1.02,
+      reach: 1.92,
+      specialDamageRatio: 0.42,
+      specialName: 'STAMPEDE FURY',
+      mainMove: {
+        ...base.mainMove,
+        name: 'HORN GORE CHARGE',
+        subtitle: 'Hoof-scraping bull charge that launches defenders',
+        damage: 255,
+        cooldown: 5.5,
+        reachMultiplier: 1.5,
+        knockbackX: 11.2,
+        knockbackY: 5.4,
+        vfxColor: 0xef4444,
+        limb: 'rightFist',
+      },
+      megaMove: {
+        ...base.megaMove,
+        name: 'STAMPEDE FURY',
+        subtitle: 'Unstoppable Colosseum Bull Rush',
+        vfxColor: 0xdc2626,
+        limb: 'special_fist',
+      },
+    };
+    this.opponentId = 'BEAST_BULL';
+    this.maxHealth = this.config.maxHealth;
+    this.health = this.maxHealth;
+    this.rig = buildBullRig();
     parent.add(this.rig.root);
     this.syncTransform();
   }
@@ -196,6 +259,7 @@ export class CharacterController {
     this.blockRecoil = 0;
     this.activeAttack = null;
     this.hasPrevTip = false;
+    this.dashTimer = 0;
     this.slideDustAccum = 0;
     this.syncTransform();
   }
@@ -243,7 +307,8 @@ export class CharacterController {
   ): {
     triggeredMainMove: boolean;
     triggeredSpecial: boolean;
-    startedAttack: 'punch' | 'kick' | 'combo' | 'mainMove' | 'special' | null;
+    triggeredDash: boolean;
+    startedAttack: 'punch' | 'kick' | 'combo' | 'throw' | 'mainMove' | 'special' | null;
     jumped: boolean;
   } {
     this.totalTime += dt;
@@ -263,7 +328,8 @@ export class CharacterController {
 
     let triggeredMainMove = false;
     let triggeredSpecial = false;
-    let startedAttack: 'punch' | 'kick' | 'combo' | 'mainMove' | 'special' | null = null;
+    let triggeredDash = false;
+    let startedAttack: 'punch' | 'kick' | 'combo' | 'throw' | 'mainMove' | 'special' | null = null;
     let jumped = false;
 
     // Auto-face opponent whenever grounded and not mid-attack or knocked down
@@ -361,8 +427,15 @@ export class CharacterController {
           this.setState(this.isGrounded ? 'idle' : 'jump');
         }
       }
+    } else if (this.dashTimer > 0) {
+      this.dashTimer = Math.max(0, this.dashTimer - dt);
+      this.vx = this.dashDir * this.config.moveSpeed * 1.95;
+      if (this.dashTimer <= 0) {
+        this.setState(this.isGrounded ? 'idle' : 'jump');
+      }
     } else if (canControl && input) {
-      // Instant zero-delay priority: Mega Move -> Main Move -> Kick -> Punch -> Jump -> Block -> Crouch -> Move
+      // Instant zero-delay priority: Mega Move -> Main Move -> Close Throw -> Kick -> Punch -> Jump -> Block -> Crouch -> Dash/Move
+      const oppDist = Math.abs(opponent.x - this.x);
       if (input.specialPressed && this.isSpecialReady && this.isGrounded) {
         this.startSpecial(opponent.maxHealth);
         triggeredSpecial = true;
@@ -375,6 +448,14 @@ export class CharacterController {
         this.startMainMove();
         triggeredMainMove = true;
         startedAttack = 'mainMove';
+      } else if (
+        !this.isBeast &&
+        this.isGrounded &&
+        oppDist < 1.88 &&
+        ((input.block && input.punchPressed) || (input.punchPressed && input.kickPressed))
+      ) {
+        this.startThrow();
+        startedAttack = 'throw';
       } else if (input.kickPressed) {
         startedAttack = this.startStrike('kick', input);
       } else if (input.punchPressed) {
@@ -397,16 +478,35 @@ export class CharacterController {
       } else {
         const moveDir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
         if (moveDir !== 0) {
-          if (moveDir === this.lastMoveDir) this.runTimer += dt;
-          else this.runTimer = 0;
-          this.lastMoveDir = moveDir;
+          // Detect double-tap Dash / Korean Backstep on fresh tap!
+          if (this.lastMoveDir === 0 && this.isGrounded) {
+            if (moveDir === this.lastTapDir && this.totalTime - this.lastTapTime < 0.24) {
+              this.dashTimer = 0.18;
+              this.dashDir = moveDir;
+              this.vx = moveDir * this.config.moveSpeed * 1.95;
+              this.setState('dash');
+              this.landDustCallback?.(this.x, -moveDir * 3.5);
+              triggeredDash = true;
+              this.lastTapDir = 0;
+            } else {
+              this.lastTapDir = moveDir;
+              this.lastTapTime = this.totalTime;
+            }
+          }
+          if (this.dashTimer <= 0) {
+            if (moveDir === this.lastMoveDir) this.runTimer += dt;
+            else this.runTimer = 0;
+            this.lastMoveDir = moveDir;
 
-          const isRunning = this.runTimer > 0.22 && moveDir === this.facing;
-          const speed = this.config.moveSpeed * (isRunning ? 1.3 : 1.0);
-          this.vx = moveDir * speed;
-          if (this.isGrounded) {
-            const targetState = isRunning ? 'run' : 'walk';
-            if (this.state !== targetState) this.setState(targetState);
+            const isRunning = this.runTimer > 0.22 && moveDir === this.facing;
+            const speed = this.config.moveSpeed * (isRunning ? 1.3 : 1.0);
+            this.vx = moveDir * speed;
+            if (this.isGrounded) {
+              const targetState = isRunning ? 'run' : 'walk';
+              if (this.state !== targetState) this.setState(targetState);
+            }
+          } else {
+            this.lastMoveDir = moveDir;
           }
         } else {
           this.runTimer = 0;
@@ -473,7 +573,31 @@ export class CharacterController {
       this.hitIntensity,
     );
 
-    return { triggeredMainMove, triggeredSpecial, startedAttack, jumped };
+    return { triggeredMainMove, triggeredSpecial, triggeredDash, startedAttack, jumped };
+  }
+
+  private startThrow(): void {
+    this.hasPrevTip = false;
+    this.comboStep = 0;
+    const dur = 0.44;
+    this.vx = this.facing * 5.2;
+    this.activeAttack = {
+      id: globalAttackCounter++,
+      kind: 'throw',
+      variant: 'normal',
+      limb: 'bothFists',
+      startTime: dur * 0.24,
+      endTime: dur * 0.68,
+      duration: dur,
+      strikeRadius: 0.34,
+      maxReach: this.config.reach * 1.15,
+      damage: 165,
+      knockbackX: 9.8,
+      knockbackY: 4.8,
+      hitstun: 0.52,
+      hitConfirmed: false,
+    };
+    this.setState('throw');
   }
 
   private startStrike(
@@ -663,12 +787,12 @@ export class CharacterController {
       return null;
     }
 
-    // Defender 3D world-space hurtbox (crouch genuinely lowers head/torso hurtbox!)
-    const defScale = defender.config.appearance.heightScale * FIGHTER_BASE_SCALE;
-    const defHurtRadius = defender.radius + 0.08;
-    const defMinY = defender.y + 0.05;
+    // Defender 3D world-space hurtbox tuned closely to mesh silhouettes (zero phantom hits)
+    const defScale = defender.isBeast ? 1.18 : defender.config.appearance.heightScale * FIGHTER_BASE_SCALE;
+    const defHurtRadius = defender.radius + (defender.isBeast ? 0.18 : 0.04);
+    const defMinY = defender.y + 0.06;
     const defMaxY =
-      defender.y + (defender.state === 'crouch' ? 1.08 : 1.98) * defScale;
+      defender.y + (defender.isBeast ? 1.75 : defender.state === 'crouch' ? 1.06 : 1.96) * defScale;
 
     // Resolve active limb joint + striking tip (supports dual-limb spinning combos cleanly)
     const testLimb = (
@@ -690,8 +814,8 @@ export class CharacterController {
         defMaxY,
         _closestPt,
       );
-      const hitTol = defHurtRadius + atk.strikeRadius;
-      const vertTol = atk.strikeRadius + 0.16;
+      const hitTol = defHurtRadius + atk.strikeRadius * 0.92;
+      const vertTol = atk.strikeRadius * 0.92 + 0.14;
 
       let connected = seg.horizDist <= hitTol && seg.vertDist <= vertTol;
 
@@ -752,8 +876,10 @@ export class CharacterController {
 
     const isSpecial = atk.kind === 'special';
     const isMainMove = atk.kind === 'mainMove';
+    const isThrow = atk.kind === 'throw';
+    // Throws & Special Mega Moves break regular standing guards (Tekken style)!
     const blocked =
-      !isSpecial && defender.isBlocking && defender.facing !== this.facing;
+      !isSpecial && !isThrow && defender.isBlocking && defender.facing !== this.facing;
 
     // Realistic combo scaling on normal strikes (prevents 1-touch melts while keeping specials exact!)
     let rawDamage = atk.damage;
@@ -786,6 +912,7 @@ export class CharacterController {
       if (
         isSpecial ||
         isMainMove ||
+        isThrow ||
         atk.kind === 'combo' ||
         (atk.variant === 'low' && atk.kind === 'kick')
       ) {
@@ -824,6 +951,7 @@ export class CharacterController {
     return {
       connected: true,
       blocked,
+      isThrow,
       damage: finalDamage,
       isMainMove,
       isSpecial,

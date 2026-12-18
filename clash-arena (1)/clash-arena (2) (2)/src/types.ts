@@ -9,13 +9,16 @@ export type FighterId =
   | 'MNOJ'
   | 'BALLU MAMA';
 
+export type OpponentId = FighterId | 'BEAST_BULL';
+
 export type ArenaId =
   | 'DCI_COACHING'
   | 'CAFE_SHOWDOWN'
   | 'SHIV_LEHARI'
-  | 'BALCHANDPARA';
+  | 'BALCHANDPARA'
+  | 'ROYAL_COLOSSEUM';
 
-export type GameMode = 'PVC' | 'PVP' | 'TOURNAMENT' | 'TRAINING';
+export type GameMode = 'PVC' | 'PVP' | 'TOURNAMENT' | 'TRAINING' | 'BEAST_TRIAL';
 
 export type AIDifficulty = 'easy' | 'medium' | 'hard';
 
@@ -48,6 +51,7 @@ export type FighterAnimState =
   | 'idle'
   | 'walk'
   | 'run'
+  | 'dash'
   | 'jump'
   | 'land'
   | 'crouch'
@@ -55,6 +59,7 @@ export type FighterAnimState =
   | 'punch'
   | 'kick'
   | 'combo'
+  | 'throw'
   | 'mainMove'
   | 'special'
   | 'hit'
@@ -242,7 +247,7 @@ export interface ArenaConfig {
   fogFar: number;
   ambientColor: number;
   accentHex: string;
-  musicStyle: 'coaching' | 'cafe' | 'street' | 'mohalla';
+  musicStyle: 'coaching' | 'cafe' | 'street' | 'mohalla' | 'royal';
   geniePrompt: string;
 }
 
@@ -304,7 +309,7 @@ export interface TournamentMatchNode {
 }
 
 export interface ActiveSubtitle {
-  speaker: FighterId;
+  speaker: OpponentId;
   dialogueId?: string;
   assetUrl?: string;
   gender?: 'male' | 'female';
@@ -331,7 +336,7 @@ export interface DamagePopupEvent {
 
 export interface MatchSnapshot {
   p1Id: FighterId;
-  p2Id: FighterId;
+  p2Id: OpponentId;
   p1Health: number;
   p1MaxHealth: number;
   p2Health: number;

@@ -172,4 +172,64 @@ export class AIController {
 
     return out;
   }
+
+  /**
+   * Dedicated AI behavior for the Beast Trial Raging Bull:
+   * stalks aggressively, braces briefly, performs hoof-scrape horn charge telegraphs,
+   * and punishes careless pressure with heavy bucks & Stampede Fury.
+   */
+  computeBullInput(
+    difficulty: AIDifficulty,
+    bull: CharacterController,
+    opponent: CharacterController,
+    dt: number,
+  ): PlayerInputState {
+    const out = this.clearOut();
+    this.decisionTimer -= dt;
+    this.attackCooldown = Math.max(0, this.attackCooldown - dt);
+
+    const dx = opponent.x - bull.x;
+    const dist = Math.abs(dx);
+    const dir = dx >= 0 ? 1 : -1;
+    const aggro = difficulty === 'easy' ? 0.56 : difficulty === 'medium' ? 0.78 : 0.92;
+
+    if (opponent.activeAttack && dist < 2.2 && this.decisionTimer <= 0) {
+      this.decisionTimer = 0.22;
+      this.desiredAction = Math.random() < (difficulty === 'easy' ? 0.2 : 0.45) ? 'block' : 'approach';
+    } else if (this.decisionTimer <= 0) {
+      this.decisionTimer = 0.22 + Math.random() * 0.16;
+      if (dist > 2.35) {
+        this.desiredAction = 'approach';
+      } else {
+        const r = Math.random();
+        this.desiredAction = r < 0.62 ? 'approach' : r < 0.78 ? 'idle' : 'retreat';
+      }
+    }
+
+    if (this.desiredAction === 'approach') {
+      if (dir > 0) out.right = true;
+      else out.left = true;
+    } else if (this.desiredAction === 'retreat') {
+      if (dir > 0) out.left = true;
+      else out.right = true;
+    } else if (this.desiredAction === 'block') {
+      out.block = true;
+    }
+
+    if (this.attackCooldown <= 0 && bull.canAct && !out.block) {
+      if (bull.isSpecialReady && dist < 4.0 && Math.random() < 0.85) {
+        out.specialPressed = true;
+        this.attackCooldown = 0.95;
+      } else if (bull.isMainMoveReady && dist >= 1.9 && dist <= 4.1 && Math.random() < aggro * 0.7) {
+        out.mainMovePressed = true;
+        this.attackCooldown = 0.78;
+      } else if (dist <= 2.35 && Math.random() < aggro) {
+        if (Math.random() < 0.6) out.punchPressed = true;
+        else out.kickPressed = true;
+        this.attackCooldown = difficulty === 'easy' ? 0.56 : difficulty === 'medium' ? 0.36 : 0.24;
+      }
+    }
+
+    return out;
+  }
 }

@@ -103,9 +103,25 @@ export class AnimationManager {
     blockRecoil = 0,
     hitIntensity = 1,
   ): void {
+    if (rig.isBeast) {
+      AnimationManager.animateBullRig(
+        rig,
+        state,
+        stateTime,
+        totalTime,
+        hitFlash,
+        specialReady,
+        dt,
+        attackDuration,
+        blockRecoil,
+        hitIntensity,
+      );
+      return;
+    }
+
     resetPoseTargets();
     const p = _p;
-    let dampRate = 24;
+    let dampRate = 18;
 
     let leftFistGlow = 0;
     let rightFistGlow = 0;
@@ -122,6 +138,59 @@ export class AnimationManager {
     const weightShift = Math.sin(totalTime * idleFreq * 0.5);
 
     switch (state) {
+      case 'dash': {
+        // Explosive Tekken step-in / backstep dash with low athletic center of gravity
+        const pulse = Math.sin(Math.min(1, stateTime / 0.18) * Math.PI);
+        p.pelvisY = 0.94 - pulse * 0.08;
+        p.pelvisZ = 0.18 * pulse;
+        p.torsoRotX = 0.34;
+        p.torsoRotY = -0.32;
+        p.headRotY = 0.32;
+        p.headRotX = -0.18;
+        p.lShX = -1.25;
+        p.rShX = -0.55;
+        p.lElX = -1.55;
+        p.rElX = -1.38;
+        p.lHipX = -0.68;
+        p.lKneeX = 0.92;
+        p.rHipX = 0.58;
+        p.rKneeX = 0.52;
+        dampRate = 34;
+        break;
+      }
+
+      case 'throw': {
+        // Close-range Tekken clinch grab -> hip/shoulder slam!
+        const dur = attackDuration > 0 ? attackDuration : 0.44;
+        const t = Math.min(1, stateTime / dur);
+        if (t < 0.34) {
+          const grab = t / 0.34;
+          p.pelvisY = 1.02 - grab * 0.06;
+          p.pelvisZ = 0.36 * grab;
+          p.torsoRotX = 0.22 * grab;
+          p.lShX = -1.48 * grab;
+          p.rShX = -1.48 * grab;
+          p.lShY = 0.34 * grab;
+          p.rShY = -0.34 * grab;
+          p.lElX = -0.65 * grab;
+          p.rElX = -0.65 * grab;
+          leftFistGlow = grab * 0.72;
+          rightFistGlow = grab * 0.72;
+        } else {
+          const slam = Math.sin(Math.min(1, (t - 0.34) / 0.42) * Math.PI * 0.5);
+          p.pelvisY = 1.02 - slam * 0.14;
+          p.pelvisZ = 0.36 - slam * 0.2;
+          p.torsoRotY = -0.95 * slam;
+          p.torsoRotX = 0.36 * slam;
+          p.lShX = -2.2 * slam;
+          p.rShX = 0.55 * slam;
+          leftFistGlow = slam * 0.95;
+          rightFistGlow = slam * 0.95;
+        }
+        dampRate = 44;
+        break;
+      }
+
       case 'idle': {
         // Grounded martial-arts combat stance: bent athletic knees, raised guard hands, subtle breathing & foot weight shift
         p.pelvisY = 1.04 + breath * 0.026;
@@ -889,19 +958,20 @@ export class AnimationManager {
       }
 
       case 'recovery': {
-        // Athletic spring kip-up back to fighting guard
-        const up = Math.min(1, stateTime / 0.34);
+        // Fluid Tekken get-up roll & athletic kip-up back to fighting stance
+        const up = Math.min(1, stateTime / 0.36);
         const ease = 1 - Math.pow(1 - up, 2);
-        p.pelvisY = 0.56 + ease * 0.54;
-        p.pelvisRotX = -0.72 * (1 - ease);
-        p.torsoRotX = 0.38 * (1 - ease) + 0.1;
-        p.lHipX = -0.76 * (1 - ease);
-        p.lKneeX = 1.2 * (1 - ease) + 0.24;
-        p.rHipX = -0.42 * (1 - ease);
-        p.rKneeX = 0.88 * (1 - ease) + 0.2;
-        p.lShX = -0.92;
-        p.rShX = -0.96;
-        dampRate = 24;
+        const rollPhase = up < 0.48 ? (up / 0.48) * Math.PI : Math.PI;
+        p.pelvisY = 0.52 + ease * 0.56;
+        p.pelvisRotX = -0.78 * (1 - ease) + (up < 0.48 ? Math.sin(rollPhase) * 0.45 : 0);
+        p.torsoRotX = 0.42 * (1 - ease) + 0.1;
+        p.lHipX = -0.82 * (1 - ease);
+        p.lKneeX = 1.24 * (1 - ease) + 0.24;
+        p.rHipX = -0.44 * (1 - ease);
+        p.rKneeX = 0.9 * (1 - ease) + 0.2;
+        p.lShX = -0.96;
+        p.rShX = -0.98;
+        dampRate = 26;
         break;
       }
 
@@ -1062,6 +1132,265 @@ export class AnimationManager {
           base.r + hitFlash * 0.92,
           base.g + hitFlash * 0.28,
           base.b + hitFlash * 0.16,
+        );
+      } else {
+        m.emissive.copy(base);
+      }
+    }
+  }
+
+  /**
+   * Dedicated procedural quadruped kinematics for the Beast Trial Raging Bull.
+   */
+  private static animateBullRig(
+    rig: FighterRig,
+    state: FighterAnimState,
+    stateTime: number,
+    totalTime: number,
+    hitFlash: number,
+    specialReady: boolean,
+    dt: number,
+    attackDuration: number,
+    blockRecoil: number,
+    hitIntensity: number,
+  ): void {
+    let pelY = 1.02;
+    let pelZ = -0.22;
+    let pelRotX = 0;
+    let torsoRotX = 0;
+    let torsoRotY = 0;
+    let headRotX = 0;
+    let headRotY = 0;
+    let flShX = 0;
+    let frShX = 0;
+    let rlHipX = 0;
+    let rrHipX = 0;
+    let flElX = 0;
+    let frElX = 0;
+    let tailRotZ = Math.sin(totalTime * 4.5) * 0.28;
+    let hornGlow = 0;
+    let hoofGlow = 0;
+    let damp = 18;
+
+    const breath = Math.sin(totalTime * 3.4);
+
+    switch (state) {
+      case 'idle': {
+        pelY = 1.02 + breath * 0.025;
+        headRotX = 0.12 + Math.sin(totalTime * 2.2) * 0.06;
+        headRotY = Math.sin(totalTime * 1.4) * 0.1;
+        torsoRotX = breath * 0.02;
+        // Occasional impatient hoof scrape in idle
+        const scrape = Math.max(0, Math.sin(totalTime * 2.5));
+        frShX = -scrape * 0.22;
+        frElX = scrape * 0.35;
+        break;
+      }
+      case 'walk':
+      case 'run':
+      case 'dash': {
+        const isFast = state !== 'walk';
+        const freq = isFast ? 14.5 : 8.5;
+        const amp = isFast ? 0.65 : 0.42;
+        const g = Math.sin(totalTime * freq);
+        pelY = 1.02 + Math.abs(Math.cos(totalTime * freq)) * (isFast ? 0.12 : 0.06);
+        pelRotX = g * 0.08;
+        headRotX = 0.36; // horns lowered to gore!
+        flShX = g * amp;
+        frShX = -g * amp;
+        rlHipX = -g * amp * 0.9;
+        rrHipX = g * amp * 0.9;
+        tailRotZ = Math.sin(totalTime * 9) * 0.45;
+        damp = 30;
+        break;
+      }
+      case 'jump': {
+        pelY = 1.18;
+        pelRotX = -0.22;
+        flShX = -0.75;
+        frShX = -0.75;
+        flElX = 0.7;
+        frElX = 0.7;
+        rlHipX = 0.55;
+        rrHipX = 0.55;
+        damp = 24;
+        break;
+      }
+      case 'block': {
+        const brace = Math.min(1, blockRecoil * 4);
+        pelY = 0.92 - brace * 0.06;
+        pelRotX = 0.12;
+        headRotX = 0.48;
+        flShX = -0.24;
+        frShX = -0.24;
+        damp = 32;
+        break;
+      }
+      case 'punch':
+      case 'throw': {
+        // Violent upward & sideways Horn Gore Hook!
+        const dur = attackDuration > 0 ? attackDuration : 0.34;
+        const t = Math.min(1, stateTime / dur);
+        const wind = t < 0.28 ? t / 0.28 : 0;
+        const gore = t >= 0.28 ? Math.sin(Math.min(1, (t - 0.28) / 0.48) * Math.PI) : 0;
+        pelY = 1.02 - wind * 0.08 + gore * 0.08;
+        pelZ = -0.22 + gore * 0.38;
+        headRotX = 0.58 * wind - 0.72 * gore;
+        headRotY = -0.45 * wind + 0.55 * gore;
+        torsoRotY = 0.28 * gore;
+        hornGlow = gore * 0.92;
+        damp = 46;
+        break;
+      }
+      case 'kick':
+      case 'combo': {
+        // Heavy Front-Hoof Stomp / Double Buck!
+        const dur = attackDuration > 0 ? attackDuration : 0.4;
+        const t = Math.min(1, stateTime / dur);
+        const stomp = Math.sin(t * Math.PI);
+        pelY = 1.02 + stomp * 0.24;
+        pelRotX = -0.34 * stomp;
+        flShX = -0.95 * stomp;
+        frShX = -1.18 * stomp;
+        frElX = 0.65 * stomp;
+        headRotX = -0.32 * stomp;
+        hoofGlow = stomp;
+        hornGlow = stomp * 0.65;
+        damp = 48;
+        break;
+      }
+      case 'mainMove': {
+        // Hoof-scrape telegraph (0..0.34) -> Blistering Horn Charge (0.34..1)
+        const dur = attackDuration > 0 ? attackDuration : 0.56;
+        const t = Math.min(1, stateTime / dur);
+        if (t < 0.34) {
+          const scrape = Math.sin((t / 0.34) * Math.PI * 3);
+          pelY = 0.94;
+          headRotX = 0.55;
+          frShX = -0.48 * Math.max(0, scrape);
+          frElX = 0.68 * Math.max(0, scrape);
+          hornGlow = (t / 0.34) * 0.6;
+        } else {
+          const charge = Math.sin(((t - 0.34) / 0.66) * Math.PI);
+          pelY = 1.04 + charge * 0.08;
+          pelZ = -0.22 + charge * 0.52;
+          headRotX = 0.32 - charge * 0.6;
+          flShX = Math.sin(t * 28) * 0.65;
+          frShX = -Math.sin(t * 28) * 0.65;
+          rlHipX = -flShX;
+          rrHipX = -frShX;
+          hornGlow = 1.0;
+        }
+        damp = 44;
+        break;
+      }
+      case 'special': {
+        // RAGING STAMPEDE FURY: Earth-shaking stomp charge!
+        const dur = attackDuration > 0 ? attackDuration : 0.9;
+        const t = Math.min(1, stateTime / dur);
+        if (t < 0.3) {
+          const crouchT = t / 0.3;
+          pelY = 0.9 - crouchT * 0.14;
+          pelRotX = -0.25 * crouchT;
+          headRotX = 0.62 * crouchT;
+          hornGlow = crouchT * 0.85;
+        } else {
+          const pt = (t - 0.3) / 0.7;
+          const leap = Math.sin(pt * Math.PI);
+          pelY = 1.05 + leap * 0.35;
+          pelZ = -0.22 + leap * 0.66;
+          pelRotX = -0.18 + pt * 0.36;
+          headRotX = -0.5 * leap;
+          flShX = Math.sin(t * 36) * 0.75;
+          frShX = -Math.sin(t * 36) * 0.75;
+          rlHipX = -flShX;
+          rrHipX = -frShX;
+          hornGlow = 1.0;
+          hoofGlow = 1.0;
+        }
+        damp = 48;
+        break;
+      }
+      case 'hit': {
+        const rec = Math.sin(Math.min(1, stateTime / 0.24) * Math.PI) * hitIntensity;
+        pelY = 1.02 - rec * 0.06;
+        headRotX = -0.35 * rec;
+        headRotY = 0.32 * rec;
+        damp = 44;
+        break;
+      }
+      case 'knockback':
+      case 'defeat': {
+        pelY = state === 'defeat' ? 0.56 : 0.82;
+        pelRotX = state === 'defeat' ? -0.42 : -0.35;
+        headRotX = 0.28;
+        flShX = -0.6;
+        frShX = -0.6;
+        damp = 16;
+        break;
+      }
+      case 'victory': {
+        const roar = Math.abs(Math.sin(totalTime * 4.2));
+        pelY = 1.18 + roar * 0.14;
+        pelRotX = -0.44 - roar * 0.14;
+        flShX = -0.82;
+        frShX = -0.82;
+        headRotX = -0.52;
+        hornGlow = 0.6 + roar * 0.4;
+        damp = 16;
+        break;
+      }
+    }
+
+    const alpha = 1 - Math.exp(-damp * dt);
+    const lerp = THREE.MathUtils.lerp;
+
+    rig.pelvis.position.y = lerp(rig.pelvis.position.y, pelY, alpha);
+    rig.pelvis.position.z = lerp(rig.pelvis.position.z, pelZ, alpha);
+    rig.pelvis.rotation.x = lerp(rig.pelvis.rotation.x, pelRotX, alpha);
+    rig.torso.rotation.x = lerp(rig.torso.rotation.x, torsoRotX, alpha);
+    rig.torso.rotation.y = lerp(rig.torso.rotation.y, torsoRotY, alpha);
+    rig.head.rotation.x = lerp(rig.head.rotation.x, headRotX, alpha);
+    rig.head.rotation.y = lerp(rig.head.rotation.y, headRotY, alpha);
+    rig.leftShoulder.rotation.x = lerp(rig.leftShoulder.rotation.x, flShX, alpha);
+    rig.rightShoulder.rotation.x = lerp(rig.rightShoulder.rotation.x, frShX, alpha);
+    rig.leftElbow.rotation.x = lerp(rig.leftElbow.rotation.x, flElX, alpha);
+    rig.rightElbow.rotation.x = lerp(rig.rightElbow.rotation.x, frElX, alpha);
+    rig.leftHip.rotation.x = lerp(rig.leftHip.rotation.x, rlHipX, alpha);
+    rig.rightHip.rotation.x = lerp(rig.rightHip.rotation.x, rrHipX, alpha);
+    if (rig.tailPivot) {
+      rig.tailPivot.rotation.z = lerp(rig.tailPivot.rotation.z, tailRotZ, alpha);
+    }
+
+    (rig.strikeGlows.leftFist.material as THREE.MeshBasicMaterial).opacity = hornGlow;
+    (rig.strikeGlows.rightFist.material as THREE.MeshBasicMaterial).opacity = hornGlow;
+    (rig.strikeGlows.rightFoot.material as THREE.MeshBasicMaterial).opacity = hoofGlow;
+
+    const showBlock = state === 'block';
+    rig.blockShield.visible = showBlock;
+    (rig.blockShield.material as THREE.MeshStandardMaterial).opacity = showBlock
+      ? 0.36 + Math.min(0.4, blockRecoil * 2)
+      : 0;
+
+    const auraMat = rig.specialAura.material as THREE.MeshBasicMaterial;
+    const pulse = 0.5 + 0.5 * Math.sin(totalTime * 6.5);
+    if (specialReady || state === 'special' || state === 'mainMove') {
+      auraMat.opacity = state === 'special' ? 0.94 : state === 'mainMove' ? 0.72 : 0.35 + pulse * 0.3;
+      const sc = state === 'special' ? 1.55 : 1.15 + pulse * 0.14;
+      rig.specialAura.scale.set(sc, sc, 1);
+    } else {
+      auraMat.opacity = 0.18 + pulse * 0.1;
+      rig.specialAura.scale.setScalar(1.0);
+    }
+
+    for (let i = 0; i < rig.flashMaterials.length; i++) {
+      const m = rig.flashMaterials[i];
+      const base = rig.baseEmissives[i];
+      if (hitFlash > 0.01) {
+        m.emissive.setRGB(
+          base.r + hitFlash * 0.92,
+          base.g + hitFlash * 0.25,
+          base.b + hitFlash * 0.14,
         );
       } else {
         m.emissive.copy(base);

@@ -382,6 +382,7 @@ export class GameManager extends xb.Script {
       }
       this.cameraManager.reset();
       if (this.p1 && this.p2) {
+        this.p2.swapFighter(this.selectedP2, this.stageRoot);
         this.p1.resetForRound(-2.1, 1, false);
         this.p2.resetForRound(2.1, -1, false);
       }
@@ -502,7 +503,11 @@ export class GameManager extends xb.Script {
     this.inputManager.setAllowArrowsForP1(this.gameMode !== 'PVP');
 
     this.p1.swapFighter(this.selectedP1, this.stageRoot);
-    this.p2.swapFighter(this.selectedP2, this.stageRoot);
+    if (this.gameMode === 'BEAST_TRIAL') {
+      this.p2.swapToBull(this.stageRoot);
+    } else {
+      this.p2.swapFighter(this.selectedP2, this.stageRoot);
+    }
     if (this.arenaManager.arenaId !== this.selectedArena) {
       this.arenaManager.loadArena(
         this.selectedArena,
@@ -526,6 +531,7 @@ export class GameManager extends xb.Script {
     this.maxCombo = 0;
 
     this.beginRound(true);
+    this.cameraManager.triggerIntroPan();
 
     const arenaCfg = ARENA_MAP[this.selectedArena];
     this.audioManager.playTrack(arenaCfg.musicStyle);
@@ -536,21 +542,29 @@ export class GameManager extends xb.Script {
     this.emitSnapshot();
 
     this.audioManager.playSFX('entrance');
-
-    // Two-character Hindi banter exchange at match start: P1 intro -> P2 witty reply!
-    this.dialogueManager.trigger(this.selectedP1, 'intro', {
-      opponentId: this.selectedP2,
-      preferredTags: ['entrance', 'boss'],
-      triggerReason: 'match-intro',
-      followUp: {
-        fighterId: this.selectedP2,
-        category: 'matchStart',
-        delayMs: 360,
-        opponentId: this.selectedP1,
-        preferredTags: ['matchStart', 'darshilLink'],
-        triggerReason: 'match-start-reply',
-      },
-    });
+    if (this.gameMode === 'BEAST_TRIAL') {
+      this.audioManager.playSFX('bull_snort');
+      this.audioManager.playSFX('crowd_roar');
+      this.dialogueManager.trigger(this.selectedP1, 'intro', {
+        preferredTags: ['entrance', 'boss'],
+        triggerReason: 'beast-trial-intro',
+      });
+    } else {
+      // Two-character Hindi banter exchange at match start: P1 intro -> P2 witty reply!
+      this.dialogueManager.trigger(this.selectedP1, 'intro', {
+        opponentId: this.selectedP2,
+        preferredTags: ['entrance', 'boss'],
+        triggerReason: 'match-intro',
+        followUp: {
+          fighterId: this.selectedP2,
+          category: 'matchStart',
+          delayMs: 360,
+          opponentId: this.selectedP1,
+          preferredTags: ['matchStart', 'darshilLink'],
+          triggerReason: 'match-start-reply',
+        },
+      });
+    }
   }
 
   private beginRound(resetMeter: boolean): void {
@@ -579,14 +593,21 @@ export class GameManager extends xb.Script {
           : `ROUND ${this.roundNumber}`;
 
     if (this.roundNumber === 2) {
-      this.dialogueManager.trigger(this.selectedP2, 'matchStart', {
-        opponentId: this.selectedP1,
-        preferredTags: ['matchStart', 'darshilLink'],
-        triggerReason: 'round-2-start',
-      });
+      if (this.p2.isBeast) {
+        this.audioManager.playSFX('bull_snort');
+        this.dialogueManager.trigger(this.selectedP1, 'taunt', {
+          triggerReason: 'beast-round-2',
+        });
+      } else {
+        this.dialogueManager.trigger(this.selectedP2, 'matchStart', {
+          opponentId: this.selectedP1,
+          preferredTags: ['matchStart', 'darshilLink'],
+          triggerReason: 'round-2-start',
+        });
+      }
     } else if (this.roundNumber === 3) {
       this.dialogueManager.trigger(this.selectedP1, 'comeback', {
-        opponentId: this.selectedP2,
+        opponentId: this.p2.isBeast ? undefined : this.selectedP2,
         preferredTags: ['comeback'],
         triggerReason: 'final-round-comeback',
       });
@@ -698,6 +719,13 @@ export class GameManager extends xb.Script {
       if (isActiveCombat) {
         if (this.gameMode === 'PVP') {
           p2Input = this.inputManager.samplePlayer(2);
+        } else if (this.gameMode === 'BEAST_TRIAL') {
+          p2Input = this.aiController.computeBullInput(
+            this.settingsManager.get().aiDifficulty,
+            this.p2,
+            this.p1,
+            simDt,
+          );
         } else if (this.gameMode === 'TRAINING') {
           p2Input = this.aiController.computeTrainingDummyInput(
             this.trainingDummyMode,
@@ -817,17 +845,26 @@ export class GameManager extends xb.Script {
     res: {
       triggeredMainMove: boolean;
       triggeredSpecial: boolean;
-      startedAttack: 'punch' | 'kick' | 'combo' | 'mainMove' | 'special' | null;
+      triggeredDash: boolean;
+      startedAttack: 'punch' | 'kick' | 'combo' | 'throw' | 'mainMove' | 'special' | null;
       jumped: boolean;
     },
   ): void {
     if (res.jumped) this.inputManager.consumeAction(slot, 'jump');
     if (res.triggeredMainMove) this.inputManager.consumeAction(slot, 'mainMove');
     if (res.triggeredSpecial) this.inputManager.consumeAction(slot, 'special');
-    if (res.startedAttack === 'punch' || res.startedAttack === 'combo') {
+    if (
+      res.startedAttack === 'punch' ||
+      res.startedAttack === 'combo' ||
+      res.startedAttack === 'throw'
+    ) {
       this.inputManager.consumeAction(slot, 'punch');
     }
-    if (res.startedAttack === 'kick' || res.startedAttack === 'combo') {
+    if (
+      res.startedAttack === 'kick' ||
+      res.startedAttack === 'combo' ||
+      res.startedAttack === 'throw'
+    ) {
       this.inputManager.consumeAction(slot, 'kick');
     }
   }
@@ -837,7 +874,8 @@ export class GameManager extends xb.Script {
     res: {
       triggeredMainMove: boolean;
       triggeredSpecial: boolean;
-      startedAttack: 'punch' | 'kick' | 'combo' | 'mainMove' | 'special' | null;
+      triggeredDash: boolean;
+      startedAttack: 'punch' | 'kick' | 'combo' | 'throw' | 'mainMove' | 'special' | null;
       jumped: boolean;
     },
   ): void {
@@ -845,9 +883,18 @@ export class GameManager extends xb.Script {
       this.audioManager.playSFX('jump');
       this.particleSystem.spawnDust(fighter.x, 0, 0, 5);
     }
+    if (res.triggeredDash) {
+      this.audioManager.playSFX('dash');
+      this.particleSystem.spawnDust(fighter.x, 0, 0, 6, -fighter.vx * 0.4);
+    }
     if (res.triggeredSpecial) {
       const opponent = fighter.slot === 1 ? this.p2 : this.p1;
-      this.audioManager.playMegaSFX(fighter.config.megaMove.sfxStyle);
+      if (fighter.isBeast) {
+        this.audioManager.playSFX('bull_charge');
+        this.audioManager.playSFX('crowd_roar');
+      } else {
+        this.audioManager.playMegaSFX(fighter.config.megaMove.sfxStyle);
+      }
       this.specialBannerText = `MEGA MOVE — ${fighter.config.displayName}: ${fighter.config.megaMove.name}!`;
       this.specialBannerColor = fighter.config.accentHex;
       this.specialBannerTimer = 1.75;
@@ -859,16 +906,18 @@ export class GameManager extends xb.Script {
         fighter.config.appearance.vfxColor,
       );
       this.arenaManager.triggerCrowdCheer(1.0);
-      this.dialogueManager.trigger(fighter.config.id, 'special', {
-        forceSignature: Math.random() < 0.52,
-        opponentId: opponent.config.id,
-        preferredTags: ['special', 'boss', 'pokemon'],
-        triggerReason: 'special-move',
-      });
+      if (!fighter.isBeast) {
+        this.dialogueManager.trigger(fighter.config.id, 'special', {
+          forceSignature: Math.random() < 0.52,
+          opponentId: opponent.isBeast ? undefined : opponent.config.id,
+          preferredTags: ['special', 'boss', 'pokemon'],
+          triggerReason: 'special-move',
+        });
+      }
       this.vibrate(45);
     } else if (res.triggeredMainMove) {
       const opponent = fighter.slot === 1 ? this.p2 : this.p1;
-      this.audioManager.playSFX('main_move');
+      this.audioManager.playSFX(fighter.isBeast ? 'bull_snort' : 'main_move');
       this.specialBannerText = `${fighter.config.displayName}: ${fighter.config.mainMove.name}!`;
       this.specialBannerColor = fighter.config.accentHex;
       this.specialBannerTimer = 1.15;
@@ -880,14 +929,18 @@ export class GameManager extends xb.Script {
         fighter.facing,
       );
       this.arenaManager.triggerCrowdCheer(0.65);
-      this.dialogueManager.trigger(fighter.config.id, 'attack', {
-        opponentId: opponent.config.id,
-        preferredTags: ['heavyHit'],
-        triggerReason: 'main-move',
-      });
+      if (!fighter.isBeast) {
+        this.dialogueManager.trigger(fighter.config.id, 'attack', {
+          opponentId: opponent.isBeast ? undefined : opponent.config.id,
+          preferredTags: ['heavyHit'],
+          triggerReason: 'main-move',
+        });
+      }
       this.vibrate(24);
+    } else if (res.startedAttack === 'throw') {
+      this.audioManager.playSFX('grab_throw');
     } else if (res.startedAttack === 'punch' || res.startedAttack === 'kick') {
-      this.audioManager.playSFX('whiff');
+      this.audioManager.playSFX(fighter.isBeast ? 'bull_snort' : 'whiff');
     }
   }
 
@@ -918,24 +971,27 @@ export class GameManager extends xb.Script {
       isCombo: hit.isComboFinisher,
       label: hit.blocked
         ? `BLOCKED -${hit.damage}`
-        : hit.isSpecial
-          ? `MEGA! -${hit.damage}`
-          : hit.isMainMove
-            ? `${attacker.config.mainMove.name}! -${hit.damage}`
-            : hit.isComboFinisher
-              ? `COMBO! -${hit.damage}`
-              : `-${hit.damage}`,
+        : hit.isThrow
+          ? `SLAM! -${hit.damage}`
+          : hit.isSpecial
+            ? `MEGA! -${hit.damage}`
+            : hit.isMainMove
+              ? `${attacker.config.mainMove.name}! -${hit.damage}`
+              : hit.isComboFinisher
+                ? `COMBO! -${hit.damage}`
+                : `-${hit.damage}`,
     });
 
     if (hit.blocked) {
       this.audioManager.playSFX('block');
       this.particleSystem.spawnBlockBurst(hit.hitX, hit.hitY, 0.25);
-      this.cameraManager.addShake(0.1, attacker.facing, 0.08);
-      this.hitstopTimer = 0.024;
+      this.cameraManager.addShake(0.11, attacker.facing, 0.08);
+      this.hitstopTimer = 0.028;
       this.hitstopVictimSlot = defender.slot;
       this.vibrate(14);
     } else if (hit.isSpecial) {
-      this.audioManager.playSFX('special_hit');
+      this.audioManager.playSFX(attacker.isBeast ? 'bull_charge' : 'special_hit');
+      this.audioManager.playSFX('crowd_roar');
       this.particleSystem.spawnSpecialBurst(
         hit.hitX,
         hit.hitY,
@@ -943,14 +999,14 @@ export class GameManager extends xb.Script {
         attacker.config.appearance.vfxColor,
         attacker.facing,
       );
-      this.cameraManager.addShake(0.58, attacker.facing, 0.52);
-      this.hitstopTimer = 0.085;
+      this.cameraManager.addShake(0.64, attacker.facing, 0.62);
+      this.hitstopTimer = 0.095;
       this.hitstopVictimSlot = defender.slot;
       this.physicsManager.applyPropShockwave(hit.hitX, hit.hitY, 16, 9);
       this.arenaManager.triggerCrowdCheer(1.0);
       this.vibrate([40, 28, 72]);
-    } else if (hit.isMainMove) {
-      this.audioManager.playSFX('combo_hit');
+    } else if (hit.isMainMove || hit.isThrow) {
+      this.audioManager.playSFX(hit.isThrow ? 'grab_throw' : 'combo_hit');
       this.particleSystem.spawnMainMoveBurst(
         hit.hitX,
         hit.hitY,
@@ -958,17 +1014,20 @@ export class GameManager extends xb.Script {
         attacker.config.mainMove.vfxColor,
         attacker.facing,
       );
-      this.cameraManager.addShake(0.36, attacker.facing, 0.34);
-      this.hitstopTimer = 0.058;
+      this.cameraManager.addShake(0.42, attacker.facing, 0.4);
+      this.hitstopTimer = 0.072;
       this.hitstopVictimSlot = defender.slot;
       this.physicsManager.applyPropShockwave(hit.hitX, hit.hitY, 10, 7);
-      this.arenaManager.triggerCrowdCheer(0.8);
+      this.arenaManager.triggerCrowdCheer(0.85);
       this.vibrate([22, 18, 38]);
     } else {
       const heavyHit = hit.kind === 'kick' || hit.isComboFinisher;
       this.audioManager.playSFX(
         hit.isComboFinisher ? 'combo_hit' : heavyHit ? 'kick' : 'punch',
       );
+      if (hit.isComboFinisher) {
+        this.audioManager.playSFX('crowd_roar');
+      }
       // Orange / fiery red impact sparks on clean hits
       this.particleSystem.spawnHitSparks(
         hit.hitX,
@@ -979,12 +1038,12 @@ export class GameManager extends xb.Script {
         attacker.facing,
       );
       this.cameraManager.addShake(
-        hit.isComboFinisher ? 0.32 : heavyHit ? 0.2 : 0.12,
+        hit.isComboFinisher ? 0.36 : heavyHit ? 0.22 : 0.12,
         attacker.facing,
-        hit.isComboFinisher ? 0.34 : heavyHit ? 0.14 : 0.06,
+        hit.isComboFinisher ? 0.38 : heavyHit ? 0.16 : 0.06,
       );
-      // Crisp 40-60ms hit-stop on heavy strikes (never freezes UI controls)
-      this.hitstopTimer = hit.isComboFinisher ? 0.06 : heavyHit ? 0.048 : 0.036;
+      // Dynamic Tekken-style Hitstop (3-6 frames: ~50-85ms on heavy/finishers)
+      this.hitstopTimer = hit.isComboFinisher ? 0.078 : heavyHit ? 0.056 : 0.036;
       this.hitstopVictimSlot = defender.slot;
       if (hit.isComboFinisher) {
         this.physicsManager.applyPropShockwave(hit.hitX, hit.hitY, 9, 7);
@@ -993,47 +1052,50 @@ export class GameManager extends xb.Script {
       this.vibrate(hit.isComboFinisher ? [18, 22, 34] : heavyHit ? 24 : 16);
 
       // Smart contextual two-character Hindi banter during combat!
-      if (!this.firstHitTriggered) {
+      if (!attacker.isBeast && !this.firstHitTriggered) {
         this.firstHitTriggered = true;
         this.dialogueManager.trigger(attacker.config.id, 'attack', {
-          opponentId: defender.config.id,
+          opponentId: defender.isBeast ? undefined : defender.config.id,
           preferredTags: ['firstHit', 'boss'],
           triggerReason: 'first-hit',
         });
       } else if (
+        !attacker.isBeast &&
         !this.dominanceTriggered &&
         defender.health > 0 &&
         attacker.health >= defender.health + 35
       ) {
         this.dominanceTriggered = true;
         this.dialogueManager.trigger(attacker.config.id, 'taunt', {
-          opponentId: defender.config.id,
+          opponentId: defender.isBeast ? undefined : defender.config.id,
           preferredTags: ['dominating'],
           triggerReason: 'dominating-lead',
         });
-      } else if (hit.attackerCombo >= 3) {
+      } else if (!attacker.isBeast && hit.attackerCombo >= 3) {
         this.dialogueManager.trigger(attacker.config.id, 'combo', {
-          opponentId: defender.config.id,
+          opponentId: defender.isBeast ? undefined : defender.config.id,
           preferredTags: ['combo'],
           triggerReason: 'combo-3plus',
-          followUp: {
-            fighterId: defender.config.id,
-            category: 'reaction',
-            delayMs: 320,
-            opponentId: attacker.config.id,
-            triggerReason: 'combo-reaction',
-          },
+          followUp: defender.isBeast
+            ? undefined
+            : {
+                fighterId: defender.config.id,
+                category: 'reaction',
+                delayMs: 320,
+                opponentId: attacker.config.id,
+                triggerReason: 'combo-reaction',
+              },
         });
-      } else if (Math.random() < (heavyHit ? 0.34 : 0.22)) {
+      } else if (!attacker.isBeast && Math.random() < (heavyHit ? 0.34 : 0.22)) {
         this.dialogueManager.trigger(attacker.config.id, 'attack', {
-          opponentId: defender.config.id,
+          opponentId: defender.isBeast ? undefined : defender.config.id,
           preferredTags: heavyHit ? ['heavyHit'] : undefined,
           triggerReason: heavyHit ? 'heavy-hit' : 'clean-attack',
         });
-      } else if (Math.random() < 0.28) {
+      } else if (!defender.isBeast && Math.random() < 0.28) {
         const reactCat = Math.random() < 0.6 ? 'reaction' : 'taunt';
         this.dialogueManager.trigger(defender.config.id, reactCat, {
-          opponentId: attacker.config.id,
+          opponentId: attacker.isBeast ? undefined : attacker.config.id,
           preferredTags: reactCat === 'reaction' ? ['reaction'] : undefined,
           triggerReason: reactCat === 'reaction' ? 'hit-reaction' : 'counter-taunt',
         });
@@ -1041,6 +1103,7 @@ export class GameManager extends xb.Script {
 
       // Low-health comeback declaration (< 30% HP)
       if (
+        !defender.isBeast &&
         defender.slot === 1 &&
         !this.p1ComebackTriggered &&
         defender.health > 0 &&
@@ -1048,11 +1111,12 @@ export class GameManager extends xb.Script {
       ) {
         this.p1ComebackTriggered = true;
         this.dialogueManager.trigger(defender.config.id, 'comeback', {
-          opponentId: attacker.config.id,
+          opponentId: attacker.isBeast ? undefined : attacker.config.id,
           preferredTags: ['comeback', 'lowHealth'],
           triggerReason: 'low-health-comeback',
         });
       } else if (
+        !defender.isBeast &&
         defender.slot === 2 &&
         !this.p2ComebackTriggered &&
         defender.health > 0 &&
@@ -1060,7 +1124,7 @@ export class GameManager extends xb.Script {
       ) {
         this.p2ComebackTriggered = true;
         this.dialogueManager.trigger(defender.config.id, 'comeback', {
-          opponentId: attacker.config.id,
+          opponentId: attacker.isBeast ? undefined : attacker.config.id,
           preferredTags: ['comeback', 'lowHealth'],
           triggerReason: 'low-health-comeback',
         });
@@ -1075,11 +1139,13 @@ export class GameManager extends xb.Script {
 
   private concludeRound(): void {
     this.audioManager.playSFX('ko');
-    this.cameraManager.addShake(0.45);
+    this.audioManager.playSFX('crowd_roar');
+    this.cameraManager.addShake(0.55);
     this.arenaManager.triggerCrowdCheer(1.0);
-    // Brief cinematic slow-motion on final KO hit (auto-restores to 1.0x in 0.62s)
+    // Dramatic Tekken slow-motion KO zoom before post-match victory orbit!
     if (this.p1.health <= 0 || this.p2.health <= 0) {
-      this.koSlowMoTimer = 0.62;
+      this.koSlowMoTimer = 0.72;
+      this.cameraManager.triggerKOFocus(this.p1.health >= this.p2.health ? this.p1.x : this.p2.x);
     }
     this.inputManager.setCombatCaptureActive(false);
 
@@ -1088,13 +1154,17 @@ export class GameManager extends xb.Script {
       this.p1Rounds++;
       this.p1.setState('victory');
       this.p2.setState('defeat');
-      this.cameraManager.triggerVictoryFocus(this.p1.x);
+      if (this.p1Rounds >= ROUNDS_TO_WIN) {
+        this.cameraManager.triggerVictoryFocus(this.p1.x);
+      }
     } else {
       this.winnerSlot = 2;
       this.p2Rounds++;
       this.p2.setState('victory');
       this.p1.setState('defeat');
-      this.cameraManager.triggerVictoryFocus(this.p2.x);
+      if (this.p2Rounds >= ROUNDS_TO_WIN) {
+        this.cameraManager.triggerVictoryFocus(this.p2.x);
+      }
     }
 
     const winnerFighter = this.winnerSlot === 1 ? this.p1 : this.p2;
@@ -1106,11 +1176,15 @@ export class GameManager extends xb.Script {
       this.audioManager.playSFX(
         this.matchWinnerSlot === 1 ? 'victory' : 'defeat',
       );
-      this.dialogueManager.trigger(winnerFighter.config.id, 'victory', {
-        opponentId: loserFighter.config.id,
-        preferredTags: ['victory'],
-        triggerReason: 'match-victory',
-      });
+      if (winnerFighter.isBeast) {
+        this.audioManager.playSFX('bull_snort');
+      } else {
+        this.dialogueManager.trigger(winnerFighter.config.id, 'victory', {
+          opponentId: loserFighter.isBeast ? undefined : loserFighter.config.id,
+          preferredTags: ['victory'],
+          triggerReason: 'match-victory',
+        });
+      }
 
       if (this.gameMode === 'TOURNAMENT') {
         this.tournamentManager.recordPlayerMatchResult(
@@ -1126,11 +1200,15 @@ export class GameManager extends xb.Script {
           ? `TIME UP! ${winnerFighter.config.displayName} TAKES ROUND ${this.roundNumber}`
           : `K.O.! ${winnerFighter.config.displayName} WINS ROUND ${this.roundNumber}`;
       this.roundEndTimer = 2.8;
-      this.dialogueManager.trigger(loserFighter.config.id, 'defeat', {
-        opponentId: winnerFighter.config.id,
-        preferredTags: ['defeat', 'loss'],
-        triggerReason: 'round-defeat',
-      });
+      if (loserFighter.isBeast) {
+        this.audioManager.playSFX('bull_snort');
+      } else {
+        this.dialogueManager.trigger(loserFighter.config.id, 'defeat', {
+          opponentId: winnerFighter.isBeast ? undefined : winnerFighter.config.id,
+          preferredTags: ['defeat', 'loss'],
+          triggerReason: 'round-defeat',
+        });
+      }
       this.screenState = 'ROUND_RESULT';
       this.onScreenChangeListeners.forEach((cb) => cb('ROUND_RESULT'));
     }
@@ -1150,9 +1228,10 @@ export class GameManager extends xb.Script {
   getSnapshot(): MatchSnapshot {
     const p1Cfg = this.p1?.config ?? FIGHTER_MAP[this.selectedP1];
     const p2Cfg = this.p2?.config ?? FIGHTER_MAP[this.selectedP2];
+    const p2Id = this.p2?.isBeast ? 'BEAST_BULL' : p2Cfg.id;
     return {
       p1Id: p1Cfg.id,
-      p2Id: p2Cfg.id,
+      p2Id,
       p1Health: this.p1?.health ?? p1Cfg.maxHealth,
       p1MaxHealth: this.p1?.maxHealth ?? p1Cfg.maxHealth,
       p2Health: this.p2?.health ?? p2Cfg.maxHealth,

@@ -29,6 +29,8 @@ export interface FighterRig {
     rightFoot: THREE.Mesh;
   };
   ponytailOrExtra: THREE.Object3D | null;
+  tailPivot?: THREE.Group;
+  isBeast?: boolean;
   blockShield: THREE.Mesh;
   specialAura: THREE.Mesh;
   contactShadow: THREE.Mesh;
@@ -1113,42 +1115,79 @@ export function buildFighterRig(config: FighterConfig): FighterRig {
   const shadowTex = createContactShadowTexture();
   textures.push(outfitTex, pantsTex, faceTex, shadowTex);
 
-  // Calibrated PBR material separation (roughness contrast >= 0.25 between cloth, trim & metal)
+  // Subtle procedural micro-weave bump maps for Tekken-style cloth, leather & skin sheen under rim lights
+  const makeMicroBump = (contrast: number, grainSize: number) => {
+    const c = document.createElement('canvas');
+    c.width = 128;
+    c.height = 128;
+    const cx = c.getContext('2d')!;
+    cx.fillStyle = '#808080';
+    cx.fillRect(0, 0, 128, 128);
+    for (let y = 0; y < 128; y += grainSize) {
+      for (let x = 0; x < 128; x += grainSize) {
+        const delta = Math.floor((Math.random() - 0.5) * contrast);
+        const v = Math.max(0, Math.min(255, 128 + delta));
+        cx.fillStyle = `rgb(${v},${v},${v})`;
+        cx.fillRect(x, y, grainSize, grainSize);
+      }
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = THREE.RepeatWrapping;
+    t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(4, 4);
+    textures.push(t);
+    return t;
+  };
+  const clothBump = makeMicroBump(46, 2);
+  const leatherBump = makeMicroBump(32, 3);
+  const skinBump = makeMicroBump(18, 2);
+
+  // Calibrated PBR material separation (roughness contrast + subtle sweat/sheen highlights)
   const skinMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: a.skinTone,
-      roughness: 0.48,
-      metalness: 0.04,
+      bumpMap: skinBump,
+      bumpScale: 0.004,
+      roughness: 0.4,
+      metalness: 0.05,
+      envMapIntensity: 1.18,
       emissive: new THREE.Color(a.skinTone).multiplyScalar(0.05),
     }),
   );
   const faceMat = trackMat(
     new THREE.MeshStandardMaterial({
       map: faceTex,
-      roughness: 0.46,
-      metalness: 0.03,
+      bumpMap: skinBump,
+      bumpScale: 0.003,
+      roughness: 0.42,
+      metalness: 0.04,
+      envMapIntensity: 1.12,
       emissive: new THREE.Color(a.skinTone).multiplyScalar(0.06),
     }),
   );
   const primaryMat = trackMat(
     new THREE.MeshStandardMaterial({
       map: outfitTex,
-      roughness: isTailoredBlazer ? 0.78 : 0.72,
-      metalness: isTailoredBlazer ? 0.03 : 0.06,
+      bumpMap: clothBump,
+      bumpScale: isTailoredBlazer ? 0.012 : 0.016,
+      roughness: isTailoredBlazer ? 0.72 : 0.68,
+      metalness: isTailoredBlazer ? 0.04 : 0.07,
     }),
   );
   const secondaryMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: a.secondaryColor,
-      roughness: isTailoredBlazer ? 0.62 : 0.4,
-      metalness: isTailoredBlazer ? 0.05 : 0.22,
+      bumpMap: clothBump,
+      bumpScale: 0.01,
+      roughness: isTailoredBlazer ? 0.58 : 0.38,
+      metalness: isTailoredBlazer ? 0.06 : 0.24,
     }),
   );
   const accentMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: a.accentColor,
-      roughness: isTailoredBlazer ? 0.54 : 0.26,
-      metalness: isTailoredBlazer ? 0.12 : 0.58,
+      roughness: isTailoredBlazer ? 0.54 : 0.24,
+      metalness: isTailoredBlazer ? 0.14 : 0.62,
       emissive: new THREE.Color(a.accentColor).multiplyScalar(
         isTailoredBlazer ? 0.02 : 0.18,
       ),
@@ -1157,15 +1196,19 @@ export function buildFighterRig(config: FighterConfig): FighterRig {
   const pantsMat = trackMat(
     new THREE.MeshStandardMaterial({
       map: pantsTex,
-      roughness: isTailoredBlazer ? 0.74 : 0.8,
+      bumpMap: clothBump,
+      bumpScale: 0.015,
+      roughness: isTailoredBlazer ? 0.7 : 0.76,
       metalness: 0.04,
     }),
   );
   const shoeMat = trackMat(
     new THREE.MeshStandardMaterial({
       color: a.shoeColor,
-      roughness: isTailoredBlazer ? 0.42 : 0.36,
-      metalness: isTailoredBlazer ? 0.06 : 0.2,
+      bumpMap: leatherBump,
+      bumpScale: 0.012,
+      roughness: isTailoredBlazer ? 0.36 : 0.32,
+      metalness: isTailoredBlazer ? 0.08 : 0.22,
     }),
   );
   const soleMat = trackMat(
@@ -2283,11 +2326,20 @@ export function buildFighterRig(config: FighterConfig): FighterRig {
       ),
     );
 
-  // Build sculpted articulated arms
+  // Build sculpted articulated arms with rounded deltoid cap & finger-silhouette fist
   const buildArm = (side: -1 | 1) => {
     const shoulder = new THREE.Group();
-    shoulder.position.set(side * 0.375 * a.shoulderScale, 0.495, 0);
+    shoulder.position.set(side * 0.365 * a.shoulderScale, 0.495, 0);
     torso.add(shoulder);
+
+    // Seamless anatomical deltoid cap so wide swings never reveal gaps at the clavicle
+    const deltoidCap = new THREE.Mesh(
+      trackGeo(new THREE.SphereGeometry(0.094 * a.limbThickness, 12, 10)),
+      config.id === 'MNOJ' ? skinMat : primaryMat,
+    );
+    deltoidCap.scale.set(1.06, 1.0, 0.96);
+    deltoidCap.castShadow = true;
+    shoulder.add(deltoidCap);
 
     const upperArm = new THREE.Mesh(
       upperArmGeo,
@@ -2384,17 +2436,37 @@ export function buildFighterRig(config: FighterConfig): FighterRig {
         elbow.add(watchFace);
       }
 
-      // Natural bare sculpted human hand/fist matching reference turnaround
-      const handFist = new THREE.Mesh(
-        trackGeo(new THREE.DodecahedronGeometry(0.092 * a.limbThickness, 1)),
+      // Natural bare sculpted human hand/fist + thumb silhouette
+      const wristBridge = new THREE.Mesh(
+        trackGeo(new THREE.SphereGeometry(0.056 * a.limbThickness, 10, 8)),
         skinMat,
       );
-      handFist.position.set(0, -0.382, 0.02);
-      handFist.scale.set(0.95, 1.05, 1.16);
+      wristBridge.position.set(0, -0.34, 0.01);
+      elbow.add(wristBridge);
+
+      const handFist = new THREE.Mesh(
+        trackGeo(new THREE.BoxGeometry(0.096 * a.limbThickness, 0.104 * a.limbThickness, 0.118 * a.limbThickness)),
+        skinMat,
+      );
+      handFist.position.set(0, -0.388, 0.024);
       handFist.castShadow = true;
       elbow.add(handFist);
+
+      const thumbBridge = new THREE.Mesh(
+        trackGeo(new THREE.CapsuleGeometry(0.022 * a.limbThickness, 0.042 * a.limbThickness, 4, 6)),
+        skinMat,
+      );
+      thumbBridge.position.set(-side * 0.046 * a.limbThickness, -0.375, 0.068);
+      thumbBridge.rotation.set(0.55, 0, side * 0.38);
+      elbow.add(thumbBridge);
     } else {
       // Layered martial-arts wrist wrap + metallic band
+      const wristBridge = new THREE.Mesh(
+        trackGeo(new THREE.SphereGeometry(0.058 * a.limbThickness, 10, 8)),
+        skinMat,
+      );
+      wristBridge.position.set(0, -0.335, 0.01);
+      elbow.add(wristBridge);
       const cuff = new THREE.Mesh(
         trackGeo(
           new THREE.CylinderGeometry(
@@ -2474,6 +2546,14 @@ export function buildFighterRig(config: FighterConfig): FighterRig {
       );
       knucklePad.position.set(0, -0.405, 0.075);
       elbow.add(knucklePad);
+
+      const gloveThumb = new THREE.Mesh(
+        trackGeo(new THREE.CapsuleGeometry(0.024 * a.limbThickness, 0.04 * a.limbThickness, 4, 6)),
+        gloveMat,
+      );
+      gloveThumb.position.set(-side * 0.052 * a.limbThickness, -0.372, 0.068);
+      gloveThumb.rotation.set(0.55, 0, side * 0.4);
+      elbow.add(gloveThumb);
     }
 
     const fistTip = new THREE.Object3D();
@@ -2490,11 +2570,18 @@ export function buildFighterRig(config: FighterConfig): FighterRig {
   const leftArm = buildArm(-1);
   const rightArm = buildArm(1);
 
-  // Build sculpted articulated legs
+  // Build sculpted articulated legs with seamless hip & ankle joint bridges
   const buildLeg = (side: -1 | 1) => {
     const hip = new THREE.Group();
-    hip.position.set(side * 0.158 * a.hipWidth, -0.05, 0);
+    hip.position.set(side * 0.155 * a.hipWidth, -0.05, 0);
     pelvis.add(hip);
+
+    const hipSocket = new THREE.Mesh(
+      trackGeo(new THREE.SphereGeometry(0.114 * a.limbThickness, 12, 10)),
+      pantsMat,
+    );
+    hipSocket.castShadow = true;
+    hip.add(hipSocket);
 
     const thigh = new THREE.Mesh(thighGeo, pantsMat);
     thigh.castShadow = true;
@@ -2530,7 +2617,14 @@ export function buildFighterRig(config: FighterConfig): FighterRig {
     shin.castShadow = true;
     knee.add(shin);
 
-    // Pant ankle hem / cuff
+    // Pant ankle hem / cuff + ankle bridge sphere
+    const ankleJoint = new THREE.Mesh(
+      trackGeo(new THREE.SphereGeometry(0.068 * a.limbThickness, 10, 8)),
+      isTailoredBlazer ? skinMat : pantsMat,
+    );
+    ankleJoint.position.y = -0.455;
+    knee.add(ankleJoint);
+
     const ankleCuff = new THREE.Mesh(
       trackGeo(
         new THREE.TorusGeometry(

@@ -31,6 +31,8 @@ export class ArenaManager {
   private crowdExcitement = 0;
   private keyLight: THREE.DirectionalLight | null = null;
   private maxAnisotropy = 4;
+  private ambientMotes: THREE.Points | null = null;
+  private ambientMoteVel: Float32Array | null = null;
 
   constructor(private physics: PhysicsManager) {
     this.container.name = 'ArenaContainer';
@@ -56,15 +58,21 @@ export class ArenaManager {
     // Procedural gradient sky dome
     this.addSkyDome(cfg.skyTop, cfg.skyBottom);
 
-    // Balanced lighting rig (warm key + cool hemisphere fill + rim light)
+    // Balanced 3-point lighting rig (warm key + cool hemisphere fill + strong rim silhouette light)
     const hemi = new THREE.HemisphereLight(
       arenaId === 'SHIV_LEHARI'
         ? 0x6d7cff
         : arenaId === 'CAFE_SHOWDOWN'
           ? 0xffd29d
-          : 0xbfe3ff,
-      arenaId === 'CAFE_SHOWDOWN' ? 0x452715 : 0x574432,
-      arenaId === 'SHIV_LEHARI' ? 0.9 : 1.15,
+          : arenaId === 'ROYAL_COLOSSEUM'
+            ? 0xfde68a
+            : 0xbfe3ff,
+      arenaId === 'CAFE_SHOWDOWN'
+        ? 0x452715
+        : arenaId === 'ROYAL_COLOSSEUM'
+          ? 0x6b3a1a
+          : 0x574432,
+      arenaId === 'SHIV_LEHARI' ? 0.92 : 1.18,
     );
     this.container.add(hemi);
 
@@ -73,8 +81,10 @@ export class ArenaManager {
         ? 0xffb366
         : arenaId === 'CAFE_SHOWDOWN'
           ? 0xffe0b2
-          : 0xfff3dc,
-      arenaId === 'SHIV_LEHARI' ? 1.85 : 2.25,
+          : arenaId === 'ROYAL_COLOSSEUM'
+            ? 0xffdfb0
+            : 0xfff3dc,
+      arenaId === 'SHIV_LEHARI' ? 1.9 : arenaId === 'ROYAL_COLOSSEUM' ? 2.4 : 2.25,
     );
     key.position.set(7, 14, 9);
     key.castShadow = !isSoftwareGl && quality !== 'low';
@@ -91,10 +101,14 @@ export class ArenaManager {
     this.keyLight = key;
     this.container.add(key);
 
-    // Cool rim backlight for strong fighter silhouette separation
+    // Cool rim backlight for strong Tekken-style fighter silhouette separation
     const rim = new THREE.DirectionalLight(
-      arenaId === 'CAFE_SHOWDOWN' ? 0xf59e0b : 0x7dd3fc,
-      0.85,
+      arenaId === 'CAFE_SHOWDOWN'
+        ? 0xf59e0b
+        : arenaId === 'ROYAL_COLOSSEUM'
+          ? 0x60a5fa
+          : 0x7dd3fc,
+      arenaId === 'ROYAL_COLOSSEUM' ? 1.05 : 0.9,
     );
     rim.position.set(-8, 7, -9);
     this.container.add(rim);
@@ -104,7 +118,7 @@ export class ArenaManager {
         this.buildDCICoachingArena(quality);
         break;
       case 'CAFE_SHOWDOWN':
-        this.buildCafeShowdownArena();
+        this.buildCafeShowdownArena(quality);
         break;
       case 'SHIV_LEHARI':
         this.buildShivLehariStreetArena(quality);
@@ -112,7 +126,12 @@ export class ArenaManager {
       case 'BALCHANDPARA':
         this.buildBalchandparaMohallaArena(quality);
         break;
+      case 'ROYAL_COLOSSEUM':
+        this.buildRoyalColosseumArena(quality);
+        break;
     }
+
+    this.buildAmbientMotes(arenaId, quality);
   }
 
   triggerCrowdCheer(intensity = 0.8): void {
@@ -174,6 +193,59 @@ export class ArenaManager {
       sp.leftArm.rotation.z = 0.22 + hype * 0.45 + Math.sin(time * 6 + sp.phase) * 0.14;
       sp.rightArm.rotation.z = -0.22 - hype * 0.45 - Math.sin(time * 6 + sp.phase) * 0.14;
     }
+
+    if (this.ambientMotes && this.ambientMoteVel) {
+      const posAttr = this.ambientMotes.geometry.getAttribute('position') as THREE.BufferAttribute;
+      const arr = posAttr.array as Float32Array;
+      for (let i = 0; i < arr.length; i += 3) {
+        arr[i] += this.ambientMoteVel[i] * dt;
+        arr[i + 1] += this.ambientMoteVel[i + 1] * dt;
+        arr[i + 2] += this.ambientMoteVel[i + 2] * dt;
+        if (arr[i + 1] > 7.5) arr[i + 1] = 0.25;
+        if (arr[i] > 16) arr[i] = -16;
+        if (arr[i] < -16) arr[i] = 16;
+      }
+      posAttr.needsUpdate = true;
+    }
+  }
+
+  private buildAmbientMotes(arenaId: ArenaId, quality: GraphicsQuality): void {
+    const count = quality === 'high' ? 110 : quality === 'medium' ? 68 : 32;
+    const positions = new Float32Array(count * 3);
+    const velocities = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 28;
+      positions[i * 3 + 1] = 0.3 + Math.random() * 6.8;
+      positions[i * 3 + 2] = -7 + Math.random() * 11;
+      velocities[i * 3] = (Math.random() - 0.5) * 0.42;
+      velocities[i * 3 + 1] = 0.14 + Math.random() * 0.34;
+      velocities[i * 3 + 2] = (Math.random() - 0.5) * 0.2;
+    }
+    const geo = this.trackGeo(new THREE.BufferGeometry());
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const color =
+      arenaId === 'SHIV_LEHARI'
+        ? 0xfb923c
+        : arenaId === 'ROYAL_COLOSSEUM'
+          ? 0xfde047
+          : arenaId === 'CAFE_SHOWDOWN'
+            ? 0xfef3c7
+            : 0xffffff;
+    const mat = this.trackMat(
+      new THREE.PointsMaterial({
+        color,
+        size: arenaId === 'ROYAL_COLOSSEUM' ? 0.095 : 0.075,
+        transparent: true,
+        opacity: 0.52,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }),
+    );
+    const pts = new THREE.Points(geo, mat);
+    pts.name = 'ArenaAmbientMotes';
+    this.ambientMotes = pts;
+    this.ambientMoteVel = velocities;
+    this.container.add(pts);
   }
 
   get arenaId(): ArenaId | null {
@@ -241,7 +313,7 @@ export class ArenaManager {
   }
 
   private createGroundTexture(
-    style: 'asphalt' | 'cafe_wood' | 'street_pave' | 'mohalla_earth',
+    style: 'asphalt' | 'cafe_wood' | 'street_pave' | 'mohalla_earth' | 'royal_sandstone',
   ): { map: THREE.CanvasTexture; roughnessMap: THREE.CanvasTexture } {
     const canvas = document.createElement('canvas');
     canvas.width = 512;
@@ -318,7 +390,7 @@ export class ArenaManager {
           rCtx.fillRect((x + shift) % 512, y, 45, 29);
         }
       }
-    } else {
+    } else if (style === 'mohalla_earth') {
       // Mohalla packed earth & stone courtyard
       ctx.fillStyle = '#b58d61';
       ctx.fillRect(0, 0, 512, 512);
@@ -339,6 +411,31 @@ export class ArenaManager {
       ctx.strokeStyle = 'rgba(255,248,230,0.22)';
       ctx.lineWidth = 5;
       ctx.strokeRect(14, 14, 484, 484);
+    } else {
+      // Royal Colosseum carved sandstone slabs with cracks & weathered patina
+      ctx.fillStyle = '#c49664';
+      ctx.fillRect(0, 0, 512, 512);
+      rCtx.fillStyle = '#cccccc';
+      rCtx.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y += 64) {
+        for (let x = 0; x < 512; x += 64) {
+          const offset = ((y / 64) % 2) * 32;
+          const tone = 172 + Math.floor(Math.random() * 34);
+          ctx.fillStyle = `rgb(${tone}, ${Math.floor(tone * 0.74)}, ${Math.floor(tone * 0.46)})`;
+          ctx.fillRect((x + offset) % 512, y, 61, 61);
+          const rv = 155 + Math.floor(Math.random() * 68);
+          rCtx.fillStyle = `rgb(${rv},${rv},${rv})`;
+          rCtx.fillRect((x + offset) % 512, y, 61, 61);
+          // Stone mortar seam
+          ctx.fillStyle = 'rgba(72,42,18,0.42)';
+          ctx.fillRect((x + offset) % 512, y + 61, 64, 3);
+        }
+      }
+      // Fine sandstone grit & hairline cracks
+      for (let i = 0; i < 1800; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(92,58,28,0.22)' : 'rgba(254,243,199,0.18)';
+        ctx.fillRect(Math.random() * 512, Math.random() * 512, 3, 2);
+      }
     }
 
     const map = new THREE.CanvasTexture(canvas);
@@ -426,8 +523,8 @@ export class ArenaManager {
       quality === 'high'
         ? positions.length
         : quality === 'medium'
-          ? Math.min(positions.length, 10)
-          : Math.min(positions.length, 6);
+          ? Math.min(positions.length, 24)
+          : Math.min(positions.length, 10);
 
     const torsoGeo = this.trackGeo(new THREE.CylinderGeometry(0.18, 0.21, 0.74, 8));
     const legsGeo = this.trackGeo(new THREE.CylinderGeometry(0.17, 0.15, 0.68, 8));
@@ -967,21 +1064,43 @@ export class ArenaManager {
     this.buildStreetLamp(-8.5, -3.7, false);
     this.buildStreetLamp(8.5, -3.7, false);
 
-    // Cheering coaching students along the footpath (behind fighters, never obstructing camera)
+    // Surrounding background skyline city blocks behind coaching street
+    const bgCityMat = this.trackMat(
+      new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.88 }),
+    );
+    for (const [bx, bz, bw, bh] of [
+      [-18, -22, 10, 15],
+      [-6, -24, 9, 18],
+      [7, -23, 10, 16],
+      [19, -21, 9, 14],
+    ] as const) {
+      const tower = new THREE.Mesh(
+        this.trackGeo(new THREE.BoxGeometry(bw, bh, 7)),
+        bgCityMat,
+      );
+      tower.position.set(bx, bh / 2, bz);
+      this.container.add(tower);
+    }
+
+    // Cheering coaching students & bystanders packed along footpath and gate courtyard
     this.buildSpectatorCrowd(
       [
         [-6.2, 0.18, -4.2],
         [-5.1, 0.18, -4.6],
         [-4.2, 0.18, -4.1],
-        [-2.3, 0.18, -4.9],
-        [-1.1, 0.18, -5.1],
-        [1.2, 0.18, -5.1],
-        [2.4, 0.18, -4.9],
+        [-2.8, 0.18, -4.9],
+        [-1.6, 0.18, -5.2],
+        [-0.4, 0.18, -5.3],
+        [0.8, 0.18, -5.2],
+        [2.0, 0.18, -4.9],
+        [3.1, 0.18, -4.8],
         [4.3, 0.18, -4.1],
         [5.3, 0.18, -4.6],
         [6.4, 0.18, -4.2],
         [-8.0, 0.18, -5.6],
         [8.0, 0.18, -5.6],
+        [-9.8, 0.18, -3.5],
+        [9.8, 0.18, -3.5],
       ],
       quality,
     );
@@ -995,7 +1114,7 @@ export class ArenaManager {
   // ============================================================
   // ARENA 2: CAFE SHOWDOWN
   // ============================================================
-  private buildCafeShowdownArena(): void {
+  private buildCafeShowdownArena(quality: GraphicsQuality): void {
     // Warm varnished herringbone cafe floor with PBR roughness variation
     const woodTex = this.createGroundTexture('cafe_wood');
     const floor = new THREE.Mesh(
@@ -1305,6 +1424,23 @@ export class ArenaManager {
     this.addReactiveCrateOrCone('chair', 6.0, -2.3, 0x92400e);
     this.addReactiveCrateOrCone('stool', -5.2, -3.3, 0xd97706);
     this.addReactiveCrateOrCone('stool', 5.2, -3.3, 0xd97706);
+
+    // Lively cafe patrons inside by the walls and visible cheering on the sunlit outdoor street patio
+    this.buildSpectatorCrowd(
+      [
+        [-8.6, 0, -4.6],
+        [-7.2, 0, -5.1],
+        [-5.8, 0, -5.2],
+        [5.8, 0, -5.2],
+        [7.2, 0, -5.1],
+        [8.6, 0, -4.6],
+        [-4.2, 0, -9.2],
+        [-2.0, 0, -9.4],
+        [2.0, 0, -9.4],
+        [4.2, 0, -9.2],
+      ],
+      quality,
+    );
   }
 
   // ============================================================
@@ -1566,7 +1702,7 @@ export class ArenaManager {
     this.buildStreetLamp(10.5, -3.6, true);
     this.buildScooter(-12.2, -3.9, 0.3, 0x38bdf8);
 
-    // Lively evening street-food Spectators cheering from the footpath!
+    // Lively evening street-food Spectators cheering from footpath & upper shop balconies!
     this.buildSpectatorCrowd(
       [
         [-9.4, 0.2, -4.1],
@@ -1581,6 +1717,13 @@ export class ArenaManager {
         [9.4, 0.2, -4.1],
         [-11.2, 0.2, -4.6],
         [11.2, 0.2, -4.6],
+        // Upper balcony onlookers cheering from above the market
+        [-8.0, 5.63, -6.28],
+        [-6.8, 5.63, -6.28],
+        [-0.9, 5.63, -6.28],
+        [0.9, 5.63, -6.28],
+        [6.8, 5.63, -6.28],
+        [8.0, 5.63, -6.28],
       ],
       quality,
     );
@@ -1957,7 +2100,7 @@ export class ArenaManager {
     this.buildStreetLamp(-8.4, -4.5, true);
     this.buildStreetLamp(8.4, -4.5, true);
 
-    // Enthusiastic mohalla neighbours cheering around the courtyard perimeter (keeping center wall text clear!)
+    // Enthusiastic mohalla neighbours cheering from courtyard, rooftops & iron balconies!
     this.buildSpectatorCrowd(
       [
         [-7.6, 0, -4.4],
@@ -1972,6 +2115,13 @@ export class ArenaManager {
         [9.2, 0, -5.5],
         [-10.4, 0, -3.6],
         [10.4, 0, -3.6],
+        // Balcony & rooftop mohalla onlookers (flanking houses so center "ढाई दिन का झोपड़ा" wall stays 100% clear)
+        [-10.4, 7.05, -7.2],
+        [-8.8, 7.05, -7.2],
+        [8.8, 7.05, -7.2],
+        [10.4, 7.05, -7.2],
+        [-13.2, 6.65, -2.5],
+        [13.2, 6.65, -2.5],
       ],
       quality,
     );
@@ -1981,7 +2131,247 @@ export class ArenaManager {
     this.addReactiveCrateOrCone('stool', -6.3, -3.1, 0xf59e0b);
   }
 
+  // ============================================================
+  // ARENA 5: ROYAL COLOSSEUM — MAHARAJA AKHADA
+  // ============================================================
+  private buildRoyalColosseumArena(quality: GraphicsQuality): void {
+    const stoneTex = this.createGroundTexture('royal_sandstone');
+    const floor = new THREE.Mesh(
+      this.trackGeo(new THREE.PlaneGeometry(68, 48)),
+      this.trackMat(
+        new THREE.MeshStandardMaterial({
+          map: stoneTex.map,
+          roughnessMap: stoneTex.roughnessMap,
+          bumpMap: stoneTex.roughnessMap,
+          bumpScale: 0.025,
+          roughness: 0.84,
+          metalness: 0.05,
+        }),
+      ),
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    this.container.add(floor);
+
+    const sandstoneMat = this.trackMat(
+      new THREE.MeshStandardMaterial({
+        color: 0xd99b66,
+        roughness: 0.84,
+        metalness: 0.04,
+      }),
+    );
+    const darkStoneMat = this.trackMat(
+      new THREE.MeshStandardMaterial({
+        color: 0x925732,
+        roughness: 0.88,
+        metalness: 0.06,
+      }),
+    );
+    const royalCrimsonMat = this.trackMat(
+      new THREE.MeshStandardMaterial({
+        color: 0x991b1b,
+        roughness: 0.72,
+      }),
+    );
+    const royalGoldMat = this.trackMat(
+      new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        roughness: 0.25,
+        metalness: 0.82,
+      }),
+    );
+
+    // Grand central Akhada fighting medallion ring on the sandstone floor
+    const outerMedallion = new THREE.Mesh(
+      this.trackGeo(new THREE.RingGeometry(4.6, 5.05, 56)),
+      royalGoldMat,
+    );
+    outerMedallion.rotation.x = -Math.PI / 2;
+    outerMedallion.position.y = 0.016;
+    const innerCarpet = new THREE.Mesh(
+      this.trackGeo(new THREE.CircleGeometry(4.6, 56)),
+      this.trackMat(
+        new THREE.MeshStandardMaterial({
+          color: 0x7c2d12,
+          roughness: 0.9,
+          transparent: true,
+          opacity: 0.34,
+        }),
+      ),
+    );
+    innerCarpet.rotation.x = -Math.PI / 2;
+    innerCarpet.position.y = 0.012;
+    this.container.add(outerMedallion, innerCarpet);
+
+    // Multi-tiered Raja-Maharaja sandstone Colosseum stands wrapping behind & flanking the arena!
+    const tierConfigs = [
+      { y: 0.45, rInner: 8.6, rOuter: 10.6, h: 0.9 },
+      { y: 1.55, rInner: 10.6, rOuter: 12.8, h: 1.3 },
+      { y: 2.85, rInner: 12.8, rOuter: 15.2, h: 1.4 },
+    ];
+    for (let t = 0; t < tierConfigs.length; t++) {
+      const tc = tierConfigs[t];
+      const arcSegs = 22;
+      const stepStand = new THREE.Mesh(
+        this.trackGeo(
+          new THREE.CylinderGeometry(
+            tc.rOuter,
+            tc.rInner,
+            tc.h,
+            arcSegs,
+            1,
+            false,
+            Math.PI * 0.42,
+            Math.PI * 1.16,
+          ),
+        ),
+        t % 2 === 0 ? sandstoneMat : darkStoneMat,
+      );
+      stepStand.scale.set(1.25, 1, 0.72);
+      stepStand.position.set(0, tc.y, 1.4);
+      stepStand.receiveShadow = true;
+      stepStand.castShadow = true;
+      this.container.add(stepStand);
+    }
+
+    // Outer palace colonnade wall + monumental Rajputana pillars + arched galleries
+    const colWall = new THREE.Mesh(
+      this.trackGeo(
+        new THREE.CylinderGeometry(16.6, 16.9, 6.2, 24, 1, true, Math.PI * 0.38, Math.PI * 1.24),
+      ),
+      sandstoneMat,
+    );
+    colWall.scale.set(1.24, 1, 0.72);
+    colWall.position.set(0, 5.2, 1.4);
+    this.container.add(colWall);
+
+    // Carved pillars, arch capitals, fluttering saffron banners & blazing mashal torches around the semi-ellipse!
+    const spectatorPositions: Array<[number, number, number]> = [];
+    const pillarCount = 11;
+    for (let i = 0; i < pillarCount; i++) {
+      const ang = Math.PI * (0.08 + (i / (pillarCount - 1)) * 0.84);
+      const px = -Math.cos(ang) * 14.4;
+      const pz = -Math.sin(ang) * 8.4 - 0.6;
+
+      const pillar = new THREE.Mesh(
+        this.trackGeo(new THREE.CylinderGeometry(0.36, 0.44, 7.6, 12)),
+        sandstoneMat,
+      );
+      pillar.position.set(px, 3.8, pz);
+      pillar.castShadow = true;
+      const capital = new THREE.Mesh(
+        this.trackGeo(new THREE.BoxGeometry(1.15, 0.42, 1.15)),
+        darkStoneMat,
+      );
+      capital.position.set(px, 7.6, pz);
+      const domeCap = new THREE.Mesh(
+        this.trackGeo(new THREE.SphereGeometry(0.48, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55)),
+        royalGoldMat,
+      );
+      domeCap.position.set(px, 7.82, pz);
+      this.container.add(pillar, capital, domeCap);
+
+      // Royal crimson & gold banner hanging from every second pillar
+      if (i % 2 === 0) {
+        const banner = new THREE.Mesh(
+          this.trackGeo(new THREE.BoxGeometry(0.74, 2.2, 0.05)),
+          royalCrimsonMat,
+        );
+        banner.position.set(px, 5.4, pz + 0.5);
+        this.animatedItems.push({
+          obj: banner,
+          kind: 'sway',
+          baseY: 5.4,
+          baseVal: 0,
+          phase: i * 0.8,
+        });
+        this.container.add(banner);
+      }
+
+      // Blazing brass Mashal torches lighting the sandstone pillars!
+      if (i === 1 || i === 3 || i === 5 || i === 7 || i === 9) {
+        const sconce = new THREE.Mesh(
+          this.trackGeo(new THREE.ConeGeometry(0.18, 0.45, 8)),
+          royalGoldMat,
+        );
+        sconce.rotation.x = Math.PI;
+        sconce.position.set(px, 3.3, pz + 0.54);
+        const flame = new THREE.Mesh(
+          this.trackGeo(new THREE.SphereGeometry(0.16, 8, 8)),
+          this.trackMat(
+            new THREE.MeshBasicMaterial({ color: 0xff9f1c }),
+          ),
+        );
+        flame.position.set(px, 3.62, pz + 0.54);
+        this.container.add(sconce, flame);
+
+        if (quality !== 'low' && (i === 1 || i === 5 || i === 9)) {
+          const torchLight = new THREE.PointLight(0xff8c2b, 2.2, 11, 1.5);
+          torchLight.position.set(px, 3.9, pz + 0.9);
+          this.container.add(torchLight);
+          this.animatedItems.push({
+            obj: torchLight,
+            kind: 'flicker',
+            baseY: 3.9,
+            baseVal: 2.2,
+            phase: i * 1.4,
+          });
+        }
+      }
+    }
+
+    // Center royal palace emblem board behind Tier 3: "MAHARAJA AKHADA"
+    const royalSignTex = this.createSignTexture(
+      [
+        {
+          text: 'ROYAL COLOSSEUM · MAHARAJA AKHADA',
+          font: 'bold 48px "Georgia", serif',
+          color: '#fef08a',
+          y: 128,
+        },
+      ],
+      '#450a0a',
+      '#eab308',
+    );
+    const royalBannerMesh = new THREE.Mesh(
+      this.trackGeo(new THREE.BoxGeometry(8.8, 1.65, 0.24)),
+      this.trackMat(
+        new THREE.MeshStandardMaterial({ map: royalSignTex, roughness: 0.42 }),
+      ),
+    );
+    royalBannerMesh.position.set(0, 6.2, -9.8);
+    this.container.add(royalBannerMesh);
+
+    // Populate Tier 1, Tier 2, Tier 3 & courtyard edges with packed stadium + mohalla spectators!
+    const tierHeights = [
+      { rX: 11.4, rZ: 5.7, y: 0.92, n: 12 },
+      { rX: 13.5, rZ: 7.0, y: 2.22, n: 12 },
+      { rX: 15.6, rZ: 8.3, y: 3.55, n: 10 },
+    ];
+    for (const tier of tierHeights) {
+      for (let k = 0; k < tier.n; k++) {
+        const ang = Math.PI * (0.08 + (k / (tier.n - 1)) * 0.84);
+        spectatorPositions.push([
+          -Math.cos(ang) * tier.rX,
+          tier.y,
+          -Math.sin(ang) * tier.rZ + 1.0,
+        ]);
+      }
+    }
+    this.buildSpectatorCrowd(spectatorPositions, quality);
+
+    // Interactive sandstone akhada pots/stools near fighting perimeter
+    this.addReactiveCrateOrCone('bucket', -5.8, -2.2, 0xb45309);
+    this.addReactiveCrateOrCone('bucket', 5.8, -2.2, 0x991b1b);
+    this.addReactiveCrateOrCone('stool', -6.6, -2.8, 0xd97706);
+    this.addReactiveCrateOrCone('stool', 6.6, -2.8, 0xd97706);
+  }
+
   clear(): void {
+    if (this.ambientMotes) {
+      this.ambientMotes = null;
+      this.ambientMoteVel = null;
+    }
     while (this.container.children.length > 0) {
       this.container.remove(this.container.children[0]);
     }
