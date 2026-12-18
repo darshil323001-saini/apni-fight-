@@ -19,6 +19,7 @@ async function bootstrapClashArena(): Promise<void> {
 
   window.addEventListener('beforeunload', () => {
     ui.dispose();
+    game.disposeAudio();
   });
 }
 

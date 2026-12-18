@@ -302,10 +302,13 @@ export interface TournamentMatchNode {
 
 export interface ActiveSubtitle {
   speaker: FighterId;
+  dialogueId?: string;
+  assetUrl?: string;
+  gender?: 'male' | 'female';
   text: string;
   hindi: string;
   accentHex: string;
-  voiceSource: 'gemini-tts' | 'browser-speech' | 'text-cue';
+  voiceSource: 'pregenerated-mp3' | 'text-cue';
   voiceName: string;
   isPreview: boolean;
   expiresAt: number;

@@ -228,6 +228,10 @@ export class GameManager extends xb.Script {
     window.addEventListener('touchstart', this.handleUserGestureAudio, {
       passive: true,
     });
+    window.addEventListener('touchend', this.handleUserGestureAudio, {
+      passive: true,
+    });
+    window.addEventListener('click', this.handleUserGestureAudio);
     window.addEventListener('keydown', this.handleUserGestureAudio);
 
     // Hide default XR Blocks bottom floating button so our dedicated XR Mode entry handles it cleanly
@@ -250,7 +254,7 @@ export class GameManager extends xb.Script {
 
   private handleUserGestureAudio = (): void => {
     const ctx = this.audioManager.getContext();
-    if (!ctx || ctx.state !== 'running') {
+    if (!ctx || ctx.state !== 'running' || this.dialogueManager.isAutoplayBlocked()) {
       this.audioManager.unlock();
       this.dialogueManager.unlockAudio();
     }
@@ -1113,6 +1117,8 @@ export class GameManager extends xb.Script {
     window.removeEventListener('resize', this.handleResize);
     window.removeEventListener('pointerdown', this.handleUserGestureAudio);
     window.removeEventListener('touchstart', this.handleUserGestureAudio);
+    window.removeEventListener('touchend', this.handleUserGestureAudio);
+    window.removeEventListener('click', this.handleUserGestureAudio);
     window.removeEventListener('keydown', this.handleUserGestureAudio);
     this.p1?.dispose();
     this.p2?.dispose();
@@ -1120,11 +1126,18 @@ export class GameManager extends xb.Script {
     this.particleSystem.dispose();
     this.physicsManager.dispose();
     this.inputManager.dispose();
-    this.dialogueManager.dispose();
-    this.audioManager.dispose();
     this.previewRenderer.dispose();
     this.genieModule.dispose();
     this.xrModule.dispose();
     this.envMapTexture?.dispose();
+  }
+
+  /**
+   * Disposes persistent UI/dialogue audio systems only when the application unloads,
+   * so an optional WebXR/Simulator initialization failure never kills game audio or subtitles.
+   */
+  disposeAudio(): void {
+    this.dialogueManager.dispose();
+    this.audioManager.dispose();
   }
 }

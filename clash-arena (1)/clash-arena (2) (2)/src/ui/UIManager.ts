@@ -662,11 +662,9 @@ export class UIManager {
     }
 
     const voiceLabel =
-      sub.voiceSource === 'gemini-tts'
+      sub.voiceSource === 'pregenerated-mp3'
         ? `HINDI · ${sub.voiceName.toUpperCase()}`
-        : sub.voiceSource === 'browser-speech'
-          ? `VOICE · ${sub.voiceName.toUpperCase()}`
-          : 'HINDI SUBTITLE';
+        : 'HINDI SUBTITLE';
 
     this.subtitleBox.style.borderLeftColor = sub.accentHex;
     this.subtitleBox.classList.toggle('sub-interactive', Boolean(sub.isPreview));
@@ -1760,6 +1758,7 @@ export class UIManager {
   private renderDialogueDebugger(): void {
     const dm = this.game.dialogueManager;
     const audit = dm.auditAllFighters();
+    const registry = dm.getRegistryValidation();
     const totalMissing = audit.reduce((acc, a) => acc + a.missingCategories.length, 0);
     const fighter = FIGHTER_MAP[this.debugFighterId];
     const fighterAudit = audit.find((a) => a.fighterId === this.debugFighterId)!;
@@ -1768,11 +1767,11 @@ export class UIManager {
       .map((entry) => {
         const cfg = FIGHTER_MAP[entry.fighterId];
         const active = entry.fighterId === this.debugFighterId;
-        const ok = entry.missingCategories.length === 0;
+        const ok = entry.missingCategories.length === 0 && entry.mappedLineCount === entry.totalLines;
         return `
           <button type="button" class="dbg-tab ${active ? 'active' : ''}" data-dbg-fid="${entry.fighterId}" style="--accent:${cfg.accentHex}">
             <span>${cfg.name}</span>
-            <small>${entry.gender === 'female' ? 'F · Kore' : 'M · Puck'} · ${ok ? `${entry.totalLines} lines` : `${entry.missingCategories.length} MISSING`}</small>
+            <small>${entry.gender === 'female' ? 'F · Swara' : 'M · Madhur'} · ${ok ? `${entry.totalLines} MP3s` : `${entry.missingCategories.length} MISSING`}</small>
           </button>
         `;
       })
@@ -1790,7 +1789,7 @@ export class UIManager {
                 <div class="dbg-hindi">${escapeHtml(line.hindi)}</div>
               </div>
               <div class="dbg-line-controls">
-                <span class="dbg-cache-pill ${cached ? 'cached' : ''}">${cached ? 'CACHED' : 'LIVE TTS'}</span>
+                <span class="dbg-cache-pill ${cached ? 'cached' : ''}">${cached ? 'CACHED MP3' : 'MP3 ASSET'}</span>
                 <button type="button" class="dbg-play-btn" data-cat="${cat}" data-idx="${idx}">▶ Play</button>
               </div>
             </div>
@@ -1809,6 +1808,7 @@ export class UIManager {
       `;
     }).join('');
 
+    const lastDiag = dm.getLastDiagnostic();
     this.menuLayer.innerHTML = `
       <div class="modal-center-wrap screen-enter">
         <div class="modal-card modal-wide dbg-modal">
@@ -1816,9 +1816,10 @@ export class UIManager {
             <div>
               <h2>DEVELOPER DIALOGUE & VOICE DEBUGGER</h2>
               <div class="genie-sub">
-                TTS Engine: <strong>${dm.isServerTtsAvailable() ? 'Gemini Hindi Neural TTS (/api/tts + Disk WAV Cache)' : 'Browser Speech Fallback'}</strong>
-                · Consistent Voices: <strong>Male = Puck (hi-IN)</strong>, <strong>Female = Kore (hi-IN)</strong>
-                · Coverage: <strong>${totalMissing === 0 ? `${FIGHTERS.length}/${FIGHTERS.length} Fighters Complete (0 Empty Slots)` : `${totalMissing} Missing Slots!`}</strong>
+                Audio Engine: <strong>Pre-Generated Character Hindi MP3s (Browser TTS Fallback Disabled)</strong>
+                · Cast: <strong>Male = hi-IN-MadhurNeural</strong>, <strong>Female = hi-IN-SwaraNeural</strong>
+                · Registry: <strong>${registry.valid && totalMissing === 0 ? `${FIGHTERS.length}/${FIGHTERS.length} Fighters · ${registry.totalUniqueAudioAssets} MP3s Verified` : `${registry.errors.length + totalMissing} Validation Issues!`}</strong>
+                ${lastDiag ? ` · Last: <strong>${escapeHtml(lastDiag.dialogueId)} (${escapeHtml(lastDiag.playbackStatus)})</strong>` : ''}
               </div>
             </div>
             <div style="display:flex;gap:8px;align-items:center">
@@ -1832,8 +1833,9 @@ export class UIManager {
           <div class="dbg-fighter-meta" style="border-left-color:${fighter.accentHex}">
             <div>
               <strong style="color:${fighter.accentHex}">${fighter.name}</strong>
-              · Assigned Voice: <strong>${fighterAudit.assignedVoice}</strong>
-              · Cached Clips: <strong>${fighterAudit.cachedClipCount} / ${fighterAudit.totalLines}</strong>
+              · Assigned Voice: <strong>${fighterAudit.assignedVoice} (${fighterAudit.neuralVoice})</strong>
+              · Mapped MP3s: <strong>${fighterAudit.mappedLineCount} / ${fighterAudit.totalLines}</strong>
+              · Preloaded: <strong>${fighterAudit.cachedClipCount} / ${fighterAudit.totalLines}</strong>
             </div>
             <button type="button" class="btn-voice-preview" id="dbg-sig-play" data-voice-preview="${fighter.id}">
               ${dm.isPreviewPlaying(fighter.id) ? '■ Stop Preview' : '▶ Play Signature Intro'}
@@ -1875,7 +1877,7 @@ export class UIManager {
           const idx = Number(btn.dataset.idx);
           const line = fighter.dialogues[cat]?.[idx];
           if (line) {
-            this.game.dialogueManager.playExactLine(fighter.id, line);
+            this.game.dialogueManager.playExactLine(fighter.id, line, cat);
             this.syncVoicePreviewButtons();
           }
         });
@@ -1896,7 +1898,7 @@ export class UIManager {
             <p><strong>Roster:</strong> ${FIGHTERS.map((c) => c.name).join(', ')}</p>
             <p><strong>Arenas:</strong> DCI Coaching · Cafe Showdown · Shiv Lehari Street · Balchandpara Mohalla Ground</p>
             <p><strong>3D Engine & Physics:</strong> Three.js PBR + RoomEnvironment + Rapier3D (${this.game.physicsManager.usingRapier ? 'WASM Active' : 'Deterministic Fallback'}) + XR Blocks Spatial Runtime</p>
-            <p><strong>Audio & Voices:</strong> Procedural Web Audio Synth + Consistent Two-Voice Hindi TTS (Male: Puck · Female: Kore)</p>
+            <p><strong>Audio & Voices:</strong> Procedural Web Audio Synth + Pre-Generated Indian Hindi Character Voices (Male: Madhur · Female: Swara)</p>
             <p><strong>Optional Modules:</strong> WebXR Spatial Arena & Genie 4 Live Interactive Worlds (core game runs 100% independently)</p>
           </div>
           <button type="button" class="btn-arcade" id="cr-close" style="margin-top:14px">BACK TO MENU</button>

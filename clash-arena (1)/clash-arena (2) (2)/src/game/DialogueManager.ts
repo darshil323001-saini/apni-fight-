@@ -1,4 +1,16 @@
 import { ALL_DIALOGUE_CATEGORIES, FIGHTER_MAP, FIGHTERS } from '../data/fighters.ts';
+import {
+  resolveDialogueAudio,
+  validateDialogueAudioRegistry,
+  type DialogueAudioEntry,
+  type MappedDialogueCategory,
+  type RegistryValidationResult,
+} from '../data/dialogueAudioMap.ts';
+import {
+  getCharacterVoice,
+  isVoiceGenderConsistent,
+  type NeuralHindiVoiceId,
+} from '../data/voiceCast.ts';
 import type {
   ActiveSubtitle,
   DialogueCategory,
@@ -8,7 +20,10 @@ import type {
 } from '../types.ts';
 import type { AudioManager } from './AudioManager.ts';
 
-const NORMAL_COOLDOWN_MS = 9500; // 8–12s cooldown between normal dialogues
+const NORMAL_COOLDOWN_MS = 9500; // 8-12s cooldown between normal combat banter
+const MAX_RAW_CACHE = 140;
+const MAX_DECODED_CACHE = 80;
+const MAX_DIAGNOSTICS_HISTORY = 100;
 
 // Priority ladder:
 // 1. Special attack (5)
@@ -33,9 +48,61 @@ export interface DialogueAuditEntry {
   fighterId: FighterId;
   gender: 'male' | 'female';
   assignedVoice: string;
+  neuralVoice: NeuralHindiVoiceId;
   missingCategories: DialogueCategory[];
   totalLines: number;
+  mappedLineCount: number;
   cachedClipCount: number;
+}
+
+export type AudioLoadStatus =
+  | 'cache-hit'
+  | 'fetching'
+  | 'loaded'
+  | 'load-failed'
+  | 'unmapped'
+  | 'muted';
+
+export type AudioPlaybackStatus =
+  | 'pending'
+  | 'playing-webaudio'
+  | 'playing-htmlaudio'
+  | 'completed'
+  | 'interrupted'
+  | 'autoplay-blocked'
+  | 'text-only-error'
+  | 'text-only-muted';
+
+export interface AudioDiagnosticRecord {
+  seqId: number;
+  timestamp: string;
+  fighterId: FighterId;
+  fighterName: string;
+  expectedGender: 'male' | 'female';
+  assignedVoice: string;
+  dialogueId: string;
+  category: MappedDialogueCategory;
+  assetUrl: string | null;
+  loadStatus: AudioLoadStatus;
+  playbackStatus: AudioPlaybackStatus;
+  browserTtsFallbackUsed: false;
+  error?: string;
+}
+
+declare global {
+  interface Window {
+    __clashAudioAudit?: {
+      validateRegistry: () => RegistryValidationResult;
+      auditAllFighters: () => DialogueAuditEntry[];
+      getDiagnosticsHistory: () => readonly AudioDiagnosticRecord[];
+      getLastDiagnostic: () => AudioDiagnosticRecord | null;
+      getActiveSubtitle: () => ActiveSubtitle | null;
+      isAutoplayBlocked: () => boolean;
+      isCurrentlyPlaying: () => boolean;
+      getActiveSpeaker: () => FighterId | null;
+      getSubtitleListenerCount: () => number;
+    };
+  }
 }
 
 export class DialogueManager {
@@ -43,6 +110,7 @@ export class DialogueManager {
   private isSpeaking = false;
   private currentPriority = 0;
   private currentSpeaker: FighterId | null = null;
+  private currentDialogueId: string | null = null;
   private currentIsPreview = false;
   private playSeqId = 0;
   private activeAbort: AbortController | null = null;
@@ -50,69 +118,67 @@ export class DialogueManager {
 
   private recentLinesByKey = new Map<string, string[]>();
   private lastGlobalLineByFighter = new Map<FighterId, string>();
-  private audioCache = new Map<string, string>(); // key -> WAV data URL
-  private decodedBufferCache = new Map<string, AudioBuffer>(); // key -> decoded AudioBuffer for Web Audio playback
-  private inflightPreloads = new Set<string>();
+
+  // Pre-generated MP3 asset caches keyed by stable dialogueId (never browser speechSynthesis)
+  private rawAudioCache = new Map<string, ArrayBuffer>();
+  private decodedBufferCache = new Map<string, AudioBuffer>();
+  private blobUrlCache = new Map<string, string>();
+  private inflightFetches = new Map<string, Promise<ArrayBuffer | null>>();
+
   private currentSourceNode: AudioBufferSourceNode | null = null;
   private currentAudioEl: HTMLAudioElement | null = null;
-  private currentUtterance: SpeechSynthesisUtterance | null = null;
-  private speakDelayTimer: number | null = null;
   private subtitle: ActiveSubtitle | null = null;
   private clearTimer: number | null = null;
   private dialogueVolume = 0.95;
-
-  private serverTtsChecked = false;
-  private serverTtsAvailable = false;
   private autoplayBlocked = false;
 
-  // Cached single consistent browser fallback voice per gender
-  private cachedMaleBrowserVoice: SpeechSynthesisVoice | null = null;
-  private cachedFemaleBrowserVoice: SpeechSynthesisVoice | null = null;
-  private voicesResolved = false;
+  private readonly registryValidation: RegistryValidationResult;
+  private diagnosticsHistory: AudioDiagnosticRecord[] = [];
+  private activeDiagnostic: AudioDiagnosticRecord | null = null;
 
   private onChangeListeners = new Set<(sub: ActiveSubtitle | null) => void>();
   private onAutoplayListeners = new Set<(blocked: boolean) => void>();
 
   constructor(private audio: AudioManager) {
-    void this.probeServerTts();
-    this.initBrowserVoices();
-  }
-
-  private initBrowserVoices(): void {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    const refresh = () => {
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || voices.length === 0) return;
-      this.cachedMaleBrowserVoice = this.pickSingleConsistentBrowserVoice(
-        voices,
-        'male',
+    this.registryValidation = validateDialogueAudioRegistry();
+    if (this.registryValidation.valid) {
+      console.info(
+        `[CLASH AUDIO] Registry validated: ${this.registryValidation.totalFighters} fighters, ` +
+          `${this.registryValidation.totalUniqueAudioAssets} MP3 assets covering ` +
+          `${this.registryValidation.totalDialogueSlotsChecked} dialogue slots. Browser TTS fallback: DISABLED.`,
       );
-      this.cachedFemaleBrowserVoice = this.pickSingleConsistentBrowserVoice(
-        voices,
-        'female',
+    } else {
+      console.error(
+        '[CLASH AUDIO] Registry validation FAILED:',
+        this.registryValidation.errors,
       );
-      this.voicesResolved = true;
-    };
-    refresh();
-    window.speechSynthesis.addEventListener?.('voiceschanged', refresh);
-  }
+    }
 
-  private async probeServerTts(): Promise<void> {
-    if (this.serverTtsChecked) return;
-    try {
-      const resp = await fetch('/api/status');
-      if (resp.ok) {
-        const data = (await resp.json()) as { ttsAvailable?: boolean };
-        this.serverTtsAvailable = Boolean(data.ttsAvailable);
-        this.serverTtsChecked = true;
-      }
-    } catch {
-      this.serverTtsAvailable = false;
+    if (typeof window !== 'undefined') {
+      window.__clashAudioAudit = {
+        validateRegistry: () => this.getRegistryValidation(),
+        auditAllFighters: () => this.auditAllFighters(),
+        getDiagnosticsHistory: () => this.getDiagnosticsHistory(),
+        getLastDiagnostic: () => this.getLastDiagnostic(),
+        getActiveSubtitle: () => this.getActiveSubtitle(),
+        isAutoplayBlocked: () => this.isAutoplayBlocked(),
+        isCurrentlyPlaying: () => this.isCurrentlyPlaying(),
+        getActiveSpeaker: () => this.getActiveSpeaker(),
+        getSubtitleListenerCount: () => this.onChangeListeners.size,
+      };
     }
   }
 
-  isServerTtsAvailable(): boolean {
-    return this.serverTtsAvailable;
+  getRegistryValidation(): RegistryValidationResult {
+    return this.registryValidation;
+  }
+
+  getDiagnosticsHistory(): readonly AudioDiagnosticRecord[] {
+    return this.diagnosticsHistory;
+  }
+
+  getLastDiagnostic(): AudioDiagnosticRecord | null {
+    return this.diagnosticsHistory[this.diagnosticsHistory.length - 1] ?? null;
   }
 
   isAutoplayBlocked(): boolean {
@@ -158,9 +224,6 @@ export class DialogueManager {
     if (this.currentAudioEl) {
       this.currentAudioEl.volume = this.dialogueVolume;
     }
-    if (this.currentUtterance) {
-      this.currentUtterance.volume = this.dialogueVolume;
-    }
   }
 
   getActiveSubtitle(): ActiveSubtitle | null {
@@ -169,7 +232,9 @@ export class DialogueManager {
 
   subscribe(cb: (sub: ActiveSubtitle | null) => void): () => void {
     this.onChangeListeners.add(cb);
-    return () => this.onChangeListeners.delete(cb);
+    return () => {
+      this.onChangeListeners.delete(cb);
+    };
   }
 
   private emitSubtitle(sub: ActiveSubtitle | null): void {
@@ -177,12 +242,87 @@ export class DialogueManager {
     this.onChangeListeners.forEach((cb) => cb(sub));
   }
 
+  private recordDiagnostic(entry: AudioDiagnosticRecord): AudioDiagnosticRecord {
+    this.diagnosticsHistory.push(entry);
+    if (this.diagnosticsHistory.length > MAX_DIAGNOSTICS_HISTORY) {
+      this.diagnosticsHistory.shift();
+    }
+    this.activeDiagnostic = entry;
+    return entry;
+  }
+
+  private logDiagnostic(rec: AudioDiagnosticRecord): void {
+    const payload = {
+      seqId: rec.seqId,
+      fighterId: rec.fighterId,
+      fighterName: rec.fighterName,
+      gender: rec.expectedGender,
+      voice: rec.assignedVoice,
+      dialogueId: rec.dialogueId,
+      category: rec.category,
+      assetUrl: rec.assetUrl,
+      loadStatus: rec.loadStatus,
+      playbackStatus: rec.playbackStatus,
+      browserTtsFallbackUsed: rec.browserTtsFallbackUsed,
+      ...(rec.error ? { error: rec.error } : {}),
+    };
+    if (rec.error || rec.loadStatus === 'load-failed' || rec.loadStatus === 'unmapped') {
+      console.error('[CLASH AUDIO ERROR]', payload);
+    } else if (rec.playbackStatus === 'autoplay-blocked') {
+      console.warn('[CLASH AUDIO AUTOPLAY]', payload);
+    } else {
+      console.info('[CLASH AUDIO]', payload);
+    }
+  }
+
+  private cleanupAudioElement(): void {
+    if (!this.currentAudioEl) return;
+    this.currentAudioEl.onended = null;
+    this.currentAudioEl.onerror = null;
+    this.currentAudioEl.onloadedmetadata = null;
+    try {
+      this.currentAudioEl.pause();
+      this.currentAudioEl.removeAttribute('src');
+      this.currentAudioEl.load();
+    } catch {
+      // ignore element cleanup errors
+    }
+    this.currentAudioEl = null;
+  }
+
+  private cleanupSourceNode(): void {
+    if (!this.currentSourceNode) return;
+    try {
+      this.currentSourceNode.onended = null;
+      this.currentSourceNode.stop();
+    } catch {
+      // already stopped
+    }
+    try {
+      this.currentSourceNode.disconnect();
+    } catch {
+      // ignore disconnect errors
+    }
+    this.currentSourceNode = null;
+  }
+
   /**
-   * Immediately stops any active voice, pending TTS network fetch, queued banter follow-up,
-   * and clears subtitles so zero stale audio ever leaks across characters or screens.
+   * Immediately stops any active dialogue MP3 playback, aborts pending fetches,
+   * cancels queued follow-up banter, and clears subtitles so zero audio overlaps.
    */
   stop(): void {
     this.playSeqId++;
+    if (this.activeDiagnostic && (this.isSpeaking || this.activeAbort)) {
+      if (
+        this.activeDiagnostic.playbackStatus === 'pending' ||
+        this.activeDiagnostic.playbackStatus === 'playing-webaudio' ||
+        this.activeDiagnostic.playbackStatus === 'playing-htmlaudio'
+      ) {
+        this.activeDiagnostic.playbackStatus = 'interrupted';
+        this.logDiagnostic(this.activeDiagnostic);
+      }
+      this.activeDiagnostic = null;
+    }
     if (this.activeAbort) {
       this.activeAbort.abort();
       this.activeAbort = null;
@@ -191,144 +331,131 @@ export class DialogueManager {
       window.clearTimeout(this.followUpTimer);
       this.followUpTimer = null;
     }
-    if (this.speakDelayTimer !== null) {
-      window.clearTimeout(this.speakDelayTimer);
-      this.speakDelayTimer = null;
-    }
     if (this.clearTimer !== null) {
       window.clearTimeout(this.clearTimer);
       this.clearTimer = null;
     }
-    if (this.currentSourceNode) {
-      try {
-        this.currentSourceNode.onended = null;
-        this.currentSourceNode.stop();
-      } catch {
-        // already stopped
-      }
-      try {
-        this.currentSourceNode.disconnect();
-      } catch {
-        // ignore disconnect errors
-      }
-      this.currentSourceNode = null;
-    }
-    if (this.currentAudioEl) {
-      this.currentAudioEl.onended = null;
-      this.currentAudioEl.onerror = null;
-      this.currentAudioEl.onloadedmetadata = null;
-      this.currentAudioEl.pause();
-      this.currentAudioEl.src = '';
-      this.currentAudioEl = null;
-    }
-    this.currentUtterance = null;
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-          window.speechSynthesis.cancel();
-        }
-      } catch {
-        // ignore
-      }
-    }
+    this.cleanupSourceNode();
+    this.cleanupAudioElement();
     this.isSpeaking = false;
     this.currentPriority = 0;
     this.currentSpeaker = null;
+    this.currentDialogueId = null;
     this.currentIsPreview = false;
     this.audio.setMusicDuck(false);
     this.emitSubtitle(null);
   }
 
-  /**
-   * Lightweight single-fighter signature preload (checks server disk cache cleanly on selection)
-   * without bulk-flooding free-tier daily TTS quotas across the entire roster.
-   */
   preloadFighterSignature(fighterId: FighterId): void {
     const fighter = FIGHTER_MAP[fighterId];
     if (!fighter) return;
-    void this.prefetchClip(fighter, fighter.signatureDialogue);
+    const entry = resolveDialogueAudio(fighterId, fighter.signatureDialogue);
+    if (entry) {
+      void this.fetchMp3Buffer(entry);
+    }
   }
 
   preloadMatchDialogues(p1Id: FighterId, p2Id: FighterId): void {
-    // Only warm up active P1 & P2 signatures (server disk cache serves cached WAVs instantaneously)
-    this.preloadFighterSignature(p1Id);
+    const warmFighter = (fid: FighterId) => {
+      const f = FIGHTER_MAP[fid];
+      if (!f) return;
+      const lines: DialogueLine[] = [
+        f.signatureDialogue,
+        ...(f.dialogues.intro ?? []),
+        ...(f.dialogues.matchStart ?? []),
+        ...(f.dialogues.special ?? []).slice(0, 2),
+      ];
+      for (const line of lines) {
+        const entry = resolveDialogueAudio(fid, line);
+        if (entry) {
+          void this.fetchMp3Buffer(entry);
+        }
+      }
+    };
+    warmFighter(p1Id);
     if (p2Id !== p1Id) {
-      this.preloadFighterSignature(p2Id);
+      warmFighter(p2Id);
     }
   }
 
   preloadAllSignatureVoices(): void {
-    // Intentionally disabled bulk background TTS calls to protect free-tier quota;
-    // all 9 signature WAV clips are pre-cached on disk in public/audio/tts/ and served instantly!
-  }
-
-  private getSpokenHindi(line: DialogueLine): string {
-    return (line.ttsHindi || line.hindi).replace(/गुर्जर/g, 'गुरजर').trim();
-  }
-
-  private makeCacheKey(fighter: FighterConfig, line: DialogueLine): string {
-    return `${fighter.voice.gender}|${fighter.voice.geminiVoice}|${this.getSpokenHindi(line)}`;
-  }
-
-  hasCachedAudio(fighterId: FighterId, line: DialogueLine): boolean {
-    const fighter = FIGHTER_MAP[fighterId];
-    if (!fighter) return false;
-    return this.audioCache.has(this.makeCacheKey(fighter, line));
-  }
-
-  private async prefetchClip(
-    fighter: FighterConfig,
-    line: DialogueLine,
-  ): Promise<void> {
-    await this.probeServerTts();
-    if (!this.serverTtsAvailable) return;
-    const key = this.makeCacheKey(fighter, line);
-    if (this.audioCache.has(key) || this.inflightPreloads.has(key)) return;
-    this.inflightPreloads.add(key);
-    try {
-      await this.fetchGeminiVoice(fighter, line);
-    } finally {
-      this.inflightPreloads.delete(key);
+    for (const f of FIGHTERS) {
+      this.preloadFighterSignature(f.id);
     }
   }
 
+  hasCachedAudio(fighterId: FighterId, line: DialogueLine): boolean {
+    const entry = resolveDialogueAudio(fighterId, line);
+    if (!entry) return false;
+    return this.rawAudioCache.has(entry.dialogueId);
+  }
+
   /**
-   * Plays a character's voice preview cleanly in Character Select (always stops previous preview first).
+   * Plays a character's signature voice preview in Character Select / Debugger.
    */
   previewCharacter(fighterId: FighterId): void {
     const fighter = FIGHTER_MAP[fighterId];
-    if (!fighter) return;
+    if (!fighter) {
+      console.error(`[CLASH AUDIO VALIDATION ERROR] Unknown fighterId "${fighterId}"`);
+      return;
+    }
     this.audio.unlock();
+    const entry = resolveDialogueAudio(fighterId, fighter.signatureDialogue);
+    if (
+      this.isSpeaking &&
+      this.currentIsPreview &&
+      this.currentSpeaker === fighterId &&
+      entry &&
+      this.currentDialogueId === entry.dialogueId
+    ) {
+      return;
+    }
     this.stop();
     const seqId = ++this.playSeqId;
     this.isSpeaking = true;
     this.currentPriority = 5;
     this.currentSpeaker = fighterId;
+    this.currentDialogueId = entry?.dialogueId ?? null;
     this.currentIsPreview = true;
     this.audio.setMusicDuck(true);
-    void this.playVoiceAndSubtitle(fighter, fighter.signatureDialogue, seqId, true);
+    void this.playVoiceAndSubtitle(
+      fighter,
+      fighter.signatureDialogue,
+      'signature',
+      seqId,
+      true,
+    );
   }
 
   /**
    * Plays a specific dialogue line on demand (used by the Developer Dialogue Debugger).
    */
-  playExactLine(fighterId: FighterId, line: DialogueLine): void {
+  playExactLine(
+    fighterId: FighterId,
+    line: DialogueLine,
+    category: MappedDialogueCategory = 'intro',
+  ): void {
     const fighter = FIGHTER_MAP[fighterId];
-    if (!fighter) return;
+    if (!fighter) {
+      console.error(`[CLASH AUDIO VALIDATION ERROR] Unknown fighterId "${fighterId}"`);
+      return;
+    }
     this.audio.unlock();
+    const entry = resolveDialogueAudio(fighterId, line);
     this.stop();
     const seqId = ++this.playSeqId;
     this.isSpeaking = true;
     this.currentPriority = 5;
     this.currentSpeaker = fighterId;
+    this.currentDialogueId = entry?.dialogueId ?? null;
     this.currentIsPreview = true;
     this.audio.setMusicDuck(true);
-    void this.playVoiceAndSubtitle(fighter, line, seqId, true);
+    void this.playVoiceAndSubtitle(fighter, line, category, seqId, true);
   }
 
   /**
-   * Triggers a contextual character dialogue line respecting strict priority,
-   * 9.5s normal cooldown, non-repetition, no-overlap, and optional banter response chaining.
+   * Triggers a contextual character dialogue line respecting priority,
+   * 9.5s normal cooldown, non-repetition, no-overlap, and optional banter chaining.
    */
   trigger(
     fighterId: FighterId,
@@ -340,22 +467,23 @@ export class DialogueManager {
   ): void {
     const now = Date.now();
     const priority = CATEGORY_PRIORITY[category];
-    const isHighPriority = priority >= 3; // intro, matchStart, victory, defeat, special
+    const isHighPriority = priority >= 3;
 
-    // Prevent overlapping voices: only strictly higher priority (or special/victory/defeat) can interrupt
     if (this.isSpeaking) {
       if (priority <= this.currentPriority && priority < 4) {
         return;
       }
     }
 
-    // Enforce 8–12s cooldown on normal contextual banter (priority 1–2)
     if (!isHighPriority && now - this.lastNormalTime < NORMAL_COOLDOWN_MS) {
       return;
     }
 
     const fighter = FIGHTER_MAP[fighterId];
-    if (!fighter) return;
+    if (!fighter) {
+      console.error(`[CLASH AUDIO VALIDATION ERROR] Unknown fighterId "${fighterId}"`);
+      return;
+    }
 
     const line = this.pickNonRepeatingLine(
       fighter,
@@ -363,6 +491,17 @@ export class DialogueManager {
       Boolean(options?.forceSignature),
     );
     if (!line) return;
+
+    const entry = resolveDialogueAudio(fighterId, line);
+    if (
+      this.isSpeaking &&
+      this.currentSpeaker === fighterId &&
+      entry &&
+      this.currentDialogueId === entry.dialogueId
+    ) {
+      // Prevent duplicate restart of the exact same active dialogue
+      return;
+    }
 
     if (this.isSpeaking) {
       this.stop();
@@ -376,12 +515,14 @@ export class DialogueManager {
     this.isSpeaking = true;
     this.currentPriority = priority;
     this.currentSpeaker = fighterId;
+    this.currentDialogueId = entry?.dialogueId ?? null;
     this.currentIsPreview = false;
     this.audio.setMusicDuck(true);
 
     void this.playVoiceAndSubtitle(
       fighter,
       line,
+      options?.forceSignature ? 'signature' : category,
       seqId,
       false,
       options?.followUp,
@@ -404,7 +545,6 @@ export class DialogueManager {
     const recent = this.recentLinesByKey.get(cacheKey) ?? [];
     const lastGlobal = this.lastGlobalLineByFighter.get(fighter.id);
 
-    // Filter out both recently played lines in this category AND the last line spoken by this fighter
     let candidates = pool.filter(
       (l) => !recent.includes(l.text) && l.text !== lastGlobal,
     );
@@ -425,170 +565,249 @@ export class DialogueManager {
   private async playVoiceAndSubtitle(
     fighter: FighterConfig,
     line: DialogueLine,
+    category: MappedDialogueCategory,
     seqId: number,
     isPreview: boolean,
     followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
   ): Promise<void> {
-    await this.probeServerTts();
-    if (seqId !== this.playSeqId) return;
+    const estimatedMs = Math.max(3200, Math.min(9200, line.hindi.length * 85 + 900));
+    const voiceCast = getCharacterVoice(fighter.id);
+    const entry = resolveDialogueAudio(fighter.id, line);
 
-    // Generous duration estimate so full Hindi sentences are never clipped
-    const estimatedMs = Math.max(3600, Math.min(9800, line.hindi.length * 90 + 950));
-    const voiceLabel =
-      fighter.voice.gender === 'female'
-        ? 'Hindi Female (Kore)'
-        : 'Hindi Male (Puck)';
-
-    // 1. Primary path: Gemini Neural Hindi TTS (consistent Male 'Puck' / Female 'Kore')
-    // Fetch audio FIRST so subtitle appears synchronized with actual voice start (never early!)
-    if (this.serverTtsAvailable && this.dialogueVolume > 0.02) {
-      const controller = new AbortController();
-      this.activeAbort = controller;
-      const dataUrl = await this.fetchGeminiVoice(fighter, line, controller.signal);
-      if (this.activeAbort === controller) {
-        this.activeAbort = null;
-      }
-      if (seqId !== this.playSeqId) return; // Aborted or superseded!
-
-      if (dataUrl) {
-        const cacheKey = this.makeCacheKey(fighter, line);
-        const playedViaWebAudio = await this.playWebAudioDialogue(
-          cacheKey,
-          dataUrl,
-          fighter,
-          line,
-          voiceLabel,
-          isPreview,
-          seqId,
-          followUp,
-        );
-        if (playedViaWebAudio || seqId !== this.playSeqId) {
-          return;
-        }
-        this.playAudioElement(
-          dataUrl,
-          fighter,
-          line,
-          voiceLabel,
-          isPreview,
-          estimatedMs,
-          seqId,
-          followUp,
-        );
-        return;
-      }
-    }
-
-    if (seqId !== this.playSeqId) return;
-
-    // 2. Fallback path: Single consistent gender-matched Hindi browser SpeechSynthesis voice
+    // 1. Validate Character Voice Cast & Dialogue Mapping
     if (
-      this.dialogueVolume > 0.02 &&
-      typeof window !== 'undefined' &&
-      'speechSynthesis' in window
+      !voiceCast ||
+      voiceCast.gender !== fighter.gender ||
+      !isVoiceGenderConsistent(voiceCast) ||
+      !entry ||
+      entry.gender !== fighter.gender ||
+      entry.neuralVoice !== voiceCast.neuralVoice
     ) {
-      const played = this.playBrowserSpeech(
-        fighter,
-        line,
-        isPreview,
-        estimatedMs,
+      const errorMsg = !voiceCast
+        ? `No explicit voice cast found for character "${fighter.id}".`
+        : !entry
+          ? `No audio asset mapped for "${fighter.id}" (${category}): "${line.hindi}".`
+          : `Voice gender mismatch for "${fighter.id}" (expected ${fighter.gender}, mapped ${entry.gender} / ${entry.neuralVoice}).`;
+
+      const rec = this.recordDiagnostic({
         seqId,
-        followUp,
-      );
-      if (played) {
-        return;
-      }
+        timestamp: new Date().toISOString(),
+        fighterId: fighter.id,
+        fighterName: fighter.name,
+        expectedGender: fighter.gender,
+        assignedVoice: voiceCast?.voiceDisplayName ?? 'UNASSIGNED',
+        dialogueId: entry?.dialogueId ?? 'UNMAPPED',
+        category,
+        assetUrl: entry?.assetUrl ?? null,
+        loadStatus: 'unmapped',
+        playbackStatus: 'text-only-error',
+        browserTtsFallbackUsed: false,
+        error: errorMsg,
+      });
+      this.logDiagnostic(rec);
+      this.showTextOnlySubtitle(fighter, line, entry, 'Audio Unavailable', isPreview, estimatedMs, seqId, followUp);
+      return;
     }
 
-    // 3. Silent subtitle cue fallback (e.g. volume muted or no speech engine available)
+    const rec = this.recordDiagnostic({
+      seqId,
+      timestamp: new Date().toISOString(),
+      fighterId: fighter.id,
+      fighterName: fighter.name,
+      expectedGender: voiceCast.gender,
+      assignedVoice: `${voiceCast.voiceDisplayName} [${voiceCast.neuralVoice}]`,
+      dialogueId: entry.dialogueId,
+      category,
+      assetUrl: entry.assetUrl,
+      loadStatus: this.rawAudioCache.has(entry.dialogueId) ? 'cache-hit' : 'fetching',
+      playbackStatus: 'pending',
+      browserTtsFallbackUsed: false,
+    });
+
+    // 2. If dialogue volume is muted, show text subtitle without fetching/playing audio
+    if (this.dialogueVolume <= 0.02) {
+      rec.loadStatus = 'muted';
+      rec.playbackStatus = 'text-only-muted';
+      this.logDiagnostic(rec);
+      this.showTextOnlySubtitle(fighter, line, entry, 'Muted', isPreview, estimatedMs, seqId, followUp);
+      return;
+    }
+
+    // 3. Fetch pre-generated MP3 asset (from cache or static /audio/dialogues/ asset)
+    const controller = new AbortController();
+    this.activeAbort = controller;
+    const rawResult = await this.fetchMp3Buffer(entry, controller.signal);
+    if (this.activeAbort === controller) {
+      this.activeAbort = null;
+    }
+    if (seqId !== this.playSeqId) return;
+
+    if (!rawResult.buffer) {
+      rec.loadStatus = 'load-failed';
+      rec.playbackStatus = 'text-only-error';
+      rec.error =
+        rawResult.error ??
+        `Failed to load pre-generated Hindi audio asset "${entry.assetUrl}". Generic browser voice fallback is disabled.`;
+      this.logDiagnostic(rec);
+      this.showTextOnlySubtitle(fighter, line, entry, 'Audio Unavailable', isPreview, estimatedMs, seqId, followUp);
+      return;
+    }
+
+    rec.loadStatus = rawResult.fromCache ? 'cache-hit' : 'loaded';
+
+    // 4. Primary playback: Web Audio API (consistent across Desktop Chrome, Android Chrome, iOS)
+    const playedViaWebAudio = await this.playWebAudioDialogue(
+      entry,
+      rawResult.buffer,
+      voiceCast.voiceDisplayName,
+      line,
+      isPreview,
+      seqId,
+      rec,
+      followUp,
+    );
+    if (playedViaWebAudio || seqId !== this.playSeqId) {
+      return;
+    }
+
+    // 5. Secondary playback: HTMLAudioElement using the EXACT same pre-generated MP3 (NO speechSynthesis)
+    this.playAudioElement(
+      entry,
+      rawResult.buffer,
+      voiceCast.voiceDisplayName,
+      line,
+      isPreview,
+      estimatedMs,
+      seqId,
+      rec,
+      followUp,
+    );
+  }
+
+  private showTextOnlySubtitle(
+    fighter: FighterConfig,
+    line: DialogueLine,
+    entry: DialogueAudioEntry | null,
+    voiceName: string,
+    isPreview: boolean,
+    durationMs: number,
+    seqId: number,
+    followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
+  ): void {
+    if (seqId !== this.playSeqId) return;
     this.emitSubtitle({
       speaker: fighter.id,
+      dialogueId: entry?.dialogueId,
+      assetUrl: entry?.assetUrl,
+      gender: fighter.gender,
       text: line.text,
       hindi: line.hindi,
       accentHex: fighter.accentHex,
       voiceSource: 'text-cue',
-      voiceName: this.dialogueVolume <= 0.02 ? 'Muted' : 'Subtitle Only',
+      voiceName,
       isPreview,
-      expiresAt: Date.now() + estimatedMs,
+      expiresAt: Date.now() + durationMs,
     });
-    this.scheduleFinish(estimatedMs, seqId, followUp);
+    this.scheduleFinish(durationMs, seqId, followUp);
   }
 
-  private async fetchGeminiVoice(
-    fighter: FighterConfig,
-    line: DialogueLine,
+  private async fetchMp3Buffer(
+    entry: DialogueAudioEntry,
     signal?: AbortSignal,
-  ): Promise<string | null> {
-    const key = this.makeCacheKey(fighter, line);
-    const cached = this.audioCache.get(key);
-    if (cached) return cached;
+  ): Promise<{ buffer: ArrayBuffer | null; fromCache: boolean; error?: string }> {
+    const cached = this.rawAudioCache.get(entry.dialogueId);
+    if (cached) {
+      return { buffer: cached, fromCache: true };
+    }
+
+    let pending = this.inflightFetches.get(entry.dialogueId);
+    if (!pending) {
+      pending = (async () => {
+        try {
+          const resp = await fetch(entry.assetUrl, {
+            method: 'GET',
+            cache: 'force-cache',
+            signal,
+          });
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status} ${resp.statusText || 'Error'} fetching ${entry.assetUrl}`);
+          }
+          const contentType = resp.headers.get('content-type') || '';
+          const buf = await resp.arrayBuffer();
+          if (buf.byteLength < 256) {
+            throw new Error(`Asset "${entry.assetUrl}" returned empty/invalid audio (${buf.byteLength} bytes)`);
+          }
+          if (contentType.includes('text/html')) {
+            throw new Error(`Asset "${entry.assetUrl}" resolved to HTML instead of MP3 audio`);
+          }
+          if (this.rawAudioCache.size >= MAX_RAW_CACHE) {
+            const oldestKey = this.rawAudioCache.keys().next().value;
+            if (oldestKey) {
+              this.rawAudioCache.delete(oldestKey);
+              const oldBlob = this.blobUrlCache.get(oldestKey);
+              if (oldBlob) {
+                URL.revokeObjectURL(oldBlob);
+                this.blobUrlCache.delete(oldestKey);
+              }
+            }
+          }
+          this.rawAudioCache.set(entry.dialogueId, buf);
+          return buf;
+        } catch (err) {
+          if (err instanceof DOMException && err.name === 'AbortError') {
+            return null;
+          }
+          const msg = err instanceof Error ? err.message : String(err);
+          throw new Error(msg);
+        }
+      })().finally(() => {
+        this.inflightFetches.delete(entry.dialogueId);
+      });
+      this.inflightFetches.set(entry.dialogueId, pending);
+    }
 
     try {
-      const resp = await fetch('/api/tts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal,
-        body: JSON.stringify({
-          // Send phonetic Devanagari Hindi override if provided (e.g. smooth MNOJ pronunciation)
-          text: this.getSpokenHindi(line),
-          gender: fighter.voice.gender,
-          style: fighter.voice.speechStyle,
-        }),
-      });
-      if (!resp.ok) {
-        if (resp.status === 503) this.serverTtsAvailable = false;
-        return null;
-      }
-      const data = (await resp.json()) as {
-        audioBase64?: string;
-        mimeType?: string;
+      const buf = await pending;
+      return { buffer: buf, fromCache: false };
+    } catch (err) {
+      return {
+        buffer: null,
+        fromCache: false,
+        error: err instanceof Error ? err.message : String(err),
       };
-      if (!data.audioBase64) return null;
-      const url = `data:${data.mimeType || 'audio/wav'};base64,${data.audioBase64}`;
-      this.audioCache.set(key, url);
-      return url;
-    } catch {
-      return null;
     }
   }
 
-  private async decodeDataUrlToAudioBuffer(
-    cacheKey: string,
-    dataUrl: string,
+  private async decodeMp3ToAudioBuffer(
+    dialogueId: string,
+    rawBuffer: ArrayBuffer,
     ctx: AudioContext,
   ): Promise<AudioBuffer | null> {
-    const existing = this.decodedBufferCache.get(cacheKey);
+    const existing = this.decodedBufferCache.get(dialogueId);
     if (existing) return existing;
 
     try {
-      const commaIdx = dataUrl.indexOf(',');
-      const b64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : dataUrl;
-      const binary = atob(b64);
-      const len = binary.length;
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) {
-        bytes[i] = binary.charCodeAt(i);
+      // Always slice(0) because decodeAudioData detaches the passed ArrayBuffer
+      const decoded = await ctx.decodeAudioData(rawBuffer.slice(0));
+      if (this.decodedBufferCache.size >= MAX_DECODED_CACHE) {
+        const oldestKey = this.decodedBufferCache.keys().next().value;
+        if (oldestKey) this.decodedBufferCache.delete(oldestKey);
       }
-      const buffer = await ctx.decodeAudioData(bytes.buffer.slice(0));
-      if (this.decodedBufferCache.size >= 160) {
-        const firstKey = this.decodedBufferCache.keys().next().value;
-        if (firstKey) this.decodedBufferCache.delete(firstKey);
-      }
-      this.decodedBufferCache.set(cacheKey, buffer);
-      return buffer;
+      this.decodedBufferCache.set(dialogueId, decoded);
+      return decoded;
     } catch {
       return null;
     }
   }
 
   private async playWebAudioDialogue(
-    cacheKey: string,
-    dataUrl: string,
-    fighter: FighterConfig,
-    line: DialogueLine,
+    entry: DialogueAudioEntry,
+    rawBuffer: ArrayBuffer,
     voiceLabel: string,
+    line: DialogueLine,
     isPreview: boolean,
     seqId: number,
+    rec: AudioDiagnosticRecord,
     followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
   ): Promise<boolean> {
     const ctx = this.audio.getContext();
@@ -602,7 +821,7 @@ export class DialogueManager {
       return false;
     }
 
-    const buffer = await this.decodeDataUrlToAudioBuffer(cacheKey, dataUrl, ctx);
+    const buffer = await this.decodeMp3ToAudioBuffer(entry.dialogueId, rawBuffer, ctx);
     if (seqId !== this.playSeqId) return true;
     if (!buffer) return false;
 
@@ -622,65 +841,86 @@ export class DialogueManager {
         this.currentSourceNode = null;
       }
       if (seqId !== this.playSeqId) return;
-      // Hold final syllable comfortably on subtitle before clearing
+      rec.playbackStatus = 'completed';
+      this.logDiagnostic(rec);
       this.scheduleFinish(220, seqId, followUp);
     };
 
     try {
       src.start(0);
       this.setAutoplayBlocked(false);
+      rec.playbackStatus = 'playing-webaudio';
+      this.logDiagnostic(rec);
       this.emitSubtitle({
-        speaker: fighter.id,
+        speaker: entry.fighterId,
+        dialogueId: entry.dialogueId,
+        assetUrl: entry.assetUrl,
+        gender: entry.gender,
         text: line.text,
         hindi: line.hindi,
-        accentHex: fighter.accentHex,
-        voiceSource: 'gemini-tts',
+        accentHex: FIGHTER_MAP[entry.fighterId].accentHex,
+        voiceSource: 'pregenerated-mp3',
         voiceName: voiceLabel,
         isPreview,
         expiresAt: Date.now() + realMs + 350,
       });
       this.scheduleFinish(realMs + 1400, seqId, followUp);
       return true;
-    } catch {
+    } catch (err) {
       if (this.currentSourceNode === src) {
         this.currentSourceNode = null;
       }
+      rec.error = err instanceof Error ? err.message : String(err);
       return false;
     }
   }
 
+  private getOrCreateBlobUrl(entry: DialogueAudioEntry, rawBuffer: ArrayBuffer): string {
+    const existing = this.blobUrlCache.get(entry.dialogueId);
+    if (existing) return existing;
+    const blob = new Blob([rawBuffer], { type: 'audio/mpeg' });
+    const url = URL.createObjectURL(blob);
+    this.blobUrlCache.set(entry.dialogueId, url);
+    return url;
+  }
+
   private playAudioElement(
-    dataUrl: string,
-    fighter: FighterConfig,
-    line: DialogueLine,
+    entry: DialogueAudioEntry,
+    rawBuffer: ArrayBuffer,
     voiceLabel: string,
+    line: DialogueLine,
     isPreview: boolean,
     fallbackMs: number,
     seqId: number,
+    rec: AudioDiagnosticRecord,
     followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
   ): void {
     if (seqId !== this.playSeqId) return;
 
-    const el = new Audio(dataUrl);
+    const blobUrl = this.getOrCreateBlobUrl(entry, rawBuffer);
+    const el = new Audio(blobUrl);
     el.preload = 'auto';
     el.volume = this.dialogueVolume;
     this.currentAudioEl = el;
 
+    const fighter = FIGHTER_MAP[entry.fighterId];
     const emitSyncedSub = (durationMs: number) => {
       if (seqId !== this.playSeqId) return;
       this.emitSubtitle({
-        speaker: fighter.id,
+        speaker: entry.fighterId,
+        dialogueId: entry.dialogueId,
+        assetUrl: entry.assetUrl,
+        gender: entry.gender,
         text: line.text,
         hindi: line.hindi,
         accentHex: fighter.accentHex,
-        voiceSource: 'gemini-tts',
+        voiceSource: 'pregenerated-mp3',
         voiceName: voiceLabel,
         isPreview,
         expiresAt: Date.now() + durationMs,
       });
     };
 
-    // Never truncate sentences: once exact WAV duration is known, sync subtitle & safety timer
     el.onloadedmetadata = () => {
       if (seqId !== this.playSeqId) return;
       if (Number.isFinite(el.duration) && el.duration > 0) {
@@ -692,20 +932,25 @@ export class DialogueManager {
 
     el.onended = () => {
       if (seqId !== this.playSeqId) return;
-      // Brief 220ms hold so final words remain readable without disappearing abruptly
+      rec.playbackStatus = 'completed';
+      this.logDiagnostic(rec);
       this.scheduleFinish(220, seqId, followUp);
     };
 
     el.onerror = () => {
       if (seqId !== this.playSeqId) return;
-      emitSyncedSub(fallbackMs);
-      this.scheduleFinish(fallbackMs, seqId, followUp);
+      rec.playbackStatus = 'text-only-error';
+      rec.error = `HTMLAudioElement decode/playback error for ${entry.assetUrl}`;
+      this.logDiagnostic(rec);
+      this.showTextOnlySubtitle(fighter, line, entry, 'Audio Unavailable', isPreview, fallbackMs, seqId, followUp);
     };
 
     el.play()
       .then(() => {
         if (seqId !== this.playSeqId) return;
         this.setAutoplayBlocked(false);
+        rec.playbackStatus = 'playing-htmlaudio';
+        this.logDiagnostic(rec);
         const durMs =
           Number.isFinite(el.duration) && el.duration > 0
             ? Math.ceil(el.duration * 1000) + 350
@@ -717,160 +962,26 @@ export class DialogueManager {
         const name = err instanceof Error ? err.name : '';
         if (name === 'NotAllowedError') {
           this.setAutoplayBlocked(true);
+          rec.playbackStatus = 'autoplay-blocked';
+          rec.error = 'Browser blocked unmuted autoplay prior to user interaction.';
+        } else {
+          rec.playbackStatus = 'text-only-error';
+          rec.error = err instanceof Error ? err.message : String(err);
         }
-        emitSyncedSub(fallbackMs);
-        this.scheduleFinish(fallbackMs, seqId, followUp);
+        this.logDiagnostic(rec);
+        this.showTextOnlySubtitle(
+          fighter,
+          line,
+          entry,
+          name === 'NotAllowedError' ? 'Tap to Enable Voice' : 'Audio Unavailable',
+          isPreview,
+          fallbackMs,
+          seqId,
+          followUp,
+        );
       });
 
-    // Initial fallback timeout before metadata loads
     this.scheduleFinish(fallbackMs + 4000, seqId, followUp);
-  }
-
-  private pickSingleConsistentBrowserVoice(
-    voices: SpeechSynthesisVoice[],
-    gender: 'male' | 'female',
-  ): SpeechSynthesisVoice | null {
-    const femaleRe =
-      /female|woman|girl|lekha|heera|kalpana|swara|neerja|veena|samantha|victoria|karen|zira|aria|jenny|sara|susan|tessa|moira|fiona|google हिन्दी|google uk english female/i;
-    const maleRe =
-      /male|man|rishi|prabhat|madhur|hemant|ravi|daniel|alex|david|mark|george|james|ryan|google uk english male/i;
-
-    const hindiVoices = voices.filter((v) => /^hi(-|_)/i.test(v.lang));
-    const indianVoices = voices.filter(
-      (v) => /hi-IN|en-IN/i.test(v.lang) || /india|hindi/i.test(v.name),
-    );
-    const preferredPool =
-      hindiVoices.length > 0
-        ? hindiVoices
-        : indianVoices.length > 0
-          ? indianVoices
-          : voices;
-
-    if (gender === 'female') {
-      return (
-        preferredPool.find((v) => femaleRe.test(v.name) && !maleRe.test(v.name)) ??
-        preferredPool.find((v) => !maleRe.test(v.name)) ??
-        hindiVoices[0] ??
-        voices.find((v) => femaleRe.test(v.name) && !maleRe.test(v.name)) ??
-        preferredPool[0] ??
-        null
-      );
-    }
-
-    return (
-      preferredPool.find((v) => maleRe.test(v.name) && !femaleRe.test(v.name)) ??
-      preferredPool.find((v) => !femaleRe.test(v.name)) ??
-      hindiVoices[0] ??
-      voices.find((v) => maleRe.test(v.name) && !femaleRe.test(v.name)) ??
-      preferredPool[0] ??
-      voices[0] ??
-      null
-    );
-  }
-
-  private playBrowserSpeech(
-    fighter: FighterConfig,
-    line: DialogueLine,
-    isPreview: boolean,
-    fallbackMs: number,
-    seqId: number,
-    followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
-  ): boolean {
-    try {
-      if (!this.voicesResolved) {
-        const voices = window.speechSynthesis.getVoices();
-        if (voices.length > 0) {
-          this.cachedMaleBrowserVoice = this.pickSingleConsistentBrowserVoice(
-            voices,
-            'male',
-          );
-          this.cachedFemaleBrowserVoice = this.pickSingleConsistentBrowserVoice(
-            voices,
-            'female',
-          );
-          this.voicesResolved = true;
-        }
-      }
-
-      const chosen =
-        fighter.voice.gender === 'female'
-          ? this.cachedFemaleBrowserVoice
-          : this.cachedMaleBrowserVoice;
-
-      // Use phonetic Devanagari if the chosen voice supports Hindi, otherwise readable Hinglish
-      const useDevanagari = !chosen || /^hi/i.test(chosen.lang);
-      const utter = new SpeechSynthesisUtterance(
-        useDevanagari ? this.getSpokenHindi(line) : line.text,
-      );
-
-      if (chosen) {
-        utter.voice = chosen;
-        utter.lang = chosen.lang;
-      } else {
-        utter.lang = 'hi-IN';
-      }
-
-      // Consistent natural pitch & comfortable speaking speed
-      utter.pitch = fighter.voice.pitch;
-      utter.rate = fighter.voice.rate;
-      utter.volume = this.dialogueVolume;
-
-      // Hold strong reference to prevent Chrome GC from prematurely cutting off speech mid-sentence
-      this.currentUtterance = utter;
-
-      const emitBrowserSub = () => {
-        if (seqId !== this.playSeqId) return;
-        this.emitSubtitle({
-          speaker: fighter.id,
-          text: line.text,
-          hindi: line.hindi,
-          accentHex: fighter.accentHex,
-          voiceSource: 'browser-speech',
-          voiceName:
-            fighter.voice.gender === 'female'
-              ? 'Browser Hindi Female'
-              : 'Browser Hindi Male',
-          isPreview,
-          expiresAt: Date.now() + fallbackMs,
-        });
-      };
-
-      utter.onstart = () => {
-        emitBrowserSub();
-      };
-      utter.onend = () => {
-        if (seqId !== this.playSeqId) return;
-        this.currentUtterance = null;
-        this.scheduleFinish(220, seqId, followUp);
-      };
-      utter.onerror = () => {
-        if (seqId !== this.playSeqId) return;
-        this.currentUtterance = null;
-        this.finishSpeaking(seqId, followUp);
-      };
-
-      // Chrome/Android/iOS fix: only cancel() if active/queued so idle engines don't silently drop speak()
-      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-        window.speechSynthesis.cancel();
-      }
-      if (window.speechSynthesis.paused) {
-        window.speechSynthesis.resume();
-      }
-      emitBrowserSub();
-      this.speakDelayTimer = window.setTimeout(() => {
-        this.speakDelayTimer = null;
-        if (seqId !== this.playSeqId) return;
-        try {
-          window.speechSynthesis.speak(utter);
-        } catch {
-          this.finishSpeaking(seqId, followUp);
-        }
-      }, 35);
-      this.scheduleFinish(fallbackMs + 3500, seqId, followUp);
-      return true;
-    } catch {
-      return false;
-    }
   }
 
   private scheduleFinish(
@@ -895,29 +1006,17 @@ export class DialogueManager {
       window.clearTimeout(this.clearTimer);
       this.clearTimer = null;
     }
-    if (this.currentSourceNode) {
-      try {
-        this.currentSourceNode.onended = null;
-        this.currentSourceNode.stop();
-      } catch {
-        // ignore
-      }
-      try {
-        this.currentSourceNode.disconnect();
-      } catch {
-        // ignore
-      }
-      this.currentSourceNode = null;
-    }
-    this.currentAudioEl = null;
+    this.cleanupSourceNode();
+    this.cleanupAudioElement();
     this.isSpeaking = false;
     this.currentPriority = 0;
     this.currentSpeaker = null;
+    this.currentDialogueId = null;
     this.currentIsPreview = false;
+    this.activeDiagnostic = null;
     this.audio.setMusicDuck(false);
     this.emitSubtitle(null);
 
-    // Trigger scripted conversational banter response (e.g., P2 replying to P1's intro!)
     if (followUp) {
       const delay = followUp.delayMs ?? 380;
       const expectedSeq = this.playSeqId;
@@ -935,8 +1034,10 @@ export class DialogueManager {
    */
   auditAllFighters(): DialogueAuditEntry[] {
     return FIGHTERS.map((f) => {
+      const voiceCast = getCharacterVoice(f.id);
       const missing: DialogueCategory[] = [];
       let totalLines = 0;
+      let mapped = 0;
       let cached = 0;
       for (const cat of ALL_DIALOGUE_CATEGORIES) {
         const lines = f.dialogues[cat];
@@ -945,19 +1046,22 @@ export class DialogueManager {
         } else {
           totalLines += lines.length;
           for (const l of lines) {
-            if (this.audioCache.has(this.makeCacheKey(f, l))) cached++;
+            const entry = resolveDialogueAudio(f.id, l);
+            if (entry) {
+              mapped++;
+              if (this.rawAudioCache.has(entry.dialogueId)) cached++;
+            }
           }
         }
       }
       return {
         fighterId: f.id,
-        gender: f.voice.gender,
-        assignedVoice:
-          f.voice.gender === 'female'
-            ? 'Female Hindi (Kore)'
-            : 'Male Hindi (Puck)',
+        gender: voiceCast?.gender ?? f.gender,
+        assignedVoice: voiceCast?.voiceDisplayName ?? 'UNASSIGNED',
+        neuralVoice: voiceCast?.neuralVoice ?? 'hi-IN-MadhurNeural',
         missingCategories: missing,
         totalLines,
+        mappedLineCount: mapped,
         cachedClipCount: cached,
       };
     });
@@ -965,6 +1069,12 @@ export class DialogueManager {
 
   dispose(): void {
     this.stop();
+    for (const url of this.blobUrlCache.values()) {
+      URL.revokeObjectURL(url);
+    }
+    this.blobUrlCache.clear();
+    this.rawAudioCache.clear();
+    this.decodedBufferCache.clear();
     this.onChangeListeners.clear();
     this.onAutoplayListeners.clear();
   }
