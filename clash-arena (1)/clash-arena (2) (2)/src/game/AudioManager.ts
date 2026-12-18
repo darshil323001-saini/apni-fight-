@@ -89,9 +89,9 @@ export class AudioManager {
   private applyVolumes(): void {
     if (!this.ctx || !this.musicGain || !this.sfxGain || !this.dialogueGain) return;
     const now = this.ctx.currentTime;
-    const mTarget = this.musicVolume * (this.ducked ? 0.24 : 1.0) * 0.45;
-    this.musicGain.gain.setTargetAtTime(mTarget, now, 0.08);
-    this.sfxGain.gain.setTargetAtTime(this.sfxVolume * 0.75, now, 0.04);
+    const mTarget = this.musicVolume * (this.ducked ? 0.16 : 1.0) * 0.44;
+    this.musicGain.gain.setTargetAtTime(mTarget, now, 0.07);
+    this.sfxGain.gain.setTargetAtTime(this.sfxVolume * 0.78, now, 0.04);
     this.dialogueGain.gain.setTargetAtTime(this.dialogueVolume, now, 0.04);
   }
 
@@ -256,6 +256,7 @@ export class AudioManager {
       | 'ko'
       | 'victory'
       | 'defeat'
+      | 'entrance'
       | 'ui_click'
       | 'whiff',
   ): void {
@@ -434,6 +435,24 @@ export class AudioManager {
           g.connect(this.sfxGain);
           osc.start(now + i * 0.13);
           osc.stop(now + i * 0.13 + 0.32);
+        });
+        break;
+      }
+      case 'entrance': {
+        this.synthKick(now, this.sfxGain, 0.72);
+        const notes = [293.66, 369.99, 440, 587.33];
+        notes.forEach((f, i) => {
+          if (!this.ctx || !this.sfxGain) return;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + i * 0.07);
+          g.gain.setValueAtTime(0.22, now + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.28);
+          osc.connect(g);
+          g.connect(this.sfxGain);
+          osc.start(now + i * 0.07);
+          osc.stop(now + i * 0.07 + 0.3);
         });
         break;
       }

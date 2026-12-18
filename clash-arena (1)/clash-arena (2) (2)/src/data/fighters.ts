@@ -35,6 +35,7 @@ export const FIGHTERS: FighterConfig[] = [
   {
     id: 'DARSHIL',
     name: 'DARSHIL',
+    displayName: 'DARSHIL',
     title: 'The Undisputed Boss',
     gender: 'male',
     role: 'Main Powerful Fighter',
@@ -114,6 +115,11 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'जिम से सीधा यहाँ आया हूँ, वॉर्म-अप तो तुमसे ही शुरू होगा!',
         },
+        {
+          text: 'Naam yaad rakhna... Darshil! Yahan khel mere hisaab se chalta hai!',
+          hindi: 'नाम याद रखना... Darshil! यहाँ खेल मेरे हिसाब से चलता है!',
+          tags: ['boss', 'firstHit'],
+        },
       ],
       matchStart: [
         {
@@ -125,6 +131,11 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'हाथ ऊपर रखना दोस्त, मेरा पहला पंच ही काफी भारी पड़ेगा!',
         },
+        {
+          text: 'Main maidan mein utarta nahi... maidan ka mahaul badal deta hoon!',
+          hindi: 'मैं मैदान में उतरता नहीं... मैदान का माहौल बदल देता हूँ!',
+          tags: ['boss', 'dominant'],
+        },
       ],
       attack: [
         {
@@ -134,6 +145,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Zor se laga na? Abhi toh bas shuruaat hai!',
           hindi: 'ज़ोर से लगा ना? अभी तो बस शुरुआत है!',
+        },
+        {
+          text: 'Main chetavani nahi deta... seedha jawaab deta hoon!',
+          hindi: 'मैं चेतावनी नहीं देता... सीधा जवाब देता हूँ!',
+          tags: ['boss', 'firstHit'],
         },
       ],
       combo: [
@@ -168,6 +184,11 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'भाई ने पंच मारा या मुझे हाई-फाइव देने की कोशिश की?',
         },
+        {
+          text: 'Abey! Mere saamne itna confidence? Dil mazboot hai tera!',
+          hindi: 'अबे! मेरे सामने इतना confidence? दिल मजबूत है तेरा!',
+          tags: ['boss'],
+        },
       ],
       special: [
         {
@@ -183,6 +204,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Saansein rok le, kyunki saath percent health abhi gayab hone wali hai!',
           hindi:
             'साँसें रोक ले, क्योंकि साठ प्रतिशत हेल्थ अभी गायब होने वाली है!',
+        },
+        {
+          text: 'Boss se muqabla karne aaya hai? Pehle permission toh le le!',
+          hindi: 'बॉस से मुकाबला करने आया है? पहले permission तो ले ले!',
+          tags: ['boss', 'dominant'],
         },
       ],
       comeback: [
@@ -232,12 +258,18 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'मम्मी ने बोला था बच्चों पे हाथ मत उठाना, पर तू मान ही नहीं रहा!',
         },
+        {
+          text: 'Teri akad achhi hai... ab isey sambhal bhi le!',
+          hindi: 'तेरी अकड़ अच्छी है... अब इसे संभाल भी ले!',
+          tags: ['boss', 'dominant'],
+        },
       ],
     },
   },
   {
     id: 'SMRT',
     name: 'SMRT',
+    displayName: 'SAMARTH',
     title: 'The Sharp Counter-Striker',
     gender: 'male',
     role: 'Fast & Confident Fighter',
@@ -317,6 +349,11 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'नोट्स निकाल ले भाई, आज स्पीड और टाइमिंग की फ्री क्लास चलेगी!',
         },
+        {
+          text: 'Bhai, NEET ka pressure jhela hai... tu kya cheez hai?',
+          hindi: 'भाई, NEET का pressure झेला है... तू क्या चीज है?',
+          tags: ['biology'],
+        },
       ],
       matchStart: [
         {
@@ -329,6 +366,11 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'इतनी बड़ी बातें मत कर, पहले मेरी स्पीड संभाल के दिखा!',
         },
+        {
+          text: 'Ek minute... pehle tera analysis kar loon!',
+          hindi: 'एक मिनट... पहले तेरा analysis कर लूँ!',
+          tags: ['biology', 'firstHit'],
+        },
       ],
       attack: [
         {
@@ -338,6 +380,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Yeh le quick revision, bina kisi galti ke!',
           hindi: 'यह ले क्विक रिवीज़न, बिना किसी गलती के!',
+        },
+        {
+          text: 'Yeh fight nahi, mera practical chal raha hai!',
+          hindi: 'ये fight नहीं, मेरा practical चल रहा है!',
+          tags: ['biology', 'firstHit'],
         },
       ],
       combo: [
@@ -372,6 +419,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Achha try tha, par tere timing mein bohot galtiyan hain!',
           hindi: 'अच्छा ट्राई था, पर तेरी टाइमिंग में बहुत गलतियाँ हैं!',
         },
+        {
+          text: 'Tere attacks se zyada mushkil toh Biology hai!',
+          hindi: 'तेरे attacks से ज्यादा मुश्किल तो Biology है!',
+          tags: ['biology'],
+        },
       ],
       special: [
         {
@@ -387,6 +439,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Hisaab poora hua! Ab tera knockout pakka hai!',
           hindi: 'हिसाब पूरा हुआ! अब तेरा नॉकआउट पक्का है!',
         },
+        {
+          text: 'Aaj tera selection nahi... elimination hoga!',
+          hindi: 'आज तेरा selection नहीं... elimination होगा!',
+          tags: ['biology', 'dominant'],
+        },
       ],
       comeback: [
         {
@@ -398,6 +455,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Aakhiri minute mein pass hona mera talent hai, yeh match kya cheez hai!',
           hindi:
             'आख़िरी मिनट में पास होना मेरा टैलेंट है, यह मैच क्या चीज़ है!',
+        },
+        {
+          text: 'Meri preparation kamzor ho sakti hai... lekin comeback nahi!',
+          hindi: 'मेरी preparation कमजोर हो सकती है... लेकिन comeback नहीं!',
+          tags: ['biology'],
         },
       ],
       victory: [
@@ -440,6 +502,7 @@ export const FIGHTERS: FighterConfig[] = [
   {
     id: 'DRSHTI',
     name: 'DRSHTI',
+    displayName: 'DRISHTI',
     title: 'The Pocket Dynamite',
     gender: 'female',
     role: 'Skilled Agile Female Fighter',
@@ -536,6 +599,11 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'चलो भाई, आज देखते हैं तेरे लंबे हाथ मेरी स्पीड पकड़ पाते हैं या नहीं!',
         },
+        {
+          text: 'Itna attitude? Kis baat ka premium subscription hai?',
+          hindi: 'इतना attitude? किस बात का premium subscription है?',
+          tags: ['genz'],
+        },
       ],
       attack: [
         {
@@ -549,6 +617,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Itni tez lagi ki tujhe samajhne mein do second lag gaye!',
           hindi: 'इतनी तेज़ लगी कि तुझे समझने में दो सेकंड लग गए!',
+        },
+        {
+          text: 'Mere saamne yeh sab? Not even impressive!',
+          hindi: 'मेरे सामने ये सब? Not even impressive!',
+          tags: ['genz', 'firstHit'],
         },
       ],
       combo: [
@@ -583,6 +656,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Achha, ab mujhe gussa dila diya! Ab tu gaya kaam se!',
           hindi: 'अच्छा, अब मुझे गुस्सा दिला दिया! अब तू गया काम से!',
         },
+        {
+          text: 'Arre bhai, tu toh walking red flag nikla!',
+          hindi: 'अरे भाई, तू तो walking red flag निकला!',
+          tags: ['genz'],
+        },
       ],
       special: [
         {
@@ -616,6 +694,11 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'मुझे कॉर्नर में फँसाया? अब देखो यहाँ से कैसे निकल के पीटती हूँ!',
         },
+        {
+          text: 'Tera comeback bhi mere reply ka intezaar kar raha hai!',
+          hindi: 'तेरा comeback भी मेरे reply का इंतजार कर रहा है!',
+          tags: ['genz'],
+        },
       ],
       taunt: [
         {
@@ -629,6 +712,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Itna slow move karoge toh college ki aakhiri bus bhi nikal jayegi!',
           hindi: 'इतना स्लो मूव करोगे तो कॉलेज की आख़िरी बस भी निकल जाएगी!',
+        },
+        {
+          text: 'Bro, teri fighting dekhkar second-hand embarrassment ho rahi hai!',
+          hindi: 'Bro, तेरी fighting देखकर second-hand embarrassment हो रही है!',
+          tags: ['genz', 'dominant'],
         },
       ],
       victory: [
@@ -645,6 +733,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Jeet meri, swagger mera, aur excuses tumhare — perfect match!',
           hindi: 'जीत मेरी, स्वैग मेरा, और बहाने तुम्हारे — परफेक्ट मैच!',
+        },
+        {
+          text: 'Sorry bro, aaj tera downfall trending karega!',
+          hindi: 'Sorry bro, आज तेरा downfall trending करेगा!',
+          tags: ['genz'],
         },
       ],
       defeat: [
@@ -669,6 +762,7 @@ export const FIGHTERS: FighterConfig[] = [
   {
     id: 'GNJN',
     name: 'GNJN',
+    displayName: 'GNJN',
     title: 'The Shadow Tactician',
     gender: 'female',
     role: 'Strategic Female Fighter',
@@ -760,6 +854,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Pehli galti tum karoge, aur aakhiri vaar main — deal pakki?',
           hindi: 'पहली गलती तुम करोगे, और आख़िरी वार मैं — डील पक्की?',
         },
+        {
+          text: 'Baatein band kar... saamne dekh!',
+          hindi: 'बातें बंद कर... सामने देख!',
+          tags: ['angry', 'firstHit'],
+        },
       ],
       attack: [
         {
@@ -789,6 +888,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Har galat button ki poori fees vasool kar rahi hoon!',
           hindi: 'हर गलत बटन की पूरी फ़ीस वसूल कर रही हूँ!',
         },
+        {
+          text: 'Mujhe chhedna tha? Ab bhugat!',
+          hindi: 'मुझे छेड़ना था? अब भुगत!',
+          tags: ['angry'],
+        },
       ],
       reaction: [
         {
@@ -805,6 +909,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Jaldi bazi karne wale log hamesha jaldi haar jaate hain.',
           hindi: 'जल्दबाज़ी करने वाले लोग हमेशा जल्दी हार जाते हैं।',
         },
+        {
+          text: 'Abey chup! Mera gussa mat badha!',
+          hindi: 'अबे चुप! मेरा गुस्सा मत बढ़ा!',
+          tags: ['angry'],
+        },
       ],
       special: [
         {
@@ -818,6 +927,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Ab bachne ka koi shortcut nahi milega — SHADOW IMPACT!',
           hindi: 'अब बचने का कोई शॉर्टकट नहीं मिलेगा — शैडो इम्पैक्ट!',
+        },
+        {
+          text: 'Aaj tera attitude nikaalkar rakh doongi!',
+          hindi: 'आज तेरा attitude निकालकर रख दूँगी!',
+          tags: ['angry', 'dominant'],
         },
       ],
       comeback: [
@@ -834,6 +948,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Shaanti se palatvaar karna meri purani aadat hai — sambhal jao!',
           hindi: 'शांति से पलटवार करना मेरी पुरानी आदत है — संभल जाओ!',
         },
+        {
+          text: 'Mere patience ki bhi koi limit hai!',
+          hindi: 'मेरे patience की भी कोई limit है!',
+          tags: ['angry'],
+        },
       ],
       taunt: [
         {
@@ -849,6 +968,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Ek kaam karo, pehle chai pi lo, phir soch ke attack karna!',
           hindi: 'एक काम करो, पहले चाय पी लो, फिर सोच के अटैक करना!',
+        },
+        {
+          text: 'Itna bolta hai, ladta kab hai?',
+          hindi: 'इतना बोलता है, लड़ता कब है?',
+          tags: ['angry', 'dominant'],
         },
       ],
       victory: [
@@ -889,6 +1013,7 @@ export const FIGHTERS: FighterConfig[] = [
   {
     id: 'DU-SANT',
     name: 'DU-SANT',
+    displayName: 'DU-SANT',
     title: 'The Gully Beat Brawler',
     gender: 'male',
     role: 'Rhythm Street Brawler',
@@ -968,6 +1093,16 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'आराम से खड़ा रह भाई, वरना टपरी तक उड़ता हुआ जाएगा!',
         },
+        {
+          text: 'Tujhe harane ka budget alag se rakha hai!',
+          hindi: 'तुझे हराने का budget अलग से रखा है!',
+          tags: ['luxury', 'matchStart'],
+        },
+        {
+          text: 'Meri ek ghadi ki keemat mein teri poori taiyaari aa jayegi!',
+          hindi: 'मेरी एक घड़ी की कीमत में तेरी पूरी तैयारी आ जाएगी!',
+          tags: ['luxury', 'entrance'],
+        },
       ],
       matchStart: [
         {
@@ -990,6 +1125,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Boht hard bhai, seedha body pe bajaa!',
           hindi: 'बहुत हार्ड भाई, सीधा बॉडी पे बजा!',
         },
+        {
+          text: 'Bhai, tu lad raha hai... main toh investment kar raha hoon!',
+          hindi: 'भाई, तू लड़ रहा है... मैं तो investment कर रहा हूँ!',
+          tags: ['luxury', 'firstHit', 'heavyHit'],
+        },
       ],
       combo: [
         {
@@ -1005,6 +1145,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Flow dekha? Bina ruke seedha knockout gaana baj raha hai!',
           hindi:
             'फ्लो देखा? बिना रुके सीधा नॉकआउट गाना बज रहा है!',
+        },
+        {
+          text: 'Mere level par aane ke liye EMI bharni padegi!',
+          hindi: 'मेरे level पर आने के लिए EMI भरनी पड़ेगी!',
+          tags: ['luxury', 'combo', 'dominating'],
         },
       ],
       reaction: [
@@ -1069,6 +1214,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Theek hai boss, aaj tera din tha. Kal remix lekar aaunga!',
           hindi: 'ठीक है बॉस, आज तेरा दिन था। कल रीमिक्स लेकर आऊँगा!',
         },
+        {
+          text: 'Haar bhi gaya toh branded lagega!',
+          hindi: 'हार भी गया तो branded लगेगा!',
+          tags: ['luxury', 'defeat', 'loss'],
+        },
       ],
       taunt: [
         {
@@ -1087,6 +1237,7 @@ export const FIGHTERS: FighterConfig[] = [
   {
     id: 'C-YAN',
     name: 'C-YAN',
+    displayName: 'CYAN',
     title: 'The Kachori Powerhouse',
     gender: 'male',
     role: 'Food-Powered Street Brawler',
@@ -1164,6 +1315,16 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'लोग प्रोटीन शेक पीते हैं, मेरा पावर तो प्याज़ कचौरी और चटनी से आता है!',
         },
+        {
+          text: 'Bhai, pehle khana kha lene de... phir tujhe dekhta hoon!',
+          hindi: 'भाई, पहले खाना खा लेने दे... फिर तुझे देखता हूँ!',
+          tags: ['food', 'lazy', 'entrance'],
+        },
+        {
+          text: 'Ladaai baad mein, pehle kuch khane ko de!',
+          hindi: 'लड़ाई बाद में, पहले कुछ खाने को दे!',
+          tags: ['food', 'lazy', 'matchStart'],
+        },
       ],
       matchStart: [
         {
@@ -1222,6 +1383,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Arre waah, achha laga! Ab dessert mein meri kick chakh ke dekh!',
           hindi: 'अरे वाह, अच्छा लगा! अब डेज़र्ट में मेरी किक चख के देख!',
         },
+        {
+          text: 'Meri neend kharab ki hai... ab tu dekh!',
+          hindi: 'मेरी नींद खराब की है... अब तू देख!',
+          tags: ['lazy', 'angry', 'reaction'],
+        },
       ],
       special: [
         {
@@ -1251,6 +1417,16 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Aakhiri samosa bacha ho toh jaise ladta hoon, ab waise hi ladunga!',
           hindi: 'आख़िरी समोसा बचा हो तो जैसे लड़ता हूँ, अब वैसे ही लड़ूँगा!',
+        },
+        {
+          text: 'Bhookha hoon bhai... isliye zyada khatarnak hoon!',
+          hindi: 'भूखा हूँ भाई... इसलिए ज्यादा खतरनाक हूँ!',
+          tags: ['food', 'comeback', 'lowHealth'],
+        },
+        {
+          text: 'Meri energy bachi hai... lekin tere liye nahi!',
+          hindi: 'मेरी energy बची है... लेकिन तेरे लिए नहीं!',
+          tags: ['lazy', 'comeback', 'dominating'],
         },
       ],
       taunt: [
@@ -1306,6 +1482,7 @@ export const FIGHTERS: FighterConfig[] = [
   {
     id: 'CHO-2',
     name: 'CHO-2',
+    displayName: 'C-O-2',
     title: 'The College Jugaad Trickster',
     gender: 'male',
     role: 'Hyper-Agile Prankster Fighter',
@@ -1384,6 +1561,16 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Naam hai Chotu, aur bina fees diye tera poora dimaag ghoomne wala hai!',
           hindi: 'नाम है छोटू, और बिना फ़ीस दिए तेरा पूरा दिमाग घूमने वाला है!',
         },
+        {
+          text: 'Mere itne accident hue hain... ab darr bhi rasta badal leta hai!',
+          hindi: 'मेरे इतने accident हुए हैं... अब डर भी रास्ता बदल लेता है!',
+          tags: ['accident', 'entrance', 'matchStart'],
+        },
+        {
+          text: 'Mujhe rokne se pehle apni kismat pooch le!',
+          hindi: 'मुझे रोकने से पहले अपनी किस्मत पूछ ले!',
+          tags: ['accident', 'matchStart', 'dominating'],
+        },
       ],
       matchStart: [
         {
@@ -1414,6 +1601,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Yeh le free sample, poora package abhi baaki hai!',
           hindi: 'यह ले फ्री सैंपल, पूरा पैकेज अभी बाकी है!',
         },
+        {
+          text: 'Itna sab jhel liya... ab teri kya aukaat!',
+          hindi: 'इतना सब झेल लिया... अब तेरी क्या औकात!',
+          tags: ['accident', 'heavyHit', 'firstHit'],
+        },
       ],
       combo: [
         {
@@ -1442,6 +1634,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Chalo ab asli maza aayega — maine turbo jugaad mode on kar diya!',
           hindi: 'चलो अब असली मज़ा आएगा — मैंने टर्बो जुगाड़ मोड ऑन कर दिया!',
+        },
+        {
+          text: 'Bhai, tu pehla nahi hai jo mujhe girane aaya hai!',
+          hindi: 'भाई, तू पहला नहीं है जो मुझे गिराने आया है!',
+          tags: ['accident', 'reaction', 'resilient'],
         },
       ],
       special: [
@@ -1474,6 +1671,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Ab aayega asli jugaad comeback — seat belt baandh le bhai!',
           hindi: 'अब आएगा असली जुगाड़ कमबैक — सीट बेल्ट बाँध ले भाई!',
         },
+        {
+          text: 'Main girta zaroor hoon... lekin rukta kabhi nahi!',
+          hindi: 'मैं गिरता जरूर हूँ... लेकिन रुकता कभी नहीं!',
+          tags: ['accident', 'comeback', 'lowHealth'],
+        },
       ],
       taunt: [
         {
@@ -1487,6 +1689,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Tere moves se tez toh hostel ka Wi-Fi password badal jaata hai!',
           hindi: 'तेरे मूव्स से तेज़ तो हॉस्टल का वाई-फाई पासवर्ड बदल जाता है!',
+        },
+        {
+          text: 'Meri kismat bhi mujhe dekhkar ghabra jaati hai!',
+          hindi: 'मेरी किस्मत भी मुझे देखकर घबरा जाती है!',
+          tags: ['accident', 'taunt', 'dominating'],
         },
       ],
       victory: [
@@ -1523,6 +1730,7 @@ export const FIGHTERS: FighterConfig[] = [
   {
     id: 'MNOJ',
     name: 'MNOJ',
+    displayName: 'MNOJ',
     title: 'The Desi Powerhouse',
     gender: 'male',
     role: 'Heavy Powerhouse Veteran',
@@ -1601,6 +1809,11 @@ export const FIGHTERS: FighterConfig[] = [
           text: 'Maidan mein utar gaya hoon, ab zameen hile toh shikayat mat karna!',
           hindi: 'मैदान में उतर गया हूँ, अब ज़मीन हिले तो शिकायत मत करना!',
         },
+        {
+          text: 'Bhai, baat kam kar... maidan mein aa!',
+          hindi: 'भाई, बात कम कर... मैदान में आ!',
+          tags: ['desi', 'entrance', 'matchStart'],
+        },
       ],
       matchStart: [
         {
@@ -1629,6 +1842,16 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Dhamm! Aawaaz poori gali mein sunayi di hogi!',
           hindi: 'धम्म! आवाज़ पूरी गली में सुनाई दी होगी!',
+        },
+        {
+          text: 'Hum desi hain, beta... jawab bhi desi denge!',
+          hindi: 'हम देसी हैं, बेटा... जवाब भी देसी देंगे!',
+          tags: ['desi', 'firstHit', 'heavyHit'],
+        },
+        {
+          text: 'Seedhi baat, seedha hisaab!',
+          hindi: 'सीधी बात, सीधा हिसाब!',
+          tags: ['desi', 'heavyHit', 'dominating'],
         },
       ],
       combo: [
@@ -1691,6 +1914,11 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'गुर्जर हार मानने वालों में से नहीं है लाडले — अब देख पलटवार!',
         },
+        {
+          text: 'Khet ki mitti mein pale hain... tere jaise bahut dekhe!',
+          hindi: 'खेत की मिट्टी में पले हैं... तेरे जैसे बहुत देखे!',
+          tags: ['desi', 'comeback', 'lowHealth'],
+        },
       ],
       taunt: [
         {
@@ -1704,6 +1932,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Thoda doodh badam pi ke aana agli baar, abhi bohot halka hai tu!',
           hindi: 'थोड़ा दूध बादाम पी के आना अगली बार, अभी बहुत हल्का है तू!',
+        },
+        {
+          text: 'Itna mat akad, hawa nikal jaayegi!',
+          hindi: 'इतना मत अकड़, हवा निकल जाएगी!',
+          tags: ['desi', 'taunt', 'dominating'],
         },
       ],
       victory: [
@@ -1745,6 +1978,7 @@ export const FIGHTERS: FighterConfig[] = [
   {
     id: 'BALLU MAMA',
     name: 'BALLU MAMA',
+    displayName: 'BALLU MAMA',
     title: 'The Desi Otaku Mama',
     gender: 'male',
     role: 'Unpredictable Wildcard Tactician',
@@ -1825,6 +2059,16 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'सुबह चाय के साथ चार एपिसोड ख़त्म किए हैं — अब तेरा चैप्टर क्लोज़!',
         },
+        {
+          text: 'Beta, tera muqabla mama se hai... koi cartoon nahi!',
+          hindi: 'बेटा, तेरा मुकाबला मामा से है... कोई cartoon नहीं!',
+          tags: ['anime', 'entrance', 'matchStart'],
+        },
+        {
+          text: 'Darshil beta, tension mat le... mama aa gaye!',
+          hindi: 'Darshil बेटा, tension मत ले... मामा आ गए!',
+          tags: ['darshilLink', 'entrance', 'matchStart'],
+        },
       ],
       matchStart: [
         {
@@ -1904,6 +2148,11 @@ export const FIGHTERS: FighterConfig[] = [
           hindi:
             'गार्ड तोड़ने वाला सीक्रेट टेक्नीक — बल्लू मामा प्लॉट ट्विस्ट!',
         },
+        {
+          text: 'Aaj toh mama ka Pokémon mode ON hai!',
+          hindi: 'आज तो मामा का Pokémon mode ON है!',
+          tags: ['anime', 'pokemon', 'special'],
+        },
       ],
       comeback: [
         {
@@ -1918,6 +2167,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Abhi game palatne wala hai, bas aankhein mat jhapkana!',
           hindi: 'अभी गेम पलटने वाला है, बस आँखें मत झपकाना!',
+        },
+        {
+          text: 'Arre beta, mama abhi baaki hain!',
+          hindi: 'अरे बेटा, मामा अभी बाकी हैं!',
+          tags: ['comeback', 'lowHealth'],
         },
       ],
       taunt: [
@@ -1950,6 +2204,11 @@ export const FIGHTERS: FighterConfig[] = [
         {
           text: 'Happy ending ho gayi bhai — aur saare points mama ke naam!',
           hindi: 'हैप्पी एंडिंग हो गई भाई — और सारे पॉइंट्स मामा के नाम!',
+        },
+        {
+          text: 'Mama ka experience hai beta... Google par nahi milega!',
+          hindi: 'मामा का experience है बेटा... Google पर नहीं मिलेगा!',
+          tags: ['victory', 'dominating'],
         },
       ],
       defeat: [

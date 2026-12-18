@@ -73,6 +73,15 @@ export type AudioPlaybackStatus =
   | 'text-only-error'
   | 'text-only-muted';
 
+export interface DialogueFollowUp {
+  fighterId: FighterId;
+  category: DialogueCategory;
+  delayMs?: number;
+  opponentId?: FighterId;
+  preferredTags?: string[];
+  triggerReason?: string;
+}
+
 export interface AudioDiagnosticRecord {
   seqId: number;
   timestamp: string;
@@ -82,6 +91,7 @@ export interface AudioDiagnosticRecord {
   assignedVoice: string;
   dialogueId: string;
   category: MappedDialogueCategory;
+  triggerReason?: string;
   assetUrl: string | null;
   loadStatus: AudioLoadStatus;
   playbackStatus: AudioPlaybackStatus;
@@ -260,6 +270,7 @@ export class DialogueManager {
       voice: rec.assignedVoice,
       dialogueId: rec.dialogueId,
       category: rec.category,
+      ...(rec.triggerReason ? { triggerReason: rec.triggerReason } : {}),
       assetUrl: rec.assetUrl,
       loadStatus: rec.loadStatus,
       playbackStatus: rec.playbackStatus,
@@ -424,6 +435,8 @@ export class DialogueManager {
       'signature',
       seqId,
       true,
+      undefined,
+      'character-preview',
     );
   }
 
@@ -450,19 +463,30 @@ export class DialogueManager {
     this.currentDialogueId = entry?.dialogueId ?? null;
     this.currentIsPreview = true;
     this.audio.setMusicDuck(true);
-    void this.playVoiceAndSubtitle(fighter, line, category, seqId, true);
+    void this.playVoiceAndSubtitle(
+      fighter,
+      line,
+      category,
+      seqId,
+      true,
+      undefined,
+      'debugger-preview',
+    );
   }
 
   /**
    * Triggers a contextual character dialogue line respecting priority,
-   * 9.5s normal cooldown, non-repetition, no-overlap, and optional banter chaining.
+   * 9.5s normal cooldown, non-repetition, no-overlap, pair interactions, and smart tag matching.
    */
   trigger(
     fighterId: FighterId,
     category: DialogueCategory,
     options?: {
       forceSignature?: boolean;
-      followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number };
+      opponentId?: FighterId;
+      preferredTags?: string[];
+      triggerReason?: string;
+      followUp?: DialogueFollowUp;
     },
   ): void {
     const now = Date.now();
@@ -485,10 +509,19 @@ export class DialogueManager {
       return;
     }
 
+    const pairTags =
+      options?.opponentId &&
+      ((fighterId === 'BALLU MAMA' && options.opponentId === 'DARSHIL') ||
+        (fighterId === 'DARSHIL' && options.opponentId === 'BALLU MAMA'))
+        ? ['darshilLink']
+        : [];
+    const mergedTags = [...pairTags, ...(options?.preferredTags ?? [])];
+
     const line = this.pickNonRepeatingLine(
       fighter,
       category,
       Boolean(options?.forceSignature),
+      mergedTags,
     );
     if (!line) return;
 
@@ -526,6 +559,7 @@ export class DialogueManager {
       seqId,
       false,
       options?.followUp,
+      options?.triggerReason ?? category,
     );
   }
 
@@ -533,6 +567,7 @@ export class DialogueManager {
     fighter: FighterConfig,
     category: DialogueCategory,
     forceSignature: boolean,
+    preferredTags: string[] = [],
   ): DialogueLine | null {
     if (forceSignature) {
       this.lastGlobalLineByFighter.set(fighter.id, fighter.signatureDialogue.text);
@@ -555,6 +590,17 @@ export class DialogueManager {
       candidates = pool;
     }
 
+    // Prefer contextually tagged lines (e.g. darshilLink, firstHit, dominating, entrance, neet)
+    if (preferredTags.length > 0) {
+      for (const tag of preferredTags) {
+        const tagged = candidates.filter((l) => l.tags?.includes(tag));
+        if (tagged.length > 0) {
+          candidates = tagged;
+          break;
+        }
+      }
+    }
+
     const chosen = candidates[Math.floor(Math.random() * candidates.length)];
     const nextRecent = [...recent, chosen.text].slice(-Math.max(1, pool.length - 1));
     this.recentLinesByKey.set(cacheKey, nextRecent);
@@ -568,7 +614,8 @@ export class DialogueManager {
     category: MappedDialogueCategory,
     seqId: number,
     isPreview: boolean,
-    followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
+    followUp?: DialogueFollowUp,
+    triggerReason?: string,
   ): Promise<void> {
     const estimatedMs = Math.max(3200, Math.min(9200, line.hindi.length * 85 + 900));
     const voiceCast = getCharacterVoice(fighter.id);
@@ -593,11 +640,12 @@ export class DialogueManager {
         seqId,
         timestamp: new Date().toISOString(),
         fighterId: fighter.id,
-        fighterName: fighter.name,
+        fighterName: fighter.displayName,
         expectedGender: fighter.gender,
         assignedVoice: voiceCast?.voiceDisplayName ?? 'UNASSIGNED',
         dialogueId: entry?.dialogueId ?? 'UNMAPPED',
         category,
+        triggerReason,
         assetUrl: entry?.assetUrl ?? null,
         loadStatus: 'unmapped',
         playbackStatus: 'text-only-error',
@@ -605,7 +653,7 @@ export class DialogueManager {
         error: errorMsg,
       });
       this.logDiagnostic(rec);
-      this.showTextOnlySubtitle(fighter, line, entry, 'Audio Unavailable', isPreview, estimatedMs, seqId, followUp);
+      this.showTextOnlySubtitle(fighter, line, entry, 'Audio Unavailable', isPreview, estimatedMs, seqId, followUp, triggerReason);
       return;
     }
 
@@ -613,11 +661,12 @@ export class DialogueManager {
       seqId,
       timestamp: new Date().toISOString(),
       fighterId: fighter.id,
-      fighterName: fighter.name,
+      fighterName: fighter.displayName,
       expectedGender: voiceCast.gender,
       assignedVoice: `${voiceCast.voiceDisplayName} [${voiceCast.neuralVoice}]`,
       dialogueId: entry.dialogueId,
       category,
+      triggerReason,
       assetUrl: entry.assetUrl,
       loadStatus: this.rawAudioCache.has(entry.dialogueId) ? 'cache-hit' : 'fetching',
       playbackStatus: 'pending',
@@ -629,7 +678,7 @@ export class DialogueManager {
       rec.loadStatus = 'muted';
       rec.playbackStatus = 'text-only-muted';
       this.logDiagnostic(rec);
-      this.showTextOnlySubtitle(fighter, line, entry, 'Muted', isPreview, estimatedMs, seqId, followUp);
+      this.showTextOnlySubtitle(fighter, line, entry, 'Muted', isPreview, estimatedMs, seqId, followUp, triggerReason);
       return;
     }
 
@@ -649,7 +698,7 @@ export class DialogueManager {
         rawResult.error ??
         `Failed to load pre-generated Hindi audio asset "${entry.assetUrl}". Generic browser voice fallback is disabled.`;
       this.logDiagnostic(rec);
-      this.showTextOnlySubtitle(fighter, line, entry, 'Audio Unavailable', isPreview, estimatedMs, seqId, followUp);
+      this.showTextOnlySubtitle(fighter, line, entry, 'Audio Unavailable', isPreview, estimatedMs, seqId, followUp, triggerReason);
       return;
     }
 
@@ -665,6 +714,7 @@ export class DialogueManager {
       seqId,
       rec,
       followUp,
+      triggerReason,
     );
     if (playedViaWebAudio || seqId !== this.playSeqId) {
       return;
@@ -681,6 +731,7 @@ export class DialogueManager {
       seqId,
       rec,
       followUp,
+      triggerReason,
     );
   }
 
@@ -692,7 +743,8 @@ export class DialogueManager {
     isPreview: boolean,
     durationMs: number,
     seqId: number,
-    followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
+    followUp?: DialogueFollowUp,
+    triggerReason?: string,
   ): void {
     if (seqId !== this.playSeqId) return;
     this.emitSubtitle({
@@ -705,6 +757,7 @@ export class DialogueManager {
       accentHex: fighter.accentHex,
       voiceSource: 'text-cue',
       voiceName,
+      triggerReason,
       isPreview,
       expiresAt: Date.now() + durationMs,
     });
@@ -808,7 +861,8 @@ export class DialogueManager {
     isPreview: boolean,
     seqId: number,
     rec: AudioDiagnosticRecord,
-    followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
+    followUp?: DialogueFollowUp,
+    triggerReason?: string,
   ): Promise<boolean> {
     const ctx = this.audio.getContext();
     const dialogueGain = this.audio.getDialogueGain();
@@ -861,6 +915,7 @@ export class DialogueManager {
         accentHex: FIGHTER_MAP[entry.fighterId].accentHex,
         voiceSource: 'pregenerated-mp3',
         voiceName: voiceLabel,
+        triggerReason,
         isPreview,
         expiresAt: Date.now() + realMs + 350,
       });
@@ -893,7 +948,8 @@ export class DialogueManager {
     fallbackMs: number,
     seqId: number,
     rec: AudioDiagnosticRecord,
-    followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
+    followUp?: DialogueFollowUp,
+    triggerReason?: string,
   ): void {
     if (seqId !== this.playSeqId) return;
 
@@ -916,6 +972,7 @@ export class DialogueManager {
         accentHex: fighter.accentHex,
         voiceSource: 'pregenerated-mp3',
         voiceName: voiceLabel,
+        triggerReason,
         isPreview,
         expiresAt: Date.now() + durationMs,
       });
@@ -942,7 +999,7 @@ export class DialogueManager {
       rec.playbackStatus = 'text-only-error';
       rec.error = `HTMLAudioElement decode/playback error for ${entry.assetUrl}`;
       this.logDiagnostic(rec);
-      this.showTextOnlySubtitle(fighter, line, entry, 'Audio Unavailable', isPreview, fallbackMs, seqId, followUp);
+      this.showTextOnlySubtitle(fighter, line, entry, 'Audio Unavailable', isPreview, fallbackMs, seqId, followUp, triggerReason);
     };
 
     el.play()
@@ -978,6 +1035,7 @@ export class DialogueManager {
           fallbackMs,
           seqId,
           followUp,
+          triggerReason,
         );
       });
 
@@ -987,7 +1045,7 @@ export class DialogueManager {
   private scheduleFinish(
     ms: number,
     seqId: number,
-    followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
+    followUp?: DialogueFollowUp,
   ): void {
     if (this.clearTimer !== null) window.clearTimeout(this.clearTimer);
     this.clearTimer = window.setTimeout(() => {
@@ -999,7 +1057,7 @@ export class DialogueManager {
 
   private finishSpeaking(
     seqId: number,
-    followUp?: { fighterId: FighterId; category: DialogueCategory; delayMs?: number },
+    followUp?: DialogueFollowUp,
   ): void {
     if (seqId !== this.playSeqId) return;
     if (this.clearTimer !== null) {
@@ -1023,7 +1081,11 @@ export class DialogueManager {
       this.followUpTimer = window.setTimeout(() => {
         this.followUpTimer = null;
         if (this.playSeqId === expectedSeq && !this.isSpeaking) {
-          this.trigger(followUp.fighterId, followUp.category);
+          this.trigger(followUp.fighterId, followUp.category, {
+            opponentId: followUp.opponentId,
+            preferredTags: followUp.preferredTags,
+            triggerReason: followUp.triggerReason,
+          });
         }
       }, delay);
     }

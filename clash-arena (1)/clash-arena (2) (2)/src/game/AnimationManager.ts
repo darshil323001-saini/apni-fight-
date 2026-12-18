@@ -178,15 +178,29 @@ export class AnimationManager {
           p.lKneeX = 0.5;
           p.rKneeX = 0.48;
         } else if (fighterId === 'C-YAN') {
-          // Confident brawler street-fighter guard
-          p.pelvisY = 1.03 + Math.abs(breath) * 0.036;
-          p.torsoRotX = 0.12;
-          p.torsoRotY = -0.36 + weightShift * 0.06;
-          p.headRotY = 0.35;
-          p.lShX = -1.1 + breath * 0.08;
-          p.rShX = -0.94 - breath * 0.08;
-          p.lElX = -1.44;
-          p.rElX = -1.38;
+          // Relaxed, sleepy foodie stance: lazy gentle sway & casual guard until provoked
+          const lazySway = Math.sin(totalTime * 2.1);
+          p.pelvisY = 1.03 + breath * 0.024;
+          p.torsoRotX = 0.07 + lazySway * 0.03;
+          p.torsoRotY = -0.26 + weightShift * 0.06;
+          p.headRotX = -0.02 + lazySway * 0.05;
+          p.headRotY = 0.26;
+          p.lShX = -0.78 + lazySway * 0.06;
+          p.rShX = -0.92 - breath * 0.05;
+          p.lElX = -1.48;
+          p.rElX = -1.26;
+        } else if (fighterId === 'DU-SANT') {
+          // Arrogant, rich swagger stance: puffed chest, cocky chin-up angle, sharp guard
+          p.pelvisY = 1.05 + breath * 0.028;
+          p.torsoRotX = -0.04 + breath * 0.02;
+          p.torsoRotY = -0.44 + weightShift * 0.05;
+          p.torsoRotZ = weightShift * 0.04;
+          p.headRotX = -0.1;
+          p.headRotY = 0.42;
+          p.lShX = -0.96 + breath * 0.06;
+          p.rShX = -1.16 - breath * 0.06;
+          p.lElX = -1.32;
+          p.rElX = -1.52;
         } else if (fighterId === 'BALLU MAMA') {
           // Playful unpredictable wildcard stance: bouncing feint rhythm & asymmetric southpaw guard
           const feint = Math.sin(totalTime * 5.2);
@@ -1011,24 +1025,30 @@ export class AnimationManager {
       : 0;
     rig.blockShield.scale.setScalar(1 + blockFlare * 0.16);
 
-    // Special-ready / MainMove glowing ground ring
+    // Special-ready / MainMove / Darshil Boss glowing ground ring
     const auraMat = rig.specialAura.material as THREE.MeshBasicMaterial;
-    if (specialReady || state === 'special' || state === 'mainMove') {
-      const pulse = 0.5 + 0.5 * Math.sin(totalTime * 7);
+    const isBossAura = fighterId === 'DARSHIL';
+    if (specialReady || state === 'special' || state === 'mainMove' || isBossAura) {
+      const pulse = 0.5 + 0.5 * Math.sin(totalTime * (isBossAura ? 5.5 : 7));
       auraMat.opacity =
         state === 'special'
           ? 0.96
           : state === 'mainMove'
-            ? 0.68
-            : 0.32 + pulse * 0.34;
+            ? 0.72
+            : specialReady
+              ? 0.36 + pulse * 0.34
+              : 0.22 + pulse * 0.18;
       const s =
         state === 'special'
-          ? 1.66 + pulse * 0.28
+          ? 1.7 + pulse * 0.28
           : state === 'mainMove'
-            ? 1.28 + pulse * 0.16
-            : 1.0 + pulse * 0.12;
+            ? 1.3 + pulse * 0.16
+            : specialReady
+              ? 1.04 + pulse * 0.14
+              : 1.06 + pulse * 0.1;
       rig.specialAura.scale.set(s, s, 1);
-      rig.specialAura.rotation.z = totalTime * (state === 'special' ? 3.8 : 2.6);
+      rig.specialAura.rotation.z =
+        totalTime * (state === 'special' ? 3.8 : isBossAura ? 2.1 : 2.6);
     } else {
       auraMat.opacity = 0;
     }

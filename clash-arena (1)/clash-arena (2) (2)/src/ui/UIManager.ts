@@ -345,7 +345,7 @@ export class UIManager {
         <div class="hud-fighter hud-p2">
           <div class="hud-name-row hud-name-row-right">
             <div class="hud-rounds" id="hud-p2-rounds"></div>
-            <span class="hud-name" id="hud-p2-name">SMRT</span>
+            <span class="hud-name" id="hud-p2-name">SAMARTH</span>
           </div>
           <div class="hp-track hp-track-right">
             <div class="hp-trail" id="hud-p2-trail"></div>
@@ -518,9 +518,9 @@ export class UIManager {
 
     const p1Cfg = FIGHTER_MAP[snap.p1Id];
     const p2Cfg = FIGHTER_MAP[snap.p2Id];
-    const nextP1Name = p1Cfg.name;
+    const nextP1Name = p1Cfg.displayName;
     const nextP2Name =
-      snap.mode === 'TRAINING' ? `${p2Cfg.name} (DUMMY)` : p2Cfg.name;
+      snap.mode === 'TRAINING' ? `${p2Cfg.displayName} (DUMMY)` : p2Cfg.displayName;
 
     if (this.lastP1Name !== nextP1Name) {
       this.p1NameEl.textContent = nextP1Name;
@@ -666,12 +666,13 @@ export class UIManager {
         ? `HINDI · ${sub.voiceName.toUpperCase()}`
         : 'HINDI SUBTITLE';
 
+    const speakerName = FIGHTER_MAP[sub.speaker]?.displayName ?? sub.speaker;
     this.subtitleBox.style.borderLeftColor = sub.accentHex;
     this.subtitleBox.classList.toggle('sub-interactive', Boolean(sub.isPreview));
     this.subtitleBox.innerHTML = `
       <div class="sub-header">
         <div class="sub-speaker-wrap">
-          <span class="sub-speaker" style="color:${sub.accentHex}">${escapeHtml(sub.speaker)}</span>
+          <span class="sub-speaker" style="color:${sub.accentHex}">${escapeHtml(speakerName)}</span>
           <span class="sub-badge">${escapeHtml(voiceLabel)}</span>
         </div>
         ${
@@ -836,9 +837,9 @@ export class UIManager {
             <text x="320" y="90" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700" letter-spacing="5">3D HINDI COMEDY ARCADE FIGHTER</text>
           </svg>
           <div class="menu-matchup-strip">
-            <span style="color:${p1.accentHex}">${p1.name}</span>
+            <span style="color:${p1.accentHex}">${p1.displayName}</span>
             <span class="vs-sep">VS</span>
-            <span style="color:${p2.accentHex}">${p2.name}</span>
+            <span style="color:${p2.accentHex}">${p2.displayName}</span>
             <span class="arena-sep">·</span>
             <span>${arena.name}</span>
           </div>
@@ -908,7 +909,7 @@ export class UIManager {
     });
   }
 
-  // ==================== CHARACTER SELECTION (ALL 8 FIGHTERS + REAL 3D PORTRAITS) ====================
+  // ==================== CHARACTER SELECTION (ALL 9 FIGHTERS + REAL 3D PORTRAITS) ====================
   private renderCharacterSelect(): void {
     const p1Id = this.game.getSelectedP1();
     const p2Id = this.game.getSelectedP2();
@@ -945,7 +946,7 @@ export class UIManager {
               class="fc-portrait-img ${portraitUrl ? 'loaded' : ''}"
               data-fighter-portrait="${c.id}"
               src="${portraitUrl ?? ''}"
-              alt="${c.name} 3D face portrait"
+              alt="${c.displayName} 3D face portrait"
               referrerpolicy="no-referrer"
             />
             <div class="fc-badges">
@@ -956,14 +957,14 @@ export class UIManager {
             <div class="fc-sp-pill">MEGA ${dmgPct}%</div>
           </div>
           <div class="fc-body">
-            <div class="fc-name">${c.name}</div>
+            <div class="fc-name">${c.displayName}</div>
             <div class="fc-role">${c.title}</div>
             <div class="fc-main-move" title="Main Move: ${escapeHtml(c.mainMove.name)}">★ ${escapeHtml(c.mainMove.name)}</div>
             <div class="fc-actions">
               <button type="button" class="fc-select-btn ${isSel ? 'active' : ''}" data-select-fid="${c.id}">
                 ${isSel ? 'Selected' : 'Select'}
               </button>
-              <button type="button" class="fc-voice-btn ${isSpeaking ? 'is-speaking' : ''}" data-voice-preview="${c.id}" title="Preview ${c.name} Hindi Voice">
+              <button type="button" class="fc-voice-btn ${isSpeaking ? 'is-speaking' : ''}" data-voice-preview="${c.id}" title="Preview ${c.displayName} Hindi Voice">
                 ${isSpeaking ? '■ Stop' : '▶ Voice'}
               </button>
             </div>
@@ -978,8 +979,8 @@ export class UIManager {
           <button type="button" class="btn-back" id="cs-back">← MENU</button>
           <div class="screen-heading">CHARACTER SELECTION — ALL ${FIGHTERS.length} FIGHTERS</div>
           <div class="slot-switcher">
-            <button type="button" class="slot-btn ${this.charSelectSlot === 1 ? 'active' : ''}" id="cs-slot1">P1: ${p1Id}</button>
-            <button type="button" class="slot-btn ${this.charSelectSlot === 2 ? 'active' : ''}" id="cs-slot2">P2: ${p2Id}</button>
+            <button type="button" class="slot-btn ${this.charSelectSlot === 1 ? 'active' : ''}" id="cs-slot1">P1: ${FIGHTER_MAP[p1Id].displayName}</button>
+            <button type="button" class="slot-btn ${this.charSelectSlot === 2 ? 'active' : ''}" id="cs-slot2">P2: ${FIGHTER_MAP[p2Id].displayName}</button>
           </div>
         </div>
 
@@ -990,7 +991,7 @@ export class UIManager {
                 class="fi-portrait-img ${activePortrait ? 'loaded' : ''}"
                 data-fighter-portrait="${f.id}"
                 src="${activePortrait ?? ''}"
-                alt="${f.name} 3D face portrait"
+                alt="${f.displayName} 3D face portrait"
                 referrerpolicy="no-referrer"
               />
             </div>
@@ -998,7 +999,7 @@ export class UIManager {
               <div class="fi-head">
                 <div>
                   <div class="fi-title-row">
-                    <h2 style="color:${f.accentHex}">${f.name}</h2>
+                    <h2 style="color:${f.accentHex}">${f.displayName}</h2>
                     <span class="fi-voice-pill ${f.gender === 'female' ? 'female' : 'male'}">${voiceTag}</span>
                   </div>
                   <div class="fi-sub">${f.role} · ${f.style}</div>
@@ -1309,14 +1310,15 @@ export class UIManager {
     const nextOpp = tm.getNextOpponent();
     const eliminated = tm.isEliminated();
 
+    const nameOf = (id: FighterId | null) => (id ? FIGHTER_MAP[id]?.displayName ?? id : 'TBD');
     const renderNode = (id: string) => {
       const m = matches.find((x) => x.id === id)!;
       const a = m.fighterA ?? 'TBD';
       const b = m.fighterB ?? 'TBD';
       return `
         <div class="br-match ${m.isPlayerMatch ? 'player-match' : ''}">
-          <div class="br-slot ${m.winner === a ? 'winner' : ''} ${a === player ? 'is-you' : ''}">${a}</div>
-          <div class="br-slot ${m.winner === b ? 'winner' : ''} ${b === player ? 'is-you' : ''}">${b}</div>
+          <div class="br-slot ${m.winner === a ? 'winner' : ''} ${a === player ? 'is-you' : ''}">${nameOf(m.fighterA)}</div>
+          <div class="br-slot ${m.winner === b ? 'winner' : ''} ${b === player ? 'is-you' : ''}">${nameOf(m.fighterB)}</div>
         </div>
       `;
     };
@@ -1331,8 +1333,8 @@ export class UIManager {
 
           ${
             champ
-              ? `<div class="champ-banner">🏆 TOURNAMENT CHAMPION: <strong>${champ}</strong> ${champ === player ? '— YOU WON THE CROWN!' : '(Eliminated — Try Again!)'}</div>`
-              : `<div class="next-opp-banner">YOUR FIGHTER: <strong>${player}</strong> · NEXT OPPONENT: <strong>${nextOpp ?? 'TBD'}</strong></div>`
+              ? `<div class="champ-banner">🏆 TOURNAMENT CHAMPION: <strong>${nameOf(champ)}</strong> ${champ === player ? '— YOU WON THE CROWN!' : '(Eliminated — Try Again!)'}</div>`
+              : `<div class="next-opp-banner">YOUR FIGHTER: <strong>${nameOf(player)}</strong> · NEXT OPPONENT: <strong>${nameOf(nextOpp)}</strong></div>`
           }
 
           <div class="bracket-grid">
@@ -1358,7 +1360,7 @@ export class UIManager {
             <button type="button" class="btn-ghost" id="tb-restart">New Bracket</button>
             ${
               !champ && !eliminated && nextOpp
-                ? `<button type="button" class="btn-arcade btn-play-hero" id="tb-fight">FIGHT ${nextOpp}</button>`
+                ? `<button type="button" class="btn-arcade btn-play-hero" id="tb-fight">FIGHT ${nameOf(nextOpp)}</button>`
                 : ''
             }
           </div>
@@ -1422,7 +1424,7 @@ export class UIManager {
       <div class="modal-center-wrap modal-bottom-offset screen-enter">
         <div class="modal-card modal-compact victory-card" style="border-top:4px solid ${winner.accentHex}">
           <div class="vic-tag">VICTORY</div>
-          <h2 style="color:${winner.accentHex}">${winner.name} WINS!</h2>
+          <h2 style="color:${winner.accentHex}">${winner.displayName} WINS!</h2>
           <p class="vic-sub">Score: ${snap.p1Rounds} – ${snap.p2Rounds} · ${ARENA_MAP[snap.arenaId].name}</p>
           <div class="modal-stack-btns">
             ${
@@ -1635,7 +1637,7 @@ export class UIManager {
               </label>
               ${
                 s.developerMode
-                  ? '<button type="button" class="btn-dev" id="st-open-dbg" style="margin-top:10px;width:100%">Open Dialogue Debugger (All 8 Fighters)</button>'
+                  ? `<button type="button" class="btn-dev" id="st-open-dbg" style="margin-top:10px;width:100%">Open Dialogue Debugger (All ${FIGHTERS.length} Fighters)</button>`
                   : ''
               }
             </div>
@@ -1770,7 +1772,7 @@ export class UIManager {
         const ok = entry.missingCategories.length === 0 && entry.mappedLineCount === entry.totalLines;
         return `
           <button type="button" class="dbg-tab ${active ? 'active' : ''}" data-dbg-fid="${entry.fighterId}" style="--accent:${cfg.accentHex}">
-            <span>${cfg.name}</span>
+            <span>${cfg.displayName}</span>
             <small>${entry.gender === 'female' ? 'F · Swara' : 'M · Madhur'} · ${ok ? `${entry.totalLines} MP3s` : `${entry.missingCategories.length} MISSING`}</small>
           </button>
         `;
@@ -1819,7 +1821,7 @@ export class UIManager {
                 Audio Engine: <strong>Pre-Generated Character Hindi MP3s (Browser TTS Fallback Disabled)</strong>
                 · Cast: <strong>Male = hi-IN-MadhurNeural</strong>, <strong>Female = hi-IN-SwaraNeural</strong>
                 · Registry: <strong>${registry.valid && totalMissing === 0 ? `${FIGHTERS.length}/${FIGHTERS.length} Fighters · ${registry.totalUniqueAudioAssets} MP3s Verified` : `${registry.errors.length + totalMissing} Validation Issues!`}</strong>
-                ${lastDiag ? ` · Last: <strong>${escapeHtml(lastDiag.dialogueId)} (${escapeHtml(lastDiag.playbackStatus)})</strong>` : ''}
+                ${lastDiag ? ` · Last: <strong>${escapeHtml(lastDiag.dialogueId)} (${escapeHtml(lastDiag.playbackStatus)}${lastDiag.triggerReason ? ` · ${escapeHtml(lastDiag.triggerReason)}` : ''})</strong>` : ''}
               </div>
             </div>
             <div style="display:flex;gap:8px;align-items:center">
@@ -1832,7 +1834,7 @@ export class UIManager {
 
           <div class="dbg-fighter-meta" style="border-left-color:${fighter.accentHex}">
             <div>
-              <strong style="color:${fighter.accentHex}">${fighter.name}</strong>
+              <strong style="color:${fighter.accentHex}">${fighter.displayName}</strong>
               · Assigned Voice: <strong>${fighterAudit.assignedVoice} (${fighterAudit.neuralVoice})</strong>
               · Mapped MP3s: <strong>${fighterAudit.mappedLineCount} / ${fighterAudit.totalLines}</strong>
               · Preloaded: <strong>${fighterAudit.cachedClipCount} / ${fighterAudit.totalLines}</strong>
@@ -1895,7 +1897,7 @@ export class UIManager {
           </div>
           <div class="credits-body">
             <p><strong>CLASH ARENA</strong> — Real-Time 3D Hindi Comedy Arcade Fighter</p>
-            <p><strong>Roster:</strong> ${FIGHTERS.map((c) => c.name).join(', ')}</p>
+            <p><strong>Roster:</strong> ${FIGHTERS.map((c) => c.displayName).join(', ')}</p>
             <p><strong>Arenas:</strong> DCI Coaching · Cafe Showdown · Shiv Lehari Street · Balchandpara Mohalla Ground</p>
             <p><strong>3D Engine & Physics:</strong> Three.js PBR + RoomEnvironment + Rapier3D (${this.game.physicsManager.usingRapier ? 'WASM Active' : 'Deterministic Fallback'}) + XR Blocks Spatial Runtime</p>
             <p><strong>Audio & Voices:</strong> Procedural Web Audio Synth + Pre-Generated Indian Hindi Character Voices (Male: Madhur · Female: Swara)</p>

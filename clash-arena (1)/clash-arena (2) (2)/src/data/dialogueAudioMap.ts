@@ -37,7 +37,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मेरा नाम है दर्शिल, और मैं हूँ तुम्हारा पापा। मुझसे टक्कर मत लेना, मेरी जान!",
     "spokenHindi": "मेरा नाम है दर्शिल, और मैं हूँ तुम्हारा पापा। मुझसे टक्कर मत लेना, मेरी जान!",
     "assetUrl": "/audio/dialogues/darshil/darshil__intro_00.mp3",
-    "byteLength": 46224
+    "byteLength": 48672
   },
   {
     "dialogueId": "darshil__intro_01",
@@ -51,7 +51,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "कैमरा चालू करो भाई, आज इसका फ्री में हाईलाइट रील बनने वाला है!",
     "spokenHindi": "कैमरा चालू करो भाई, आज इसका फ्री में हाईलाइट रील बनने वाला है!",
     "assetUrl": "/audio/dialogues/darshil/darshil__intro_01.mp3",
-    "byteLength": 37152
+    "byteLength": 39024
   },
   {
     "dialogueId": "darshil__intro_02",
@@ -65,7 +65,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "जिम से सीधा यहाँ आया हूँ, वॉर्म-अप तो तुमसे ही शुरू होगा!",
     "spokenHindi": "जिम से सीधा यहाँ आया हूँ, वॉर्म-अप तो तुमसे ही शुरू होगा!",
     "assetUrl": "/audio/dialogues/darshil/darshil__intro_02.mp3",
-    "byteLength": 30816
+    "byteLength": 32544
+  },
+  {
+    "dialogueId": "darshil__intro_03",
+    "fighterId": "DARSHIL",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Naam yaad rakhna... Darshil! Yahan khel mere hisaab se chalta hai!",
+    "hindi": "नाम याद रखना... Darshil! यहाँ खेल मेरे हिसाब से चलता है!",
+    "spokenHindi": "नाम याद रखना... Darshil! यहाँ खेल मेरे हिसाब से चलता है!",
+    "assetUrl": "/audio/dialogues/darshil/darshil__intro_03.mp3",
+    "byteLength": 47664
   },
   {
     "dialogueId": "darshil__matchStart_00",
@@ -79,7 +93,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चलो भाई, घंटी बज गई! अब देख दर्शिल का असली पावर!",
     "spokenHindi": "चलो भाई, घंटी बज गई! अब देख दर्शिल का असली पावर!",
     "assetUrl": "/audio/dialogues/darshil/darshil__matchStart_00.mp3",
-    "byteLength": 35280
+    "byteLength": 37152
   },
   {
     "dialogueId": "darshil__matchStart_01",
@@ -93,7 +107,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हाथ ऊपर रखना दोस्त, मेरा पहला पंच ही काफी भारी पड़ेगा!",
     "spokenHindi": "हाथ ऊपर रखना दोस्त, मेरा पहला पंच ही काफी भारी पड़ेगा!",
     "assetUrl": "/audio/dialogues/darshil/darshil__matchStart_01.mp3",
-    "byteLength": 32832
+    "byteLength": 34560
+  },
+  {
+    "dialogueId": "darshil__matchStart_02",
+    "fighterId": "DARSHIL",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "matchStart"
+    ],
+    "text": "Main maidan mein utarta nahi... maidan ka mahaul badal deta hoon!",
+    "hindi": "मैं मैदान में उतरता नहीं... मैदान का माहौल बदल देता हूँ!",
+    "spokenHindi": "मैं मैदान में उतरता नहीं... मैदान का माहौल बदल देता हूँ!",
+    "assetUrl": "/audio/dialogues/darshil/darshil__matchStart_02.mp3",
+    "byteLength": 38448
   },
   {
     "dialogueId": "darshil__attack_00",
@@ -107,7 +135,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ले भाई, यह सीधा जिम के डंबल जैसा पंच लगा!",
     "spokenHindi": "ले भाई, यह सीधा जिम के डंबल जैसा पंच लगा!",
     "assetUrl": "/audio/dialogues/darshil/darshil__attack_00.mp3",
-    "byteLength": 27360
+    "byteLength": 28800
   },
   {
     "dialogueId": "darshil__attack_01",
@@ -121,7 +149,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ज़ोर से लगा ना? अभी तो बस शुरुआत है!",
     "spokenHindi": "ज़ोर से लगा ना? अभी तो बस शुरुआत है!",
     "assetUrl": "/audio/dialogues/darshil/darshil__attack_01.mp3",
-    "byteLength": 30096
+    "byteLength": 31680
+  },
+  {
+    "dialogueId": "darshil__attack_02",
+    "fighterId": "DARSHIL",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "attack"
+    ],
+    "text": "Main chetavani nahi deta... seedha jawaab deta hoon!",
+    "hindi": "मैं चेतावनी नहीं देता... सीधा जवाब देता हूँ!",
+    "spokenHindi": "मैं चेतावनी नहीं देता... सीधा जवाब देता हूँ!",
+    "assetUrl": "/audio/dialogues/darshil/darshil__attack_02.mp3",
+    "byteLength": 33264
   },
   {
     "dialogueId": "darshil__combo_00",
@@ -135,7 +177,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक, दो, तीन — सीधा वाई-फाई डिस्कनेक्ट! कैसा लगा कॉम्बो?",
     "spokenHindi": "एक, दो, तीन — सीधा वाई-फाई डिस्कनेक्ट! कैसा लगा कॉम्बो?",
     "assetUrl": "/audio/dialogues/darshil/darshil__combo_00.mp3",
-    "byteLength": 35856
+    "byteLength": 37728
   },
   {
     "dialogueId": "darshil__combo_01",
@@ -149,7 +191,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "लगता है तेरे कंट्रोलर की बैटरी ख़त्म हो गई, भाई!",
     "spokenHindi": "लगता है तेरे कंट्रोलर की बैटरी ख़त्म हो गई, भाई!",
     "assetUrl": "/audio/dialogues/darshil/darshil__combo_01.mp3",
-    "byteLength": 28080
+    "byteLength": 29520
   },
   {
     "dialogueId": "darshil__combo_02",
@@ -163,7 +205,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "फुल पावर, ज़ीरो मर्सी — यह है दर्शिल का सिग्नेचर ट्रीटमेंट!",
     "spokenHindi": "फुल पावर, ज़ीरो मर्सी — यह है दर्शिल का सिग्नेचर ट्रीटमेंट!",
     "assetUrl": "/audio/dialogues/darshil/darshil__combo_02.mp3",
-    "byteLength": 31392
+    "byteLength": 32976
   },
   {
     "dialogueId": "darshil__reaction_00",
@@ -177,7 +219,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे बस इतना ही? मच्छर भी इससे ज़्यादा ज़ोर से काट लेता है!",
     "spokenHindi": "अरे बस इतना ही? मच्छर भी इससे ज़्यादा ज़ोर से काट लेता है!",
     "assetUrl": "/audio/dialogues/darshil/darshil__reaction_00.mp3",
-    "byteLength": 40320
+    "byteLength": 42480
   },
   {
     "dialogueId": "darshil__reaction_01",
@@ -191,7 +233,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ठीक है, एक शॉट फ्री दिया। अब मेरा टर्न देख!",
     "spokenHindi": "ठीक है, एक शॉट फ्री दिया। अब मेरा टर्न देख!",
     "assetUrl": "/audio/dialogues/darshil/darshil__reaction_01.mp3",
-    "byteLength": 32256
+    "byteLength": 33984
   },
   {
     "dialogueId": "darshil__reaction_02",
@@ -205,7 +247,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भाई ने पंच मारा या मुझे हाई-फाइव देने की कोशिश की?",
     "spokenHindi": "भाई ने पंच मारा या मुझे हाई-फाइव देने की कोशिश की?",
     "assetUrl": "/audio/dialogues/darshil/darshil__reaction_02.mp3",
-    "byteLength": 28512
+    "byteLength": 29952
+  },
+  {
+    "dialogueId": "darshil__reaction_03",
+    "fighterId": "DARSHIL",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "reaction"
+    ],
+    "text": "Abey! Mere saamne itna confidence? Dil mazboot hai tera!",
+    "hindi": "अबे! मेरे सामने इतना confidence? दिल मजबूत है तेरा!",
+    "spokenHindi": "अबे! मेरे सामने इतना confidence? दिल मजबूत है तेरा!",
+    "assetUrl": "/audio/dialogues/darshil/darshil__reaction_03.mp3",
+    "byteLength": 42624
   },
   {
     "dialogueId": "darshil__special_01",
@@ -219,7 +275,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब आएगा असली तूफ़ान — दर्शिल डिस्ट्रक्शन! संभल जा!",
     "spokenHindi": "अब आएगा असली तूफ़ान — दर्शिल डिस्ट्रक्शन! संभल जा!",
     "assetUrl": "/audio/dialogues/darshil/darshil__special_01.mp3",
-    "byteLength": 34272
+    "byteLength": 36144
   },
   {
     "dialogueId": "darshil__special_02",
@@ -233,7 +289,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "साँसें रोक ले, क्योंकि साठ प्रतिशत हेल्थ अभी गायब होने वाली है!",
     "spokenHindi": "साँसें रोक ले, क्योंकि साठ प्रतिशत हेल्थ अभी गायब होने वाली है!",
     "assetUrl": "/audio/dialogues/darshil/darshil__special_02.mp3",
-    "byteLength": 37296
+    "byteLength": 39168
+  },
+  {
+    "dialogueId": "darshil__special_03",
+    "fighterId": "DARSHIL",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "special"
+    ],
+    "text": "Boss se muqabla karne aaya hai? Pehle permission toh le le!",
+    "hindi": "बॉस से मुकाबला करने आया है? पहले permission तो ले ले!",
+    "spokenHindi": "बॉस से मुकाबला करने आया है? पहले permission तो ले ले!",
+    "assetUrl": "/audio/dialogues/darshil/darshil__special_03.mp3",
+    "byteLength": 38880
   },
   {
     "dialogueId": "darshil__comeback_00",
@@ -247,7 +317,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "पिक्चर अभी बाकी है दोस्त! अब मैं सीरियस मोड ऑन कर रहा हूँ!",
     "spokenHindi": "पिक्चर अभी बाकी है दोस्त! अब मैं सीरियस मोड ऑन कर रहा हूँ!",
     "assetUrl": "/audio/dialogues/darshil/darshil__comeback_00.mp3",
-    "byteLength": 37584
+    "byteLength": 39600
   },
   {
     "dialogueId": "darshil__comeback_01",
@@ -261,7 +331,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हेल्थ कम है, पर ऐटिट्यूड हज़ार प्रतिशत है — अब देख पलटवार!",
     "spokenHindi": "हेल्थ कम है, पर ऐटिट्यूड हज़ार प्रतिशत है — अब देख पलटवार!",
     "assetUrl": "/audio/dialogues/darshil/darshil__comeback_01.mp3",
-    "byteLength": 34416
+    "byteLength": 36144
   },
   {
     "dialogueId": "darshil__taunt_00",
@@ -275,7 +345,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भाई फाइट कर रहा है, या इंस्टाग्राम स्लो-मो शूट कर रहा है?",
     "spokenHindi": "भाई फाइट कर रहा है, या इंस्टाग्राम स्लो-मो शूट कर रहा है?",
     "assetUrl": "/audio/dialogues/darshil/darshil__taunt_00.mp3",
-    "byteLength": 33696
+    "byteLength": 35424
   },
   {
     "dialogueId": "darshil__taunt_01",
@@ -289,7 +359,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मम्मी ने बोला था बच्चों पे हाथ मत उठाना, पर तू मान ही नहीं रहा!",
     "spokenHindi": "मम्मी ने बोला था बच्चों पे हाथ मत उठाना, पर तू मान ही नहीं रहा!",
     "assetUrl": "/audio/dialogues/darshil/darshil__taunt_01.mp3",
-    "byteLength": 33696
+    "byteLength": 35424
+  },
+  {
+    "dialogueId": "darshil__taunt_02",
+    "fighterId": "DARSHIL",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "taunt"
+    ],
+    "text": "Teri akad achhi hai... ab isey sambhal bhi le!",
+    "hindi": "तेरी अकड़ अच्छी है... अब इसे संभाल भी ले!",
+    "spokenHindi": "तेरी अकड़ अच्छी है... अब इसे संभाल भी ले!",
+    "assetUrl": "/audio/dialogues/darshil/darshil__taunt_02.mp3",
+    "byteLength": 35424
   },
   {
     "dialogueId": "darshil__victory_00",
@@ -303,7 +387,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "जीत मेरी पुरानी आदत है। अगली बार थोड़ा प्रोटीन पी के आना!",
     "spokenHindi": "जीत मेरी पुरानी आदत है। अगली बार थोड़ा प्रोटीन पी के आना!",
     "assetUrl": "/audio/dialogues/darshil/darshil__victory_00.mp3",
-    "byteLength": 40608
+    "byteLength": 42624
   },
   {
     "dialogueId": "darshil__victory_01",
@@ -317,7 +401,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मैच ख़त्म, रील वायरल! दर्शिल के आगे कोई टिक सकता है क्या?",
     "spokenHindi": "मैच ख़त्म, रील वायरल! दर्शिल के आगे कोई टिक सकता है क्या?",
     "assetUrl": "/audio/dialogues/darshil/darshil__victory_01.mp3",
-    "byteLength": 37584
+    "byteLength": 39600
   },
   {
     "dialogueId": "darshil__defeat_00",
@@ -331,7 +415,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे लैग था भाई! स्क्रीन अटक गई थी, रीमैच लगा अभी!",
     "spokenHindi": "अरे लैग था भाई! स्क्रीन अटक गई थी, रीमैच लगा अभी!",
     "assetUrl": "/audio/dialogues/darshil/darshil__defeat_00.mp3",
-    "byteLength": 37296
+    "byteLength": 39168
   },
   {
     "dialogueId": "darshil__defeat_01",
@@ -345,7 +429,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ठीक है, आज तेरा दिन था। कल सुबह फिर यहीं मिलना!",
     "spokenHindi": "ठीक है, आज तेरा दिन था। कल सुबह फिर यहीं मिलना!",
     "assetUrl": "/audio/dialogues/darshil/darshil__defeat_01.mp3",
-    "byteLength": 35136
+    "byteLength": 37008
   },
   {
     "dialogueId": "smrt__intro_00",
@@ -361,7 +445,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आज तक ज़िंदगी में बस एक ही चीज़ से हारा हूँ, वो है नीट। तेरे को तो पीट दूँगा!",
     "spokenHindi": "आज तक ज़िंदगी में बस एक ही चीज़ से हारा हूँ, वो है नीट। तेरे को तो पीट दूँगा!",
     "assetUrl": "/audio/dialogues/smrt/smrt__intro_00.mp3",
-    "byteLength": 44928
+    "byteLength": 44064
   },
   {
     "dialogueId": "smrt__intro_01",
@@ -375,7 +459,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मॉक टेस्ट की तरह तुझे भी दो मिनट में सॉल्व कर दूँगा!",
     "spokenHindi": "मॉक टेस्ट की तरह तुझे भी दो मिनट में सॉल्व कर दूँगा!",
     "assetUrl": "/audio/dialogues/smrt/smrt__intro_01.mp3",
-    "byteLength": 27504
+    "byteLength": 27072
   },
   {
     "dialogueId": "smrt__intro_02",
@@ -389,7 +473,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "नोट्स निकाल ले भाई, आज स्पीड और टाइमिंग की फ्री क्लास चलेगी!",
     "spokenHindi": "नोट्स निकाल ले भाई, आज स्पीड और टाइमिंग की फ्री क्लास चलेगी!",
     "assetUrl": "/audio/dialogues/smrt/smrt__intro_02.mp3",
-    "byteLength": 32400
+    "byteLength": 31824
+  },
+  {
+    "dialogueId": "smrt__intro_03",
+    "fighterId": "SMRT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Bhai, NEET ka pressure jhela hai... tu kya cheez hai?",
+    "hindi": "भाई, NEET का pressure झेला है... तू क्या चीज है?",
+    "spokenHindi": "भाई, NEET का pressure झेला है... तू क्या चीज है?",
+    "assetUrl": "/audio/dialogues/smrt/smrt__intro_03.mp3",
+    "byteLength": 36288
   },
   {
     "dialogueId": "smrt__matchStart_00",
@@ -403,7 +501,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आजा भाई, क्वेश्चन पेपर खुल गया! अब तेरा टेस्ट मैं लूँगा!",
     "spokenHindi": "आजा भाई, क्वेश्चन पेपर खुल गया! अब तेरा टेस्ट मैं लूँगा!",
     "assetUrl": "/audio/dialogues/smrt/smrt__matchStart_00.mp3",
-    "byteLength": 36144
+    "byteLength": 35568
   },
   {
     "dialogueId": "smrt__matchStart_01",
@@ -417,7 +515,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "इतनी बड़ी बातें मत कर, पहले मेरी स्पीड संभाल के दिखा!",
     "spokenHindi": "इतनी बड़ी बातें मत कर, पहले मेरी स्पीड संभाल के दिखा!",
     "assetUrl": "/audio/dialogues/smrt/smrt__matchStart_01.mp3",
-    "byteLength": 29520
+    "byteLength": 28944
+  },
+  {
+    "dialogueId": "smrt__matchStart_02",
+    "fighterId": "SMRT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "matchStart"
+    ],
+    "text": "Ek minute... pehle tera analysis kar loon!",
+    "hindi": "एक मिनट... पहले तेरा analysis कर लूँ!",
+    "spokenHindi": "एक मिनट... पहले तेरा analysis कर लूँ!",
+    "assetUrl": "/audio/dialogues/smrt/smrt__matchStart_02.mp3",
+    "byteLength": 26064
   },
   {
     "dialogueId": "smrt__attack_00",
@@ -431,7 +543,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "सीधा सौ प्रतिशत सटीक शॉट! बचा कैसे नहीं?",
     "spokenHindi": "सीधा सौ प्रतिशत सटीक शॉट! बचा कैसे नहीं?",
     "assetUrl": "/audio/dialogues/smrt/smrt__attack_00.mp3",
-    "byteLength": 30240
+    "byteLength": 29664
   },
   {
     "dialogueId": "smrt__attack_01",
@@ -445,7 +557,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "यह ले क्विक रिवीज़न, बिना किसी गलती के!",
     "spokenHindi": "यह ले क्विक रिवीज़न, बिना किसी गलती के!",
     "assetUrl": "/audio/dialogues/smrt/smrt__attack_01.mp3",
-    "byteLength": 21888
+    "byteLength": 21456
+  },
+  {
+    "dialogueId": "smrt__attack_02",
+    "fighterId": "SMRT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "attack"
+    ],
+    "text": "Yeh fight nahi, mera practical chal raha hai!",
+    "hindi": "ये fight नहीं, मेरा practical चल रहा है!",
+    "spokenHindi": "ये fight नहीं, मेरा practical चल रहा है!",
+    "assetUrl": "/audio/dialogues/smrt/smrt__attack_02.mp3",
+    "byteLength": 24768
   },
   {
     "dialogueId": "smrt__combo_00",
@@ -459,7 +585,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "लगातार तीन साफ़ हिट्स! किताब से ज़्यादा आसान है तुझे पढ़ना!",
     "spokenHindi": "लगातार तीन साफ़ हिट्स! किताब से ज़्यादा आसान है तुझे पढ़ना!",
     "assetUrl": "/audio/dialogues/smrt/smrt__combo_00.mp3",
-    "byteLength": 36720
+    "byteLength": 36144
   },
   {
     "dialogueId": "smrt__combo_01",
@@ -473,7 +599,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "स्पीड देखी? तेरा रिएक्शन टाइम पुराने टू-जी नेटवर्क जैसा चल रहा है!",
     "spokenHindi": "स्पीड देखी? तेरा रिएक्शन टाइम पुराने टू-जी नेटवर्क जैसा चल रहा है!",
     "assetUrl": "/audio/dialogues/smrt/smrt__combo_01.mp3",
-    "byteLength": 39888
+    "byteLength": 39168
   },
   {
     "dialogueId": "smrt__combo_02",
@@ -487,7 +613,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक और कॉम्बो — और तेरे सारे प्लान फेल हो जाएंगे!",
     "spokenHindi": "एक और कॉम्बो — और तेरे सारे प्लान फेल हो जाएंगे!",
     "assetUrl": "/audio/dialogues/smrt/smrt__combo_02.mp3",
-    "byteLength": 26064
+    "byteLength": 25632
   },
   {
     "dialogueId": "smrt__reaction_00",
@@ -501,7 +627,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आउट ऑफ़ सिलेबस अटैक था यह! पर अब पैटर्न समझ आ गया।",
     "spokenHindi": "आउट ऑफ़ सिलेबस अटैक था यह! पर अब पैटर्न समझ आ गया।",
     "assetUrl": "/audio/dialogues/smrt/smrt__reaction_00.mp3",
-    "byteLength": 35424
+    "byteLength": 34704
   },
   {
     "dialogueId": "smrt__reaction_01",
@@ -515,7 +641,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "टाइम बच गया, वरना अभी तेरी निगेटिव मार्किंग शुरू होती!",
     "spokenHindi": "टाइम बच गया, वरना अभी तेरी निगेटिव मार्किंग शुरू होती!",
     "assetUrl": "/audio/dialogues/smrt/smrt__reaction_01.mp3",
-    "byteLength": 28368
+    "byteLength": 27936
   },
   {
     "dialogueId": "smrt__reaction_02",
@@ -529,7 +655,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अच्छा ट्राई था, पर तेरी टाइमिंग में बहुत गलतियाँ हैं!",
     "spokenHindi": "अच्छा ट्राई था, पर तेरी टाइमिंग में बहुत गलतियाँ हैं!",
     "assetUrl": "/audio/dialogues/smrt/smrt__reaction_02.mp3",
-    "byteLength": 28944
+    "byteLength": 28368
+  },
+  {
+    "dialogueId": "smrt__reaction_03",
+    "fighterId": "SMRT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "reaction"
+    ],
+    "text": "Tere attacks se zyada mushkil toh Biology hai!",
+    "hindi": "तेरे attacks से ज्यादा मुश्किल तो Biology है!",
+    "spokenHindi": "तेरे attacks से ज्यादा मुश्किल तो Biology है!",
+    "assetUrl": "/audio/dialogues/smrt/smrt__reaction_03.mp3",
+    "byteLength": 25488
   },
   {
     "dialogueId": "smrt__special_01",
@@ -543,7 +683,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "फुल फोकस, फुल पावर — स्मार्ट पावर स्ट्राइक आ रहा है!",
     "spokenHindi": "फुल फोकस, फुल पावर — स्मार्ट पावर स्ट्राइक आ रहा है!",
     "assetUrl": "/audio/dialogues/smrt/smrt__special_01.mp3",
-    "byteLength": 28512
+    "byteLength": 28080
   },
   {
     "dialogueId": "smrt__special_02",
@@ -557,7 +697,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हिसाब पूरा हुआ! अब तेरा नॉकआउट पक्का है!",
     "spokenHindi": "हिसाब पूरा हुआ! अब तेरा नॉकआउट पक्का है!",
     "assetUrl": "/audio/dialogues/smrt/smrt__special_02.mp3",
-    "byteLength": 31536
+    "byteLength": 30960
+  },
+  {
+    "dialogueId": "smrt__special_03",
+    "fighterId": "SMRT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "special"
+    ],
+    "text": "Aaj tera selection nahi... elimination hoga!",
+    "hindi": "आज तेरा selection नहीं... elimination होगा!",
+    "spokenHindi": "आज तेरा selection नहीं... elimination होगा!",
+    "assetUrl": "/audio/dialogues/smrt/smrt__special_03.mp3",
+    "byteLength": 22176
   },
   {
     "dialogueId": "smrt__comeback_00",
@@ -571,7 +725,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एग्ज़ाम से एक रात पहले वाली एनर्जी आ गई है — अब देख कमाल!",
     "spokenHindi": "एग्ज़ाम से एक रात पहले वाली एनर्जी आ गई है — अब देख कमाल!",
     "assetUrl": "/audio/dialogues/smrt/smrt__comeback_00.mp3",
-    "byteLength": 32832
+    "byteLength": 32256
   },
   {
     "dialogueId": "smrt__comeback_01",
@@ -585,7 +739,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आख़िरी मिनट में पास होना मेरा टैलेंट है, यह मैच क्या चीज़ है!",
     "spokenHindi": "आख़िरी मिनट में पास होना मेरा टैलेंट है, यह मैच क्या चीज़ है!",
     "assetUrl": "/audio/dialogues/smrt/smrt__comeback_01.mp3",
-    "byteLength": 34560
+    "byteLength": 33984
+  },
+  {
+    "dialogueId": "smrt__comeback_02",
+    "fighterId": "SMRT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "comeback"
+    ],
+    "text": "Meri preparation kamzor ho sakti hai... lekin comeback nahi!",
+    "hindi": "मेरी preparation कमजोर हो सकती है... लेकिन comeback नहीं!",
+    "spokenHindi": "मेरी preparation कमजोर हो सकती है... लेकिन comeback नहीं!",
+    "assetUrl": "/audio/dialogues/smrt/smrt__comeback_02.mp3",
+    "byteLength": 35280
   },
   {
     "dialogueId": "smrt__taunt_00",
@@ -599,7 +767,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "इतना धीरे हिलेगा, तो एग्ज़ाम हॉल का गेट भी बंद हो जाएगा!",
     "spokenHindi": "इतना धीरे हिलेगा, तो एग्ज़ाम हॉल का गेट भी बंद हो जाएगा!",
     "assetUrl": "/audio/dialogues/smrt/smrt__taunt_00.mp3",
-    "byteLength": 30816
+    "byteLength": 30240
   },
   {
     "dialogueId": "smrt__taunt_01",
@@ -613,7 +781,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भाई ब्लॉक बटन नाम की भी कोई चीज़ होती है, कभी दबा लिया कर!",
     "spokenHindi": "भाई ब्लॉक बटन नाम की भी कोई चीज़ होती है, कभी दबा लिया कर!",
     "assetUrl": "/audio/dialogues/smrt/smrt__taunt_01.mp3",
-    "byteLength": 32688
+    "byteLength": 31968
   },
   {
     "dialogueId": "smrt__victory_00",
@@ -627,7 +795,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "रैंक वन परफॉर्मेंस! अगली बार कोचिंग लेके आना मुझसे लड़ने!",
     "spokenHindi": "रैंक वन परफॉर्मेंस! अगली बार कोचिंग लेके आना मुझसे लड़ने!",
     "assetUrl": "/audio/dialogues/smrt/smrt__victory_00.mp3",
-    "byteLength": 34704
+    "byteLength": 34128
   },
   {
     "dialogueId": "smrt__victory_01",
@@ -641,7 +809,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आसान सिलेबस था यार, बिना रिवीज़न के ही जीत गया!",
     "spokenHindi": "आसान सिलेबस था यार, बिना रिवीज़न के ही जीत गया!",
     "assetUrl": "/audio/dialogues/smrt/smrt__victory_01.mp3",
-    "byteLength": 26784
+    "byteLength": 26352
   },
   {
     "dialogueId": "smrt__defeat_00",
@@ -655,7 +823,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "पेपर लीक था क्या? इतना लकी शॉट कैसे लग गया तुझे!",
     "spokenHindi": "पेपर लीक था क्या? इतना लकी शॉट कैसे लग गया तुझे!",
     "assetUrl": "/audio/dialogues/smrt/smrt__defeat_00.mp3",
-    "byteLength": 33984
+    "byteLength": 33264
   },
   {
     "dialogueId": "smrt__defeat_01",
@@ -669,7 +837,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अगले अटेम्प्ट में डबल तैयारी के साथ वापस आऊँगा!",
     "spokenHindi": "अगले अटेम्प्ट में डबल तैयारी के साथ वापस आऊँगा!",
     "assetUrl": "/audio/dialogues/smrt/smrt__defeat_01.mp3",
-    "byteLength": 26208
+    "byteLength": 25776
   },
   {
     "dialogueId": "drshti__intro_00",
@@ -685,7 +853,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हाइट छोटी देख के हल्का मत लेना — छोटा पैकेट, सबसे बड़ा धमाका!",
     "spokenHindi": "हाइट छोटी देख के हल्का मत लेना — छोटा पैकेट, सबसे बड़ा धमाका!",
     "assetUrl": "/audio/dialogues/drshti/drshti__intro_00.mp3",
-    "byteLength": 38880
+    "byteLength": 38592
   },
   {
     "dialogueId": "drshti__intro_01",
@@ -699,7 +867,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बड़े बड़े सीनियर्स भी मेरी किक देख के साइड हो जाते हैं, तू क्या चीज़ है!",
     "spokenHindi": "बड़े बड़े सीनियर्स भी मेरी किक देख के साइड हो जाते हैं, तू क्या चीज़ है!",
     "assetUrl": "/audio/dialogues/drshti/drshti__intro_01.mp3",
-    "byteLength": 35712
+    "byteLength": 35424
   },
   {
     "dialogueId": "drshti__intro_02",
@@ -713,7 +881,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "कैंटीन की चाय और मेरा गुस्सा — दोनों हमेशा फुल गरम रहते हैं!",
     "spokenHindi": "कैंटीन की चाय और मेरा गुस्सा — दोनों हमेशा फुल गरम रहते हैं!",
     "assetUrl": "/audio/dialogues/drshti/drshti__intro_02.mp3",
-    "byteLength": 33408
+    "byteLength": 33120
   },
   {
     "dialogueId": "drshti__matchStart_00",
@@ -727,7 +895,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब ज़्यादा लेक्चर मत दे, सीधा फाइट शुरू कर और अपना गार्ड संभाल!",
     "spokenHindi": "अब ज़्यादा लेक्चर मत दे, सीधा फाइट शुरू कर और अपना गार्ड संभाल!",
     "assetUrl": "/audio/dialogues/drshti/drshti__matchStart_00.mp3",
-    "byteLength": 35856
+    "byteLength": 35568
   },
   {
     "dialogueId": "drshti__matchStart_01",
@@ -741,7 +909,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आँखें खुली रखना, मेरी पहली किक सीधा तेरा कॉन्फिडेंस गिरा देगी!",
     "spokenHindi": "आँखें खुली रखना, मेरी पहली किक सीधा तेरा कॉन्फिडेंस गिरा देगी!",
     "assetUrl": "/audio/dialogues/drshti/drshti__matchStart_01.mp3",
-    "byteLength": 36720
+    "byteLength": 36288
   },
   {
     "dialogueId": "drshti__matchStart_02",
@@ -755,7 +923,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चलो भाई, आज देखते हैं तेरे लंबे हाथ मेरी स्पीड पकड़ पाते हैं या नहीं!",
     "spokenHindi": "चलो भाई, आज देखते हैं तेरे लंबे हाथ मेरी स्पीड पकड़ पाते हैं या नहीं!",
     "assetUrl": "/audio/dialogues/drshti/drshti__matchStart_02.mp3",
-    "byteLength": 43632
+    "byteLength": 43200
+  },
+  {
+    "dialogueId": "drshti__matchStart_03",
+    "fighterId": "DRSHTI",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "matchStart"
+    ],
+    "text": "Itna attitude? Kis baat ka premium subscription hai?",
+    "hindi": "इतना attitude? किस बात का premium subscription है?",
+    "spokenHindi": "इतना attitude? किस बात का premium subscription है?",
+    "assetUrl": "/audio/dialogues/drshti/drshti__matchStart_03.mp3",
+    "byteLength": 30816
   },
   {
     "dialogueId": "drshti__attack_00",
@@ -769,7 +951,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ढिशूम! अभी से दर्द होने लगा क्या?",
     "spokenHindi": "ढिशूम! अभी से दर्द होने लगा क्या?",
     "assetUrl": "/audio/dialogues/drshti/drshti__attack_00.mp3",
-    "byteLength": 26640
+    "byteLength": 26496
   },
   {
     "dialogueId": "drshti__attack_01",
@@ -783,7 +965,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "नीचे से आई किक और ऊपर के सारे फ़्यूज़ उड़ गए!",
     "spokenHindi": "नीचे से आई किक और ऊपर के सारे फ़्यूज़ उड़ गए!",
     "assetUrl": "/audio/dialogues/drshti/drshti__attack_01.mp3",
-    "byteLength": 26352
+    "byteLength": 26208
   },
   {
     "dialogueId": "drshti__attack_02",
@@ -797,7 +979,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "इतनी तेज़ लगी कि तुझे समझने में दो सेकंड लग गए!",
     "spokenHindi": "इतनी तेज़ लगी कि तुझे समझने में दो सेकंड लग गए!",
     "assetUrl": "/audio/dialogues/drshti/drshti__attack_02.mp3",
-    "byteLength": 28800
+    "byteLength": 28512
+  },
+  {
+    "dialogueId": "drshti__attack_03",
+    "fighterId": "DRSHTI",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "attack"
+    ],
+    "text": "Mere saamne yeh sab? Not even impressive!",
+    "hindi": "मेरे सामने ये सब? Not even impressive!",
+    "spokenHindi": "मेरे सामने ये सब? Not even impressive!",
+    "assetUrl": "/audio/dialogues/drshti/drshti__attack_03.mp3",
+    "byteLength": 27216
   },
   {
     "dialogueId": "drshti__combo_00",
@@ -811,7 +1007,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक, दो, तीन — यह है दृष्टि एक्सप्रेस, बिना ब्रेक के चलती है!",
     "spokenHindi": "एक, दो, तीन — यह है दृष्टि एक्सप्रेस, बिना ब्रेक के चलती है!",
     "assetUrl": "/audio/dialogues/drshti/drshti__combo_00.mp3",
-    "byteLength": 39456
+    "byteLength": 39168
   },
   {
     "dialogueId": "drshti__combo_01",
@@ -825,7 +1021,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "लेफ्ट, राइट, हाई किक — कॉलेज की अटेंडेंस से ज़्यादा तेज़ लगती हूँ मैं!",
     "spokenHindi": "लेफ्ट, राइट, हाई किक — कॉलेज की अटेंडेंस से ज़्यादा तेज़ लगती हूँ मैं!",
     "assetUrl": "/audio/dialogues/drshti/drshti__combo_01.mp3",
-    "byteLength": 40896
+    "byteLength": 40464
   },
   {
     "dialogueId": "drshti__combo_02",
@@ -839,7 +1035,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "रुक जा भाई, अभी तो मेरा तीन-हिट वाला गिफ्ट पैक खुला है!",
     "spokenHindi": "रुक जा भाई, अभी तो मेरा तीन-हिट वाला गिफ्ट पैक खुला है!",
     "assetUrl": "/audio/dialogues/drshti/drshti__combo_02.mp3",
-    "byteLength": 30960
+    "byteLength": 30672
   },
   {
     "dialogueId": "drshti__reaction_00",
@@ -853,7 +1049,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे बस इतना ही ज़ोर था? मेरे स्कूल बैग का वज़न इससे ज़्यादा होता था!",
     "spokenHindi": "अरे बस इतना ही ज़ोर था? मेरे स्कूल बैग का वज़न इससे ज़्यादा होता था!",
     "assetUrl": "/audio/dialogues/drshti/drshti__reaction_00.mp3",
-    "byteLength": 41184
+    "byteLength": 40896
   },
   {
     "dialogueId": "drshti__reaction_01",
@@ -867,7 +1063,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "गलती से एक शॉट लग गया तो हीरो मत बन, अब मेरा बदला देख!",
     "spokenHindi": "गलती से एक शॉट लग गया तो हीरो मत बन, अब मेरा बदला देख!",
     "assetUrl": "/audio/dialogues/drshti/drshti__reaction_01.mp3",
-    "byteLength": 33984
+    "byteLength": 33696
   },
   {
     "dialogueId": "drshti__reaction_02",
@@ -881,7 +1077,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अच्छा, अब मुझे गुस्सा दिला दिया! अब तू गया काम से!",
     "spokenHindi": "अच्छा, अब मुझे गुस्सा दिला दिया! अब तू गया काम से!",
     "assetUrl": "/audio/dialogues/drshti/drshti__reaction_02.mp3",
-    "byteLength": 33408
+    "byteLength": 33120
+  },
+  {
+    "dialogueId": "drshti__reaction_03",
+    "fighterId": "DRSHTI",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "reaction"
+    ],
+    "text": "Arre bhai, tu toh walking red flag nikla!",
+    "hindi": "अरे भाई, तू तो walking red flag निकला!",
+    "spokenHindi": "अरे भाई, तू तो walking red flag निकला!",
+    "assetUrl": "/audio/dialogues/drshti/drshti__reaction_03.mp3",
+    "byteLength": 23040
   },
   {
     "dialogueId": "drshti__special_01",
@@ -895,7 +1105,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब आएगा असली तूफ़ान — दृष्टि स्टॉर्म! सीधा हवा में उड़ जाओगे!",
     "spokenHindi": "अब आएगा असली तूफ़ान — दृष्टि स्टॉर्म! सीधा हवा में उड़ जाओगे!",
     "assetUrl": "/audio/dialogues/drshti/drshti__special_01.mp3",
-    "byteLength": 40608
+    "byteLength": 40176
   },
   {
     "dialogueId": "drshti__special_02",
@@ -909,7 +1119,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "छोटी मिर्च का सबसे तीखा झटका — दृष्टि स्टॉर्म!",
     "spokenHindi": "छोटी मिर्च का सबसे तीखा झटका — दृष्टि स्टॉर्म!",
     "assetUrl": "/audio/dialogues/drshti/drshti__special_02.mp3",
-    "byteLength": 29232
+    "byteLength": 28944
   },
   {
     "dialogueId": "drshti__comeback_00",
@@ -923,7 +1133,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हेल्थ कम होने से मेरा दिमाग और तेज़ चलता है — अब देख असली पलटवार!",
     "spokenHindi": "हेल्थ कम होने से मेरा दिमाग और तेज़ चलता है — अब देख असली पलटवार!",
     "assetUrl": "/audio/dialogues/drshti/drshti__comeback_00.mp3",
-    "byteLength": 36864
+    "byteLength": 36576
   },
   {
     "dialogueId": "drshti__comeback_01",
@@ -937,7 +1147,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अभी खेल ख़त्म नहीं हुआ! आख़िरी राउंड में ही असली मिर्ची लगती है!",
     "spokenHindi": "अभी खेल ख़त्म नहीं हुआ! आख़िरी राउंड में ही असली मिर्ची लगती है!",
     "assetUrl": "/audio/dialogues/drshti/drshti__comeback_01.mp3",
-    "byteLength": 36720
+    "byteLength": 36288
   },
   {
     "dialogueId": "drshti__comeback_02",
@@ -951,7 +1161,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मुझे कॉर्नर में फँसाया? अब देखो यहाँ से कैसे निकल के पीटती हूँ!",
     "spokenHindi": "मुझे कॉर्नर में फँसाया? अब देखो यहाँ से कैसे निकल के पीटती हूँ!",
     "assetUrl": "/audio/dialogues/drshti/drshti__comeback_02.mp3",
-    "byteLength": 39168
+    "byteLength": 38880
+  },
+  {
+    "dialogueId": "drshti__comeback_03",
+    "fighterId": "DRSHTI",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "comeback"
+    ],
+    "text": "Tera comeback bhi mere reply ka intezaar kar raha hai!",
+    "hindi": "तेरा comeback भी मेरे reply का इंतजार कर रहा है!",
+    "spokenHindi": "तेरा comeback भी मेरे reply का इंतजार कर रहा है!",
+    "assetUrl": "/audio/dialogues/drshti/drshti__comeback_03.mp3",
+    "byteLength": 25488
   },
   {
     "dialogueId": "drshti__taunt_00",
@@ -965,7 +1189,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हवा में इतने पंच मार के क्या पंखा चला रहे हो?",
     "spokenHindi": "हवा में इतने पंच मार के क्या पंखा चला रहे हो?",
     "assetUrl": "/audio/dialogues/drshti/drshti__taunt_00.mp3",
-    "byteLength": 25200
+    "byteLength": 25056
   },
   {
     "dialogueId": "drshti__taunt_01",
@@ -979,7 +1203,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भाई हाइट बड़ी होने से दिमाग और टाइमिंग फ्री में नहीं मिलती!",
     "spokenHindi": "भाई हाइट बड़ी होने से दिमाग और टाइमिंग फ्री में नहीं मिलती!",
     "assetUrl": "/audio/dialogues/drshti/drshti__taunt_01.mp3",
-    "byteLength": 28944
+    "byteLength": 28656
   },
   {
     "dialogueId": "drshti__taunt_02",
@@ -993,7 +1217,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "इतना स्लो मूव करोगे तो कॉलेज की आख़िरी बस भी निकल जाएगी!",
     "spokenHindi": "इतना स्लो मूव करोगे तो कॉलेज की आख़िरी बस भी निकल जाएगी!",
     "assetUrl": "/audio/dialogues/drshti/drshti__taunt_02.mp3",
-    "byteLength": 31968
+    "byteLength": 31824
+  },
+  {
+    "dialogueId": "drshti__taunt_03",
+    "fighterId": "DRSHTI",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "taunt"
+    ],
+    "text": "Bro, teri fighting dekhkar second-hand embarrassment ho rahi hai!",
+    "hindi": "Bro, तेरी fighting देखकर second-hand embarrassment हो रही है!",
+    "spokenHindi": "Bro, तेरी fighting देखकर second-hand embarrassment हो रही है!",
+    "assetUrl": "/audio/dialogues/drshti/drshti__taunt_03.mp3",
+    "byteLength": 29664
   },
   {
     "dialogueId": "drshti__victory_00",
@@ -1007,7 +1245,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बोला था ना — छोटा पैकेट, सबसे बड़ा धमाका! अब जा के ठंडा पानी पी लो!",
     "spokenHindi": "बोला था ना — छोटा पैकेट, सबसे बड़ा धमाका! अब जा के ठंडा पानी पी लो!",
     "assetUrl": "/audio/dialogues/drshti/drshti__victory_00.mp3",
-    "byteLength": 47664
+    "byteLength": 47232
   },
   {
     "dialogueId": "drshti__victory_01",
@@ -1021,7 +1259,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अगली बार मुझसे भिड़ने से पहले थोड़ा फुटवर्क और तमीज़ दोनों सीख के आना!",
     "spokenHindi": "अगली बार मुझसे भिड़ने से पहले थोड़ा फुटवर्क और तमीज़ दोनों सीख के आना!",
     "assetUrl": "/audio/dialogues/drshti/drshti__victory_01.mp3",
-    "byteLength": 36720
+    "byteLength": 36432
   },
   {
     "dialogueId": "drshti__victory_02",
@@ -1035,7 +1273,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "जीत मेरी, स्वैग मेरा, और बहाने तुम्हारे — परफेक्ट मैच!",
     "spokenHindi": "जीत मेरी, स्वैग मेरा, और बहाने तुम्हारे — परफेक्ट मैच!",
     "assetUrl": "/audio/dialogues/drshti/drshti__victory_02.mp3",
-    "byteLength": 34272
+    "byteLength": 33984
+  },
+  {
+    "dialogueId": "drshti__victory_03",
+    "fighterId": "DRSHTI",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "victory"
+    ],
+    "text": "Sorry bro, aaj tera downfall trending karega!",
+    "hindi": "Sorry bro, आज तेरा downfall trending करेगा!",
+    "spokenHindi": "Sorry bro, आज तेरा downfall trending करेगा!",
+    "assetUrl": "/audio/dialogues/drshti/drshti__victory_03.mp3",
+    "byteLength": 26784
   },
   {
     "dialogueId": "drshti__defeat_00",
@@ -1049,7 +1301,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ठीक है यार, आज तुम्हारी किस्मत चल गई! रीमैच में हिसाब बराबर करूँगी!",
     "spokenHindi": "ठीक है यार, आज तुम्हारी किस्मत चल गई! रीमैच में हिसाब बराबर करूँगी!",
     "assetUrl": "/audio/dialogues/drshti/drshti__defeat_00.mp3",
-    "byteLength": 43632
+    "byteLength": 43344
   },
   {
     "dialogueId": "drshti__defeat_01",
@@ -1063,7 +1315,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे मेरे जूते फिसल गए थे! दोबारा लगा मैच, अभी दिखाती हूँ!",
     "spokenHindi": "अरे मेरे जूते फिसल गए थे! दोबारा लगा मैच, अभी दिखाती हूँ!",
     "assetUrl": "/audio/dialogues/drshti/drshti__defeat_01.mp3",
-    "byteLength": 42048
+    "byteLength": 41760
   },
   {
     "dialogueId": "drshti__defeat_02",
@@ -1077,7 +1329,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चलो अच्छा खेला, पर अगले राउंड में इतनी आसानी से नहीं छोड़ूँगी!",
     "spokenHindi": "चलो अच्छा खेला, पर अगले राउंड में इतनी आसानी से नहीं छोड़ूँगी!",
     "assetUrl": "/audio/dialogues/drshti/drshti__defeat_02.mp3",
-    "byteLength": 36576
+    "byteLength": 36144
   },
   {
     "dialogueId": "gnjn__intro_00",
@@ -1093,7 +1345,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मुझे परेशान करा, अब ले रेपटा पे रेपटा!",
     "spokenHindi": "मुझे परेशान करा, अब ले रेपटा पे रेपटा!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__intro_00.mp3",
-    "byteLength": 25776
+    "byteLength": 25056
   },
   {
     "dialogueId": "gnjn__intro_01",
@@ -1107,7 +1359,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ग्रुप प्रोजेक्ट में भी अकेले काम करती हूँ, यहाँ भी अकेले ही सबको संभाल लूँगी!",
     "spokenHindi": "ग्रुप प्रोजेक्ट में भी अकेले काम करती हूँ, यहाँ भी अकेले ही सबको संभाल लूँगी!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__intro_01.mp3",
-    "byteLength": 42768
+    "byteLength": 41616
   },
   {
     "dialogueId": "gnjn__intro_02",
@@ -1121,7 +1373,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आराम से आओ, मुझे पाँच मिनट बाद लाइब्रेरी भी जाना है।",
     "spokenHindi": "आराम से आओ, मुझे पाँच मिनट बाद लाइब्रेरी भी जाना है।",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__intro_02.mp3",
-    "byteLength": 33984
+    "byteLength": 32976
   },
   {
     "dialogueId": "gnjn__matchStart_00",
@@ -1135,7 +1387,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बड़ी अच्छी स्पीच थी, अब ज़रा असली फाइट भी दिखा दो।",
     "spokenHindi": "बड़ी अच्छी स्पीच थी, अब ज़रा असली फाइट भी दिखा दो।",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__matchStart_00.mp3",
-    "byteLength": 33408
+    "byteLength": 32400
   },
   {
     "dialogueId": "gnjn__matchStart_01",
@@ -1149,7 +1401,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चलो शुरू करो — देखते हैं तुम्हारा जोश मेरे प्लान के सामने कितनी देर टिकता है।",
     "spokenHindi": "चलो शुरू करो — देखते हैं तुम्हारा जोश मेरे प्लान के सामने कितनी देर टिकता है।",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__matchStart_01.mp3",
-    "byteLength": 45216
+    "byteLength": 43920
   },
   {
     "dialogueId": "gnjn__matchStart_02",
@@ -1163,7 +1415,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "पहली गलती तुम करोगे, और आख़िरी वार मैं — डील पक्की?",
     "spokenHindi": "पहली गलती तुम करोगे, और आख़िरी वार मैं — डील पक्की?",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__matchStart_02.mp3",
-    "byteLength": 34704
+    "byteLength": 33552
+  },
+  {
+    "dialogueId": "gnjn__matchStart_03",
+    "fighterId": "GNJN",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "matchStart"
+    ],
+    "text": "Baatein band kar... saamne dekh!",
+    "hindi": "बातें बंद कर... सामने देख!",
+    "spokenHindi": "बातें बंद कर... सामने देख!",
+    "assetUrl": "/audio/dialogues/gnjn/gnjn__matchStart_03.mp3",
+    "byteLength": 24912
   },
   {
     "dialogueId": "gnjn__attack_00",
@@ -1177,7 +1443,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बिल्कुल सही समय, बिल्कुल सही निशाना — एकदम क्लीन!",
     "spokenHindi": "बिल्कुल सही समय, बिल्कुल सही निशाना — एकदम क्लीन!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__attack_00.mp3",
-    "byteLength": 33696
+    "byteLength": 32688
   },
   {
     "dialogueId": "gnjn__attack_01",
@@ -1191,7 +1457,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "यह मौका तुमने खुद प्लेट में रख के दिया था!",
     "spokenHindi": "यह मौका तुमने खुद प्लेट में रख के दिया था!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__attack_01.mp3",
-    "byteLength": 24480
+    "byteLength": 23760
   },
   {
     "dialogueId": "gnjn__attack_02",
@@ -1205,7 +1471,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ध्यान भटका और शॉट पड़ गया — क्लासिक गलती!",
     "spokenHindi": "ध्यान भटका और शॉट पड़ गया — क्लासिक गलती!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__attack_02.mp3",
-    "byteLength": 27792
+    "byteLength": 26928
   },
   {
     "dialogueId": "gnjn__combo_00",
@@ -1219,7 +1485,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "काउंटर, स्ट्राइक, फिनिश — बिल्कुल टाइम-टेबल के हिसाब से!",
     "spokenHindi": "काउंटर, स्ट्राइक, फिनिश — बिल्कुल टाइम-टेबल के हिसाब से!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__combo_00.mp3",
-    "byteLength": 36576
+    "byteLength": 35424
   },
   {
     "dialogueId": "gnjn__combo_01",
@@ -1233,7 +1499,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "जब तक तुम सोचोगे क्या हुआ, मेरा तीन-हिट कॉम्बो पूरा हो जाएगा!",
     "spokenHindi": "जब तक तुम सोचोगे क्या हुआ, मेरा तीन-हिट कॉम्बो पूरा हो जाएगा!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__combo_01.mp3",
-    "byteLength": 36720
+    "byteLength": 35712
   },
   {
     "dialogueId": "gnjn__combo_02",
@@ -1247,7 +1513,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हर गलत बटन की पूरी फ़ीस वसूल कर रही हूँ!",
     "spokenHindi": "हर गलत बटन की पूरी फ़ीस वसूल कर रही हूँ!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__combo_02.mp3",
-    "byteLength": 27072
+    "byteLength": 26352
+  },
+  {
+    "dialogueId": "gnjn__combo_03",
+    "fighterId": "GNJN",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "combo"
+    ],
+    "text": "Mujhe chhedna tha? Ab bhugat!",
+    "hindi": "मुझे छेड़ना था? अब भुगत!",
+    "spokenHindi": "मुझे छेड़ना था? अब भुगत!",
+    "assetUrl": "/audio/dialogues/gnjn/gnjn__combo_03.mp3",
+    "byteLength": 23904
   },
   {
     "dialogueId": "gnjn__reaction_00",
@@ -1261,7 +1541,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हम्म, अच्छा मूव था। नोट कर लिया — अब दोबारा बिल्कुल नहीं चलेगा।",
     "spokenHindi": "हम्म, अच्छा मूव था। नोट कर लिया — अब दोबारा बिल्कुल नहीं चलेगा।",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__reaction_00.mp3",
-    "byteLength": 43344
+    "byteLength": 42048
   },
   {
     "dialogueId": "gnjn__reaction_01",
@@ -1275,7 +1555,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "थोड़ा सा लगा, पर तुमने अपना पूरा डिफेंस खोल दिया — शुक्रिया!",
     "spokenHindi": "थोड़ा सा लगा, पर तुमने अपना पूरा डिफेंस खोल दिया — शुक्रिया!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__reaction_01.mp3",
-    "byteLength": 36000
+    "byteLength": 34992
   },
   {
     "dialogueId": "gnjn__reaction_02",
@@ -1289,7 +1569,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "जल्दबाज़ी करने वाले लोग हमेशा जल्दी हार जाते हैं।",
     "spokenHindi": "जल्दबाज़ी करने वाले लोग हमेशा जल्दी हार जाते हैं।",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__reaction_02.mp3",
-    "byteLength": 30096
+    "byteLength": 29232
+  },
+  {
+    "dialogueId": "gnjn__reaction_03",
+    "fighterId": "GNJN",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "reaction"
+    ],
+    "text": "Abey chup! Mera gussa mat badha!",
+    "hindi": "अबे चुप! मेरा गुस्सा मत बढ़ा!",
+    "spokenHindi": "अबे चुप! मेरा गुस्सा मत बढ़ा!",
+    "assetUrl": "/audio/dialogues/gnjn/gnjn__reaction_03.mp3",
+    "byteLength": 26352
   },
   {
     "dialogueId": "gnjn__special_01",
@@ -1303,7 +1597,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "खेल ख़त्म, चेकमेट — गुंजन शैडो इम्पैक्ट!",
     "spokenHindi": "खेल ख़त्म, चेकमेट — गुंजन शैडो इम्पैक्ट!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__special_01.mp3",
-    "byteLength": 28080
+    "byteLength": 27360
   },
   {
     "dialogueId": "gnjn__special_02",
@@ -1317,7 +1611,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब बचने का कोई शॉर्टकट नहीं मिलेगा — शैडो इम्पैक्ट!",
     "spokenHindi": "अब बचने का कोई शॉर्टकट नहीं मिलेगा — शैडो इम्पैक्ट!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__special_02.mp3",
-    "byteLength": 30384
+    "byteLength": 29520
+  },
+  {
+    "dialogueId": "gnjn__special_03",
+    "fighterId": "GNJN",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "special"
+    ],
+    "text": "Aaj tera attitude nikaalkar rakh doongi!",
+    "hindi": "आज तेरा attitude निकालकर रख दूँगी!",
+    "spokenHindi": "आज तेरा attitude निकालकर रख दूँगी!",
+    "assetUrl": "/audio/dialogues/gnjn/gnjn__special_03.mp3",
+    "byteLength": 22752
   },
   {
     "dialogueId": "gnjn__comeback_00",
@@ -1331,7 +1639,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "लास्ट मिनट डेडलाइन में ही मेरा बेस्ट काम निकलता है — अब देखो ट्विस्ट!",
     "spokenHindi": "लास्ट मिनट डेडलाइन में ही मेरा बेस्ट काम निकलता है — अब देखो ट्विस्ट!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__comeback_00.mp3",
-    "byteLength": 36576
+    "byteLength": 35568
   },
   {
     "dialogueId": "gnjn__comeback_01",
@@ -1345,7 +1653,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "तुम्हें लगा मैच जीत लिया? अभी तो असली एग्ज़ाम शुरू हुआ है!",
     "spokenHindi": "तुम्हें लगा मैच जीत लिया? अभी तो असली एग्ज़ाम शुरू हुआ है!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__comeback_01.mp3",
-    "byteLength": 37440
+    "byteLength": 36288
   },
   {
     "dialogueId": "gnjn__comeback_02",
@@ -1359,7 +1667,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "शांति से पलटवार करना मेरी पुरानी आदत है — संभल जाओ!",
     "spokenHindi": "शांति से पलटवार करना मेरी पुरानी आदत है — संभल जाओ!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__comeback_02.mp3",
-    "byteLength": 34272
+    "byteLength": 33264
+  },
+  {
+    "dialogueId": "gnjn__comeback_03",
+    "fighterId": "GNJN",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "comeback"
+    ],
+    "text": "Mere patience ki bhi koi limit hai!",
+    "hindi": "मेरे patience की भी कोई limit है!",
+    "spokenHindi": "मेरे patience की भी कोई limit है!",
+    "assetUrl": "/audio/dialogues/gnjn/gnjn__comeback_03.mp3",
+    "byteLength": 19872
   },
   {
     "dialogueId": "gnjn__taunt_00",
@@ -1373,7 +1695,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अंधाधुंध बटन दबाने से कॉम्बो नहीं बनता, थोड़ा दिमाग भी यूज़ करो!",
     "spokenHindi": "अंधाधुंध बटन दबाने से कॉम्बो नहीं बनता, थोड़ा दिमाग भी यूज़ करो!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__taunt_00.mp3",
-    "byteLength": 37296
+    "byteLength": 36144
   },
   {
     "dialogueId": "gnjn__taunt_01",
@@ -1387,7 +1709,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "तुम्हारा अटैक इतना सीधा है कि कॉलेज का सिक्योरिटी गार्ड भी रोक दे!",
     "spokenHindi": "तुम्हारा अटैक इतना सीधा है कि कॉलेज का सिक्योरिटी गार्ड भी रोक दे!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__taunt_01.mp3",
-    "byteLength": 37008
+    "byteLength": 35856
   },
   {
     "dialogueId": "gnjn__taunt_02",
@@ -1401,7 +1723,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक काम करो, पहले चाय पी लो, फिर सोच के अटैक करना!",
     "spokenHindi": "एक काम करो, पहले चाय पी लो, फिर सोच के अटैक करना!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__taunt_02.mp3",
-    "byteLength": 34848
+    "byteLength": 33840
+  },
+  {
+    "dialogueId": "gnjn__taunt_03",
+    "fighterId": "GNJN",
+    "gender": "female",
+    "neuralVoice": "hi-IN-SwaraNeural",
+    "categories": [
+      "taunt"
+    ],
+    "text": "Itna bolta hai, ladta kab hai?",
+    "hindi": "इतना बोलता है, लड़ता कब है?",
+    "spokenHindi": "इतना बोलता है, लड़ता कब है?",
+    "assetUrl": "/audio/dialogues/gnjn/gnjn__taunt_03.mp3",
+    "byteLength": 19296
   },
   {
     "dialogueId": "gnjn__victory_00",
@@ -1415,7 +1751,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "शांत दिमाग हमेशा ज़्यादा शोर को हरा देता है। अगला विरोधी बुलाओ।",
     "spokenHindi": "शांत दिमाग हमेशा ज़्यादा शोर को हरा देता है। अगला विरोधी बुलाओ।",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__victory_00.mp3",
-    "byteLength": 42480
+    "byteLength": 41328
   },
   {
     "dialogueId": "gnjn__victory_01",
@@ -1429,7 +1765,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मैच ख़त्म, बिना पसीना बहाए — और मेरी चाय अभी भी गरम है!",
     "spokenHindi": "मैच ख़त्म, बिना पसीना बहाए — और मेरी चाय अभी भी गरम है!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__victory_01.mp3",
-    "byteLength": 37008
+    "byteLength": 35856
   },
   {
     "dialogueId": "gnjn__victory_02",
@@ -1443,7 +1779,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आसान था। अगली बार नया प्लान लेके आना, पुराना वाला फेल हो गया!",
     "spokenHindi": "आसान था। अगली बार नया प्लान लेके आना, पुराना वाला फेल हो गया!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__victory_02.mp3",
-    "byteLength": 43776
+    "byteLength": 42480
   },
   {
     "dialogueId": "gnjn__defeat_00",
@@ -1457,7 +1793,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "वाह, कमाल का मूव था! मानना पड़ेगा, इस बार मेरा हिसाब चूक गया।",
     "spokenHindi": "वाह, कमाल का मूव था! मानना पड़ेगा, इस बार मेरा हिसाब चूक गया।",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__defeat_00.mp3",
-    "byteLength": 45936
+    "byteLength": 44640
   },
   {
     "dialogueId": "gnjn__defeat_01",
@@ -1471,7 +1807,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "तुम्हारा पूरा पैटर्न सेव कर लिया है — रीमैच में नतीजा उल्टा होगा!",
     "spokenHindi": "तुम्हारा पूरा पैटर्न सेव कर लिया है — रीमैच में नतीजा उल्टा होगा!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__defeat_01.mp3",
-    "byteLength": 36144
+    "byteLength": 34992
   },
   {
     "dialogueId": "gnjn__defeat_02",
@@ -1485,7 +1821,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चलो, एक राउंड तुम्हारा। पर कहानी अभी बाकी है!",
     "spokenHindi": "चलो, एक राउंड तुम्हारा। पर कहानी अभी बाकी है!",
     "assetUrl": "/audio/dialogues/gnjn/gnjn__defeat_02.mp3",
-    "byteLength": 34848
+    "byteLength": 33840
   },
   {
     "dialogueId": "du-sant__intro_00",
@@ -1501,7 +1837,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चाय गरम है और मेरा मूड फुल स्टॉर्म — आज तेरी बैटरी बिना चार्जर डाउन कर दूँगा!",
     "spokenHindi": "चाय गरम है और मेरा मूड फुल स्टॉर्म — आज तेरी बैटरी बिना चार्जर डाउन कर दूँगा!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__intro_00.mp3",
-    "byteLength": 40464
+    "byteLength": 40896
   },
   {
     "dialogueId": "du-sant__intro_01",
@@ -1515,7 +1851,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बीट चालू होने दो बॉस, आज तेरे साथ फ्रीस्टाइल मुकाबला होगा!",
     "spokenHindi": "बीट चालू होने दो बॉस, आज तेरे साथ फ्रीस्टाइल मुकाबला होगा!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__intro_01.mp3",
-    "byteLength": 32688
+    "byteLength": 32976
   },
   {
     "dialogueId": "du-sant__intro_02",
@@ -1529,7 +1865,35 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आराम से खड़ा रह भाई, वरना टपरी तक उड़ता हुआ जाएगा!",
     "spokenHindi": "आराम से खड़ा रह भाई, वरना टपरी तक उड़ता हुआ जाएगा!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__intro_02.mp3",
-    "byteLength": 29376
+    "byteLength": 29664
+  },
+  {
+    "dialogueId": "du-sant__intro_03",
+    "fighterId": "DU-SANT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Tujhe harane ka budget alag se rakha hai!",
+    "hindi": "तुझे हराने का budget अलग से रखा है!",
+    "spokenHindi": "तुझे हराने का budget अलग से रखा है!",
+    "assetUrl": "/audio/dialogues/du-sant/du-sant__intro_03.mp3",
+    "byteLength": 24336
+  },
+  {
+    "dialogueId": "du-sant__intro_04",
+    "fighterId": "DU-SANT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Meri ek ghadi ki keemat mein teri poori taiyaari aa jayegi!",
+    "hindi": "मेरी एक घड़ी की कीमत में तेरी पूरी तैयारी आ जाएगी!",
+    "spokenHindi": "मेरी एक घड़ी की कीमत में तेरी पूरी तैयारी आ जाएगी!",
+    "assetUrl": "/audio/dialogues/du-sant/du-sant__intro_04.mp3",
+    "byteLength": 29088
   },
   {
     "dialogueId": "du-sant__matchStart_00",
@@ -1543,7 +1907,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे बॉस, बातें छोड़ और बीट पे नाचने के लिए तैयार हो जा!",
     "spokenHindi": "अरे बॉस, बातें छोड़ और बीट पे नाचने के लिए तैयार हो जा!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__matchStart_00.mp3",
-    "byteLength": 30960
+    "byteLength": 31248
   },
   {
     "dialogueId": "du-sant__matchStart_01",
@@ -1557,7 +1921,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चलो फिर, दो मिनट में निपटाते हैं, चाय इंतज़ार कर रही है!",
     "spokenHindi": "चलो फिर, दो मिनट में निपटाते हैं, चाय इंतज़ार कर रही है!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__matchStart_01.mp3",
-    "byteLength": 33696
+    "byteLength": 33984
   },
   {
     "dialogueId": "du-sant__attack_00",
@@ -1571,7 +1935,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "धूम! यह ले बिल्कुल बीट पे करारा शॉट!",
     "spokenHindi": "धूम! यह ले बिल्कुल बीट पे करारा शॉट!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__attack_00.mp3",
-    "byteLength": 27648
+    "byteLength": 27936
   },
   {
     "dialogueId": "du-sant__attack_01",
@@ -1585,7 +1949,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बहुत हार्ड भाई, सीधा बॉडी पे बजा!",
     "spokenHindi": "बहुत हार्ड भाई, सीधा बॉडी पे बजा!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__attack_01.mp3",
-    "byteLength": 22032
+    "byteLength": 22320
+  },
+  {
+    "dialogueId": "du-sant__attack_02",
+    "fighterId": "DU-SANT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "attack"
+    ],
+    "text": "Bhai, tu lad raha hai... main toh investment kar raha hoon!",
+    "hindi": "भाई, तू लड़ रहा है... मैं तो investment कर रहा हूँ!",
+    "spokenHindi": "भाई, तू लड़ रहा है... मैं तो investment कर रहा हूँ!",
+    "assetUrl": "/audio/dialogues/du-sant/du-sant__attack_02.mp3",
+    "byteLength": 35280
   },
   {
     "dialogueId": "du-sant__combo_00",
@@ -1599,7 +1977,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "धूम, धड़क, फिनिश — पूरा रिदम में बजा दिया!",
     "spokenHindi": "धूम, धड़क, फिनिश — पूरा रिदम में बजा दिया!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__combo_00.mp3",
-    "byteLength": 23616
+    "byteLength": 23760
   },
   {
     "dialogueId": "du-sant__combo_01",
@@ -1613,7 +1991,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक कटिंग चाय और तीन सॉलिड शॉट्स, दोनों गरमा-गरम!",
     "spokenHindi": "एक कटिंग चाय और तीन सॉलिड शॉट्स, दोनों गरमा-गरम!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__combo_01.mp3",
-    "byteLength": 28080
+    "byteLength": 28368
   },
   {
     "dialogueId": "du-sant__combo_02",
@@ -1627,7 +2005,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "फ्लो देखा? बिना रुके सीधा नॉकआउट गाना बज रहा है!",
     "spokenHindi": "फ्लो देखा? बिना रुके सीधा नॉकआउट गाना बज रहा है!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__combo_02.mp3",
-    "byteLength": 35712
+    "byteLength": 36144
+  },
+  {
+    "dialogueId": "du-sant__combo_03",
+    "fighterId": "DU-SANT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "combo"
+    ],
+    "text": "Mere level par aane ke liye EMI bharni padegi!",
+    "hindi": "मेरे level पर आने के लिए EMI भरनी पड़ेगी!",
+    "spokenHindi": "मेरे level पर आने के लिए EMI भरनी पड़ेगी!",
+    "assetUrl": "/audio/dialogues/du-sant/du-sant__combo_03.mp3",
+    "byteLength": 25920
   },
   {
     "dialogueId": "du-sant__reaction_00",
@@ -1641,7 +2033,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ओये! हेडफ़ोन हिल गए यार, अब सीन गरम हो गया!",
     "spokenHindi": "ओये! हेडफ़ोन हिल गए यार, अब सीन गरम हो गया!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__reaction_00.mp3",
-    "byteLength": 31392
+    "byteLength": 31680
   },
   {
     "dialogueId": "du-sant__reaction_01",
@@ -1655,7 +2047,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे वाह, बीट पे पंच मारा! पर मेरा बेस ज़्यादा भारी है!",
     "spokenHindi": "अरे वाह, बीट पे पंच मारा! पर मेरा बेस ज़्यादा भारी है!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__reaction_01.mp3",
-    "byteLength": 38592
+    "byteLength": 39024
   },
   {
     "dialogueId": "du-sant__reaction_02",
@@ -1669,7 +2061,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भाई, यह वॉर्म-अप था — अब असली धमाका सुन!",
     "spokenHindi": "भाई, यह वॉर्म-अप था — अब असली धमाका सुन!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__reaction_02.mp3",
-    "byteLength": 25776
+    "byteLength": 25920
   },
   {
     "dialogueId": "du-sant__special_01",
@@ -1683,7 +2075,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "वॉल्यूम फुल कर दो — दुष्यंत देसी डेटोनेटर!",
     "spokenHindi": "वॉल्यूम फुल कर दो — दुष्यंत देसी डेटोनेटर!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__special_01.mp3",
-    "byteLength": 24336
+    "byteLength": 24624
   },
   {
     "dialogueId": "du-sant__special_02",
@@ -1697,7 +2089,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "गली का सबसे बड़ा धमाका — देसी डेटोनेटर!",
     "spokenHindi": "गली का सबसे बड़ा धमाका — देसी डेटोनेटर!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__special_02.mp3",
-    "byteLength": 25200
+    "byteLength": 25344
   },
   {
     "dialogueId": "du-sant__comeback_00",
@@ -1711,7 +2103,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आख़िरी लाइन में ही सबसे ख़तरनाक पंचलाइन आती है, देख अब!",
     "spokenHindi": "आख़िरी लाइन में ही सबसे ख़तरनाक पंचलाइन आती है, देख अब!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__comeback_00.mp3",
-    "byteLength": 30096
+    "byteLength": 30384
   },
   {
     "dialogueId": "du-sant__comeback_01",
@@ -1725,7 +2117,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चाय का आख़िरी घूँट और फुल एनर्जी वापस — चल आजा!",
     "spokenHindi": "चाय का आख़िरी घूँट और फुल एनर्जी वापस — चल आजा!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__comeback_01.mp3",
-    "byteLength": 28800
+    "byteLength": 29088
   },
   {
     "dialogueId": "du-sant__taunt_00",
@@ -1739,7 +2131,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "तू फाइट कर रहा है, या शादी में नागिन डांस कर रहा है?",
     "spokenHindi": "तू फाइट कर रहा है, या शादी में नागिन डांस कर रहा है?",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__taunt_00.mp3",
-    "byteLength": 30096
+    "byteLength": 30384
   },
   {
     "dialogueId": "du-sant__taunt_01",
@@ -1753,7 +2145,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भाई का डिफेंस बिल्कुल फ्री वाई-फाई जैसा है — कभी लगता ही नहीं!",
     "spokenHindi": "भाई का डिफेंस बिल्कुल फ्री वाई-फाई जैसा है — कभी लगता ही नहीं!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__taunt_01.mp3",
-    "byteLength": 32688
+    "byteLength": 32976
   },
   {
     "dialogueId": "du-sant__victory_00",
@@ -1767,7 +2159,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बहुत हार्ड! अब चल, जीत की खुशी में समोसा पार्टी मेरी तरफ़ से!",
     "spokenHindi": "बहुत हार्ड! अब चल, जीत की खुशी में समोसा पार्टी मेरी तरफ़ से!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__victory_00.mp3",
-    "byteLength": 37296
+    "byteLength": 37584
   },
   {
     "dialogueId": "du-sant__victory_01",
@@ -1781,7 +2173,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "माइक छोड़, गार्ड छोड़ — गली का राजा यहीं खड़ा है!",
     "spokenHindi": "माइक छोड़, गार्ड छोड़ — गली का राजा यहीं खड़ा है!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__victory_01.mp3",
-    "byteLength": 29952
+    "byteLength": 30240
   },
   {
     "dialogueId": "du-sant__defeat_00",
@@ -1795,7 +2187,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे भाई, गाना बदलना पड़ेगा! अच्छा बजाया तूने!",
     "spokenHindi": "अरे भाई, गाना बदलना पड़ेगा! अच्छा बजाया तूने!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__defeat_00.mp3",
-    "byteLength": 31824
+    "byteLength": 32256
   },
   {
     "dialogueId": "du-sant__defeat_01",
@@ -1809,7 +2201,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ठीक है बॉस, आज तेरा दिन था। कल रीमिक्स लेकर आऊँगा!",
     "spokenHindi": "ठीक है बॉस, आज तेरा दिन था। कल रीमिक्स लेकर आऊँगा!",
     "assetUrl": "/audio/dialogues/du-sant/du-sant__defeat_01.mp3",
-    "byteLength": 35568
+    "byteLength": 36000
+  },
+  {
+    "dialogueId": "du-sant__defeat_02",
+    "fighterId": "DU-SANT",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "defeat"
+    ],
+    "text": "Haar bhi gaya toh branded lagega!",
+    "hindi": "हार भी गया तो branded लगेगा!",
+    "spokenHindi": "हार भी गया तो branded लगेगा!",
+    "assetUrl": "/audio/dialogues/du-sant/du-sant__defeat_02.mp3",
+    "byteLength": 19296
   },
   {
     "dialogueId": "c-yan__intro_00",
@@ -1825,7 +2231,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "दस कचौरी खा के आया हूँ, तुझे तो पेल दूँगा।",
     "spokenHindi": "दस कचौरी खा के आया हूँ, तुझे तो पेल दूँगा।",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__intro_00.mp3",
-    "byteLength": 27216
+    "byteLength": 28368
   },
   {
     "dialogueId": "c-yan__intro_01",
@@ -1839,7 +2245,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "जल्दी फाइट ख़त्म कर भाई, कैंटीन में गरमा-गरम समोसे निकल रहे हैं!",
     "spokenHindi": "जल्दी फाइट ख़त्म कर भाई, कैंटीन में गरमा-गरम समोसे निकल रहे हैं!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__intro_01.mp3",
-    "byteLength": 39312
+    "byteLength": 41040
   },
   {
     "dialogueId": "c-yan__intro_02",
@@ -1853,7 +2259,35 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "लोग प्रोटीन शेक पीते हैं, मेरा पावर तो प्याज़ कचौरी और चटनी से आता है!",
     "spokenHindi": "लोग प्रोटीन शेक पीते हैं, मेरा पावर तो प्याज़ कचौरी और चटनी से आता है!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__intro_02.mp3",
-    "byteLength": 44208
+    "byteLength": 46080
+  },
+  {
+    "dialogueId": "c-yan__intro_03",
+    "fighterId": "C-YAN",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Bhai, pehle khana kha lene de... phir tujhe dekhta hoon!",
+    "hindi": "भाई, पहले खाना खा लेने दे... फिर तुझे देखता हूँ!",
+    "spokenHindi": "भाई, पहले खाना खा लेने दे... फिर तुझे देखता हूँ!",
+    "assetUrl": "/audio/dialogues/c-yan/c-yan__intro_03.mp3",
+    "byteLength": 36000
+  },
+  {
+    "dialogueId": "c-yan__intro_04",
+    "fighterId": "C-YAN",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Ladaai baad mein, pehle kuch khane ko de!",
+    "hindi": "लड़ाई बाद में, पहले कुछ खाने को दे!",
+    "spokenHindi": "लड़ाई बाद में, पहले कुछ खाने को दे!",
+    "assetUrl": "/audio/dialogues/c-yan/c-yan__intro_04.mp3",
+    "byteLength": 23616
   },
   {
     "dialogueId": "c-yan__matchStart_00",
@@ -1867,7 +2301,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भूख लगी है बॉस — दो मिनट में तुझे निपटा के जलेबी खाने जाऊँगा!",
     "spokenHindi": "भूख लगी है बॉस — दो मिनट में तुझे निपटा के जलेबी खाने जाऊँगा!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__matchStart_00.mp3",
-    "byteLength": 35424
+    "byteLength": 36864
   },
   {
     "dialogueId": "c-yan__matchStart_01",
@@ -1881,7 +2315,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आजा भाई, आज तुझे फुल बुफ़े वाला ट्रीटमेंट मिलेगा!",
     "spokenHindi": "आजा भाई, आज तुझे फुल बुफ़े वाला ट्रीटमेंट मिलेगा!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__matchStart_01.mp3",
-    "byteLength": 29952
+    "byteLength": 31248
   },
   {
     "dialogueId": "c-yan__matchStart_02",
@@ -1895,7 +2329,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "पेट फुल है, जोश फुल है — अब देख कचौरी की असली ताक़त!",
     "spokenHindi": "पेट फुल है, जोश फुल है — अब देख कचौरी की असली ताक़त!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__matchStart_02.mp3",
-    "byteLength": 32832
+    "byteLength": 34272
   },
   {
     "dialogueId": "c-yan__attack_00",
@@ -1909,7 +2343,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ले भाई, यह सीधा तीखी हरी चटनी जैसा झटका!",
     "spokenHindi": "ले भाई, यह सीधा तीखी हरी चटनी जैसा झटका!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__attack_00.mp3",
-    "byteLength": 28800
+    "byteLength": 30096
   },
   {
     "dialogueId": "c-yan__attack_01",
@@ -1923,7 +2357,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "गरमा-गरम पंच है, ठंडा होने से पहले ले ले!",
     "spokenHindi": "गरमा-गरम पंच है, ठंडा होने से पहले ले ले!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__attack_01.mp3",
-    "byteLength": 26640
+    "byteLength": 27648
   },
   {
     "dialogueId": "c-yan__attack_02",
@@ -1937,7 +2371,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक और प्लेट एक्स्ट्रा — बिल्कुल भरपेट वार!",
     "spokenHindi": "एक और प्लेट एक्स्ट्रा — बिल्कुल भरपेट वार!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__attack_02.mp3",
-    "byteLength": 24624
+    "byteLength": 25632
   },
   {
     "dialogueId": "c-yan__combo_00",
@@ -1951,7 +2385,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "कचौरी, समोसा, जलेबी — तीन-हिट फुल थाली कॉम्बो!",
     "spokenHindi": "कचौरी, समोसा, जलेबी — तीन-हिट फुल थाली कॉम्बो!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__combo_00.mp3",
-    "byteLength": 28800
+    "byteLength": 30096
   },
   {
     "dialogueId": "c-yan__combo_01",
@@ -1965,7 +2399,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक, दो, तीन — बिल्कुल अनलिमिटेड बुफ़े की तरह पड़ रही हैं!",
     "spokenHindi": "एक, दो, तीन — बिल्कुल अनलिमिटेड बुफ़े की तरह पड़ रही हैं!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__combo_01.mp3",
-    "byteLength": 36144
+    "byteLength": 37584
   },
   {
     "dialogueId": "c-yan__combo_02",
@@ -1979,7 +2413,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भाई तू डाइट पे है क्या? मेरे कॉम्बो का वज़न उठा ही नहीं पा रहा!",
     "spokenHindi": "भाई तू डाइट पे है क्या? मेरे कॉम्बो का वज़न उठा ही नहीं पा रहा!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__combo_02.mp3",
-    "byteLength": 39744
+    "byteLength": 41472
   },
   {
     "dialogueId": "c-yan__reaction_00",
@@ -1993,7 +2427,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ओये! पेट पे मत मार यार, अभी दस कचौरी सेट हो रही हैं!",
     "spokenHindi": "ओये! पेट पे मत मार यार, अभी दस कचौरी सेट हो रही हैं!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__reaction_00.mp3",
-    "byteLength": 41184
+    "byteLength": 42912
   },
   {
     "dialogueId": "c-yan__reaction_01",
@@ -2007,7 +2441,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "इतना हल्का पंच? इतने में तो मेरा चाय का कुल्हड़ भी ना गिरे!",
     "spokenHindi": "इतना हल्का पंच? इतने में तो मेरा चाय का कुल्हड़ भी ना गिरे!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__reaction_01.mp3",
-    "byteLength": 37008
+    "byteLength": 38592
   },
   {
     "dialogueId": "c-yan__reaction_02",
@@ -2021,7 +2455,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे वाह, अच्छा लगा! अब डेज़र्ट में मेरी किक चख के देख!",
     "spokenHindi": "अरे वाह, अच्छा लगा! अब डेज़र्ट में मेरी किक चख के देख!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__reaction_02.mp3",
-    "byteLength": 35424
+    "byteLength": 37008
+  },
+  {
+    "dialogueId": "c-yan__reaction_03",
+    "fighterId": "C-YAN",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "reaction"
+    ],
+    "text": "Meri neend kharab ki hai... ab tu dekh!",
+    "hindi": "मेरी नींद खराब की है... अब तू देख!",
+    "spokenHindi": "मेरी नींद खराब की है... अब तू देख!",
+    "assetUrl": "/audio/dialogues/c-yan/c-yan__reaction_03.mp3",
+    "byteLength": 32400
   },
   {
     "dialogueId": "c-yan__special_01",
@@ -2035,7 +2483,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब आएगा फुल मसाला धमाका — सियान कचौरी ब्लास्ट!",
     "spokenHindi": "अब आएगा फुल मसाला धमाका — सियान कचौरी ब्लास्ट!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__special_01.mp3",
-    "byteLength": 28944
+    "byteLength": 30240
   },
   {
     "dialogueId": "c-yan__special_02",
@@ -2049,7 +2497,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक्स्ट्रा चटनी और डबल पावर — कचौरी ब्लास्ट!",
     "spokenHindi": "एक्स्ट्रा चटनी और डबल पावर — कचौरी ब्लास्ट!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__special_02.mp3",
-    "byteLength": 25632
+    "byteLength": 26784
   },
   {
     "dialogueId": "c-yan__comeback_00",
@@ -2063,7 +2511,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अभी तो शाम का नाश्ता हज़म भी नहीं हुआ — असली एनर्जी अब निकलेगी!",
     "spokenHindi": "अभी तो शाम का नाश्ता हज़म भी नहीं हुआ — असली एनर्जी अब निकलेगी!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__comeback_00.mp3",
-    "byteLength": 36288
+    "byteLength": 37728
   },
   {
     "dialogueId": "c-yan__comeback_01",
@@ -2077,7 +2525,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भूखे शेर और खाने के बाद मुझे — दोनों को कभी कम मत समझना!",
     "spokenHindi": "भूखे शेर और खाने के बाद मुझे — दोनों को कभी कम मत समझना!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__comeback_01.mp3",
-    "byteLength": 35280
+    "byteLength": 36720
   },
   {
     "dialogueId": "c-yan__comeback_02",
@@ -2091,7 +2539,35 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आख़िरी समोसा बचा हो तो जैसे लड़ता हूँ, अब वैसे ही लड़ूँगा!",
     "spokenHindi": "आख़िरी समोसा बचा हो तो जैसे लड़ता हूँ, अब वैसे ही लड़ूँगा!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__comeback_02.mp3",
-    "byteLength": 33984
+    "byteLength": 35424
+  },
+  {
+    "dialogueId": "c-yan__comeback_03",
+    "fighterId": "C-YAN",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "comeback"
+    ],
+    "text": "Bhookha hoon bhai... isliye zyada khatarnak hoon!",
+    "hindi": "भूखा हूँ भाई... इसलिए ज्यादा खतरनाक हूँ!",
+    "spokenHindi": "भूखा हूँ भाई... इसलिए ज्यादा खतरनाक हूँ!",
+    "assetUrl": "/audio/dialogues/c-yan/c-yan__comeback_03.mp3",
+    "byteLength": 31680
+  },
+  {
+    "dialogueId": "c-yan__comeback_04",
+    "fighterId": "C-YAN",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "comeback"
+    ],
+    "text": "Meri energy bachi hai... lekin tere liye nahi!",
+    "hindi": "मेरी energy बची है... लेकिन तेरे लिए नहीं!",
+    "spokenHindi": "मेरी energy बची है... लेकिन तेरे लिए नहीं!",
+    "assetUrl": "/audio/dialogues/c-yan/c-yan__comeback_04.mp3",
+    "byteLength": 36720
   },
   {
     "dialogueId": "c-yan__taunt_00",
@@ -2105,7 +2581,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भाई तू खाली पेट फाइट करने आ गया क्या? थोड़ा पराठा खा के आता!",
     "spokenHindi": "भाई तू खाली पेट फाइट करने आ गया क्या? थोड़ा पराठा खा के आता!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__taunt_00.mp3",
-    "byteLength": 39600
+    "byteLength": 41328
   },
   {
     "dialogueId": "c-yan__taunt_01",
@@ -2119,7 +2595,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "तेरा डिफेंस बिल्कुल हॉस्टल की दाल जैसा है — पानी ज़्यादा, दम कम!",
     "spokenHindi": "तेरा डिफेंस बिल्कुल हॉस्टल की दाल जैसा है — पानी ज़्यादा, दम कम!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__taunt_01.mp3",
-    "byteLength": 35136
+    "byteLength": 36720
   },
   {
     "dialogueId": "c-yan__taunt_02",
@@ -2133,7 +2609,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे जल्दी मार यार, मेरी चाय ठंडी हो रही है!",
     "spokenHindi": "अरे जल्दी मार यार, मेरी चाय ठंडी हो रही है!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__taunt_02.mp3",
-    "byteLength": 29520
+    "byteLength": 30672
   },
   {
     "dialogueId": "c-yan__victory_00",
@@ -2147,7 +2623,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बोला था ना — दस कचौरी का पावर कोई नहीं रोक सकता! अब चल, पार्टी तेरी तरफ़ से!",
     "spokenHindi": "बोला था ना — दस कचौरी का पावर कोई नहीं रोक सकता! अब चल, पार्टी तेरी तरफ़ से!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__victory_00.mp3",
-    "byteLength": 48672
+    "byteLength": 50832
   },
   {
     "dialogueId": "c-yan__victory_01",
@@ -2161,7 +2637,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मैच जीत गया! अब सीधा हलवाई की दुकान पे मिलते हैं!",
     "spokenHindi": "मैच जीत गया! अब सीधा हलवाई की दुकान पे मिलते हैं!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__victory_01.mp3",
-    "byteLength": 38880
+    "byteLength": 40464
   },
   {
     "dialogueId": "c-yan__victory_02",
@@ -2175,7 +2651,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भरपेट मज़ा आ गया भाई! अगली बार खाना खा के आना!",
     "spokenHindi": "भरपेट मज़ा आ गया भाई! अगली बार खाना खा के आना!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__victory_02.mp3",
-    "byteLength": 34128
+    "byteLength": 35568
   },
   {
     "dialogueId": "c-yan__defeat_00",
@@ -2189,7 +2665,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे यार, एक कचौरी कम पड़ गई! ग्यारह खा के आता तो जीत जाता!",
     "spokenHindi": "अरे यार, एक कचौरी कम पड़ गई! ग्यारह खा के आता तो जीत जाता!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__defeat_00.mp3",
-    "byteLength": 40608
+    "byteLength": 42336
   },
   {
     "dialogueId": "c-yan__defeat_01",
@@ -2203,7 +2679,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ज़्यादा खा लिया था भाई, वरना तेरा काम तमाम था! रीमैच लगा!",
     "spokenHindi": "ज़्यादा खा लिया था भाई, वरना तेरा काम तमाम था! रीमैच लगा!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__defeat_01.mp3",
-    "byteLength": 40320
+    "byteLength": 42048
   },
   {
     "dialogueId": "c-yan__defeat_02",
@@ -2217,7 +2693,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ठीक है बॉस, आज तेरा दिन था — पर समोसा बिल अब भी तू ही देगा!",
     "spokenHindi": "ठीक है बॉस, आज तेरा दिन था — पर समोसा बिल अब भी तू ही देगा!",
     "assetUrl": "/audio/dialogues/c-yan/c-yan__defeat_02.mp3",
-    "byteLength": 35712
+    "byteLength": 37152
   },
   {
     "dialogueId": "cho-2__intro_00",
@@ -2233,7 +2709,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मेरे तो बहुत एक्सीडेंट हुए, मैं तो टूट के जुड़ गया। अब तेरे को तोड़ देता हूँ, आजा!",
     "spokenHindi": "मेरे तो बहुत एक्सीडेंट हुए, मैं तो टूट के जुड़ गया। अब तेरे को तोड़ देता हूँ, आजा!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__intro_00.mp3",
-    "byteLength": 45936
+    "byteLength": 46800
   },
   {
     "dialogueId": "cho-2__intro_01",
@@ -2247,7 +2723,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "पकड़ के दिखा भाई! सुबह से चार कप कड़क चाय और फुल जुगाड़ पे चल रहा हूँ!",
     "spokenHindi": "पकड़ के दिखा भाई! सुबह से चार कप कड़क चाय और फुल जुगाड़ पे चल रहा हूँ!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__intro_01.mp3",
-    "byteLength": 40320
+    "byteLength": 41040
   },
   {
     "dialogueId": "cho-2__intro_02",
@@ -2261,7 +2737,35 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "नाम है छोटू, और बिना फ़ीस दिए तेरा पूरा दिमाग घूमने वाला है!",
     "spokenHindi": "नाम है छोटू, और बिना फ़ीस दिए तेरा पूरा दिमाग घूमने वाला है!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__intro_02.mp3",
-    "byteLength": 34416
+    "byteLength": 34992
+  },
+  {
+    "dialogueId": "cho-2__intro_03",
+    "fighterId": "CHO-2",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Mere itne accident hue hain... ab darr bhi rasta badal leta hai!",
+    "hindi": "मेरे इतने accident हुए हैं... अब डर भी रास्ता बदल लेता है!",
+    "spokenHindi": "मेरे इतने accident हुए हैं... अब डर भी रास्ता बदल लेता है!",
+    "assetUrl": "/audio/dialogues/cho-2/cho-2__intro_03.mp3",
+    "byteLength": 41184
+  },
+  {
+    "dialogueId": "cho-2__intro_04",
+    "fighterId": "CHO-2",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Mujhe rokne se pehle apni kismat pooch le!",
+    "hindi": "मुझे रोकने से पहले अपनी किस्मत पूछ ले!",
+    "spokenHindi": "मुझे रोकने से पहले अपनी किस्मत पूछ ले!",
+    "assetUrl": "/audio/dialogues/cho-2/cho-2__intro_04.mp3",
+    "byteLength": 23328
   },
   {
     "dialogueId": "cho-2__matchStart_00",
@@ -2275,7 +2779,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हेहे, बड़ी लंबी बातें कर रहा है! पहले मुझे पकड़ के तो दिखा!",
     "spokenHindi": "हेहे, बड़ी लंबी बातें कर रहा है! पहले मुझे पकड़ के तो दिखा!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__matchStart_00.mp3",
-    "byteLength": 37728
+    "byteLength": 38448
   },
   {
     "dialogueId": "cho-2__matchStart_01",
@@ -2289,7 +2793,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आजा भाई, आज तुझे बिना टिकट गोल-गोल घुमा के रख दूँगा!",
     "spokenHindi": "आजा भाई, आज तुझे बिना टिकट गोल-गोल घुमा के रख दूँगा!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__matchStart_01.mp3",
-    "byteLength": 29664
+    "byteLength": 30240
   },
   {
     "dialogueId": "cho-2__matchStart_02",
@@ -2303,7 +2807,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "शर्त लगा ले — हारने वाला कैंटीन में पचास रुपये का उधार चुकाएगा!",
     "spokenHindi": "शर्त लगा ले — हारने वाला कैंटीन में पचास रुपये का उधार चुकाएगा!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__matchStart_02.mp3",
-    "byteLength": 32544
+    "byteLength": 33120
   },
   {
     "dialogueId": "cho-2__attack_00",
@@ -2317,7 +2821,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ढिशूम! पता भी चला किधर से जुगाड़ लग गया?",
     "spokenHindi": "ढिशूम! पता भी चला किधर से जुगाड़ लग गया?",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__attack_00.mp3",
-    "byteLength": 27792
+    "byteLength": 28224
   },
   {
     "dialogueId": "cho-2__attack_01",
@@ -2331,7 +2835,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "इधर देख रहा था और उधर से करारा शॉट पड़ गया!",
     "spokenHindi": "इधर देख रहा था और उधर से करारा शॉट पड़ गया!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__attack_01.mp3",
-    "byteLength": 26208
+    "byteLength": 26640
   },
   {
     "dialogueId": "cho-2__attack_02",
@@ -2345,7 +2849,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "यह ले फ्री सैंपल, पूरा पैकेज अभी बाकी है!",
     "spokenHindi": "यह ले फ्री सैंपल, पूरा पैकेज अभी बाकी है!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__attack_02.mp3",
-    "byteLength": 27648
+    "byteLength": 28080
+  },
+  {
+    "dialogueId": "cho-2__attack_03",
+    "fighterId": "CHO-2",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "attack"
+    ],
+    "text": "Itna sab jhel liya... ab teri kya aukaat!",
+    "hindi": "इतना सब झेल लिया... अब तेरी क्या औकात!",
+    "spokenHindi": "इतना सब झेल लिया... अब तेरी क्या औकात!",
+    "assetUrl": "/audio/dialogues/cho-2/cho-2__attack_03.mp3",
+    "byteLength": 27504
   },
   {
     "dialogueId": "cho-2__combo_00",
@@ -2359,7 +2877,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "इधर से घुसा, उधर से निकला — चक्कर आ गया ना भाई?",
     "spokenHindi": "इधर से घुसा, उधर से निकला — चक्कर आ गया ना भाई?",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__combo_00.mp3",
-    "byteLength": 26352
+    "byteLength": 26928
   },
   {
     "dialogueId": "cho-2__combo_01",
@@ -2373,7 +2891,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक, दो, तीन, चार — मेरा जुगाड़ एक्सप्रेस बिना ब्रेक चलता है!",
     "spokenHindi": "एक, दो, तीन, चार — मेरा जुगाड़ एक्सप्रेस बिना ब्रेक चलता है!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__combo_01.mp3",
-    "byteLength": 34704
+    "byteLength": 35280
   },
   {
     "dialogueId": "cho-2__combo_02",
@@ -2387,7 +2905,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "कहाँ देख रहा है भाई? मैं तो ऊपर से जंप मार के आ गया!",
     "spokenHindi": "कहाँ देख रहा है भाई? मैं तो ऊपर से जंप मार के आ गया!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__combo_02.mp3",
-    "byteLength": 33264
+    "byteLength": 33840
   },
   {
     "dialogueId": "cho-2__reaction_00",
@@ -2401,7 +2919,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे अरे, लग गई भाई! पर तू मुझे दोबारा बिल्कुल नहीं पकड़ पाएगा!",
     "spokenHindi": "अरे अरे, लग गई भाई! पर तू मुझे दोबारा बिल्कुल नहीं पकड़ पाएगा!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__reaction_00.mp3",
-    "byteLength": 37008
+    "byteLength": 37728
   },
   {
     "dialogueId": "cho-2__reaction_01",
@@ -2415,7 +2933,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ओहो! धीरे वाला पंच भी कभी-कभी तुक्के में लग जाता है!",
     "spokenHindi": "ओहो! धीरे वाला पंच भी कभी-कभी तुक्के में लग जाता है!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__reaction_01.mp3",
-    "byteLength": 35856
+    "byteLength": 36576
   },
   {
     "dialogueId": "cho-2__reaction_02",
@@ -2429,7 +2947,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चलो अब असली मज़ा आएगा — मैंने टर्बो जुगाड़ मोड ऑन कर दिया!",
     "spokenHindi": "चलो अब असली मज़ा आएगा — मैंने टर्बो जुगाड़ मोड ऑन कर दिया!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__reaction_02.mp3",
-    "byteLength": 31104
+    "byteLength": 31680
+  },
+  {
+    "dialogueId": "cho-2__reaction_03",
+    "fighterId": "CHO-2",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "reaction"
+    ],
+    "text": "Bhai, tu pehla nahi hai jo mujhe girane aaya hai!",
+    "hindi": "भाई, तू पहला नहीं है जो मुझे गिराने आया है!",
+    "spokenHindi": "भाई, तू पहला नहीं है जो मुझे गिराने आया है!",
+    "assetUrl": "/audio/dialogues/cho-2/cho-2__reaction_03.mp3",
+    "byteLength": 27216
   },
   {
     "dialogueId": "cho-2__special_01",
@@ -2443,7 +2975,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "घूम जा मेरे यार — छोटू टॉरनेडो चक्कर!",
     "spokenHindi": "घूम जा मेरे यार — छोटू टॉरनेडो चक्कर!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__special_01.mp3",
-    "byteLength": 21744
+    "byteLength": 22176
   },
   {
     "dialogueId": "cho-2__special_02",
@@ -2457,7 +2989,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हॉस्टल की वॉशिंग मशीन की तरह घूम जा — टॉरनेडो चक्कर!",
     "spokenHindi": "हॉस्टल की वॉशिंग मशीन की तरह घूम जा — टॉरनेडो चक्कर!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__special_02.mp3",
-    "byteLength": 27216
+    "byteLength": 27792
   },
   {
     "dialogueId": "cho-2__comeback_00",
@@ -2471,7 +3003,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "फ़ोन की आख़िरी एक प्रतिशत बैटरी सबसे ज़्यादा चलती है, अब देख कमाल!",
     "spokenHindi": "फ़ोन की आख़िरी एक प्रतिशत बैटरी सबसे ज़्यादा चलती है, अब देख कमाल!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__comeback_00.mp3",
-    "byteLength": 35280
+    "byteLength": 35856
   },
   {
     "dialogueId": "cho-2__comeback_01",
@@ -2485,7 +3017,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एग्ज़ाम से एक घंटे पहले पूरा सिलेबस निपटाता हूँ, यह राउंड क्या चीज़ है!",
     "spokenHindi": "एग्ज़ाम से एक घंटे पहले पूरा सिलेबस निपटाता हूँ, यह राउंड क्या चीज़ है!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__comeback_01.mp3",
-    "byteLength": 39456
+    "byteLength": 40176
   },
   {
     "dialogueId": "cho-2__comeback_02",
@@ -2499,7 +3031,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब आएगा असली जुगाड़ कमबैक — सीट बेल्ट बाँध ले भाई!",
     "spokenHindi": "अब आएगा असली जुगाड़ कमबैक — सीट बेल्ट बाँध ले भाई!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__comeback_02.mp3",
-    "byteLength": 28800
+    "byteLength": 29376
+  },
+  {
+    "dialogueId": "cho-2__comeback_03",
+    "fighterId": "CHO-2",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "comeback"
+    ],
+    "text": "Main girta zaroor hoon... lekin rukta kabhi nahi!",
+    "hindi": "मैं गिरता जरूर हूँ... लेकिन रुकता कभी नहीं!",
+    "spokenHindi": "मैं गिरता जरूर हूँ... लेकिन रुकता कभी नहीं!",
+    "assetUrl": "/audio/dialogues/cho-2/cho-2__comeback_03.mp3",
+    "byteLength": 29376
   },
   {
     "dialogueId": "cho-2__taunt_00",
@@ -2513,7 +3059,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "भाई इतना सीरियस चेहरा मत बना, यह फाइट है वाइवा एग्ज़ाम नहीं!",
     "spokenHindi": "भाई इतना सीरियस चेहरा मत बना, यह फाइट है वाइवा एग्ज़ाम नहीं!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__taunt_00.mp3",
-    "byteLength": 33840
+    "byteLength": 34560
   },
   {
     "dialogueId": "cho-2__taunt_01",
@@ -2527,7 +3073,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मुझे ढूँढते रह जाओगे और राउंड का टाइमर ख़त्म हो जाएगा!",
     "spokenHindi": "मुझे ढूँढते रह जाओगे और राउंड का टाइमर ख़त्म हो जाएगा!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__taunt_01.mp3",
-    "byteLength": 28512
+    "byteLength": 29088
   },
   {
     "dialogueId": "cho-2__taunt_02",
@@ -2541,7 +3087,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "तेरे मूव्स से तेज़ तो हॉस्टल का वाई-फाई पासवर्ड बदल जाता है!",
     "spokenHindi": "तेरे मूव्स से तेज़ तो हॉस्टल का वाई-फाई पासवर्ड बदल जाता है!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__taunt_02.mp3",
-    "byteLength": 32400
+    "byteLength": 33120
+  },
+  {
+    "dialogueId": "cho-2__taunt_03",
+    "fighterId": "CHO-2",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "taunt"
+    ],
+    "text": "Meri kismat bhi mujhe dekhkar ghabra jaati hai!",
+    "hindi": "मेरी किस्मत भी मुझे देखकर घबरा जाती है!",
+    "spokenHindi": "मेरी किस्मत भी मुझे देखकर घबरा जाती है!",
+    "assetUrl": "/audio/dialogues/cho-2/cho-2__taunt_03.mp3",
+    "byteLength": 26208
   },
   {
     "dialogueId": "cho-2__victory_00",
@@ -2555,7 +3115,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हाहा! बोला था ना — पकड़ना मुश्किल ही नहीं, पूरा नामुमकिन है!",
     "spokenHindi": "हाहा! बोला था ना — पकड़ना मुश्किल ही नहीं, पूरा नामुमकिन है!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__victory_00.mp3",
-    "byteLength": 38448
+    "byteLength": 39168
   },
   {
     "dialogueId": "cho-2__victory_01",
@@ -2569,7 +3129,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब जा के ग्लूकोज़ पी ले भाई, बहुत गोल-गोल घूम लिया आज!",
     "spokenHindi": "अब जा के ग्लूकोज़ पी ले भाई, बहुत गोल-गोल घूम लिया आज!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__victory_01.mp3",
-    "byteLength": 28800
+    "byteLength": 29376
   },
   {
     "dialogueId": "cho-2__victory_02",
@@ -2583,7 +3143,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "जीत गया! अब वो पचास रुपये यूपीआई कर दे जल्दी से!",
     "spokenHindi": "जीत गया! अब वो पचास रुपये यूपीआई कर दे जल्दी से!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__victory_02.mp3",
-    "byteLength": 33264
+    "byteLength": 33840
   },
   {
     "dialogueId": "cho-2__defeat_00",
@@ -2597,7 +3157,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे यार, जूते का फीता खुल गया था वरना आराम से जीत गया होता!",
     "spokenHindi": "अरे यार, जूते का फीता खुल गया था वरना आराम से जीत गया होता!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__defeat_00.mp3",
-    "byteLength": 32256
+    "byteLength": 32832
   },
   {
     "dialogueId": "cho-2__defeat_01",
@@ -2611,7 +3171,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चीटिंग है भाई! इस बार नया जुगाड़ लेके रीमैच में आऊँगा!",
     "spokenHindi": "चीटिंग है भाई! इस बार नया जुगाड़ लेके रीमैच में आऊँगा!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__defeat_01.mp3",
-    "byteLength": 33984
+    "byteLength": 34560
   },
   {
     "dialogueId": "cho-2__defeat_02",
@@ -2625,7 +3185,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ठीक है यार, आज उधार माफ़! पर कल फिर यहीं मिलना!",
     "spokenHindi": "ठीक है यार, आज उधार माफ़! पर कल फिर यहीं मिलना!",
     "assetUrl": "/audio/dialogues/cho-2/cho-2__defeat_02.mp3",
-    "byteLength": 32400
+    "byteLength": 32976
   },
   {
     "dialogueId": "mnoj__intro_00",
@@ -2641,7 +3201,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "गुर्जर ही कह दे लाडला, बजरी माफिया!",
     "spokenHindi": "गुरजर ही कह दे लाडला, बजरी माफिया!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__intro_00.mp3",
-    "byteLength": 23904
+    "byteLength": 24048
   },
   {
     "dialogueId": "mnoj__intro_01",
@@ -2655,7 +3215,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "सुबह चार बजे दूध और देसी घी पी के आया हूँ — अब संभल जा लाडले!",
     "spokenHindi": "सुबह चार बजे दूध और देसी घी पी के आया हूँ — अब संभल जा लाडले!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__intro_01.mp3",
-    "byteLength": 36576
+    "byteLength": 37008
   },
   {
     "dialogueId": "mnoj__intro_02",
@@ -2669,7 +3229,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मैदान में उतर गया हूँ, अब ज़मीन हिले तो शिकायत मत करना!",
     "spokenHindi": "मैदान में उतर गया हूँ, अब ज़मीन हिले तो शिकायत मत करना!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__intro_02.mp3",
-    "byteLength": 33120
+    "byteLength": 33408
+  },
+  {
+    "dialogueId": "mnoj__intro_03",
+    "fighterId": "MNOJ",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Bhai, baat kam kar... maidan mein aa!",
+    "hindi": "भाई, बात कम कर... मैदान में आ!",
+    "spokenHindi": "भाई, बात कम कर... मैदान में आ!",
+    "assetUrl": "/audio/dialogues/mnoj/mnoj__intro_03.mp3",
+    "byteLength": 27360
   },
   {
     "dialogueId": "mnoj__matchStart_00",
@@ -2683,7 +3257,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बातें बड़ी शानदार करता है लाडले, अब ज़रा हाथ भी चला के दिखा!",
     "spokenHindi": "बातें बड़ी शानदार करता है लाडले, अब ज़रा हाथ भी चला के दिखा!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__matchStart_00.mp3",
-    "byteLength": 35856
+    "byteLength": 36288
   },
   {
     "dialogueId": "mnoj__matchStart_01",
@@ -2697,7 +3271,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चलो फिर, अखाड़े का असली स्वाद आज यहीं चखाते हैं!",
     "spokenHindi": "चलो फिर, अखाड़े का असली स्वाद आज यहीं चखाते हैं!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__matchStart_01.mp3",
-    "byteLength": 32832
+    "byteLength": 33120
   },
   {
     "dialogueId": "mnoj__matchStart_02",
@@ -2711,7 +3285,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "सीधा खड़ा रह लाडले, मेरा पहला हाथ ही काफ़ी भारी पड़ेगा!",
     "spokenHindi": "सीधा खड़ा रह लाडले, मेरा पहला हाथ ही काफ़ी भारी पड़ेगा!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__matchStart_02.mp3",
-    "byteLength": 33264
+    "byteLength": 33696
   },
   {
     "dialogueId": "mnoj__attack_00",
@@ -2725,7 +3299,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ले लाडले, सीधा देसी घी वाला भारी हाथ!",
     "spokenHindi": "ले लाडले, सीधा देसी घी वाला भारी हाथ!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__attack_00.mp3",
-    "byteLength": 24624
+    "byteLength": 24912
   },
   {
     "dialogueId": "mnoj__attack_01",
@@ -2739,7 +3313,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक ही काफ़ी था, पर चलो प्यार से एक और रख लो!",
     "spokenHindi": "एक ही काफ़ी था, पर चलो प्यार से एक और रख लो!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__attack_01.mp3",
-    "byteLength": 29232
+    "byteLength": 29520
   },
   {
     "dialogueId": "mnoj__attack_02",
@@ -2753,7 +3327,35 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "धम्म! आवाज़ पूरी गली में सुनाई दी होगी!",
     "spokenHindi": "धम्म! आवाज़ पूरी गली में सुनाई दी होगी!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__attack_02.mp3",
-    "byteLength": 30240
+    "byteLength": 30528
+  },
+  {
+    "dialogueId": "mnoj__attack_03",
+    "fighterId": "MNOJ",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "attack"
+    ],
+    "text": "Hum desi hain, beta... jawab bhi desi denge!",
+    "hindi": "हम देसी हैं, बेटा... जवाब भी देसी देंगे!",
+    "spokenHindi": "हम देसी हैं, बेटा... जवाब भी देसी देंगे!",
+    "assetUrl": "/audio/dialogues/mnoj/mnoj__attack_03.mp3",
+    "byteLength": 33552
+  },
+  {
+    "dialogueId": "mnoj__attack_04",
+    "fighterId": "MNOJ",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "attack"
+    ],
+    "text": "Seedhi baat, seedha hisaab!",
+    "hindi": "सीधी बात, सीधा हिसाब!",
+    "spokenHindi": "सीधी बात, सीधा हिसाब!",
+    "assetUrl": "/audio/dialogues/mnoj/mnoj__attack_04.mp3",
+    "byteLength": 18000
   },
   {
     "dialogueId": "mnoj__combo_00",
@@ -2767,7 +3369,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक भारी, दो भारी, और सीधा ज़मीन पे आराम करो लाडले!",
     "spokenHindi": "एक भारी, दो भारी, और सीधा ज़मीन पे आराम करो लाडले!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__combo_00.mp3",
-    "byteLength": 33408
+    "byteLength": 33840
   },
   {
     "dialogueId": "mnoj__combo_01",
@@ -2781,7 +3383,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "असली ताक़त उछल-कूद में नहीं, सीधे दमदार वार में होती है!",
     "spokenHindi": "असली ताक़त उछल-कूद में नहीं, सीधे दमदार वार में होती है!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__combo_01.mp3",
-    "byteLength": 36000
+    "byteLength": 36288
   },
   {
     "dialogueId": "mnoj__combo_02",
@@ -2795,7 +3397,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "पुराने खिलाड़ी से पंगा लेने का नतीजा हमेशा यही होता है लाडले!",
     "spokenHindi": "पुराने खिलाड़ी से पंगा लेने का नतीजा हमेशा यही होता है लाडले!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__combo_02.mp3",
-    "byteLength": 34704
+    "byteLength": 35136
   },
   {
     "dialogueId": "mnoj__reaction_00",
@@ -2809,7 +3411,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हम्म, ठीक था लाडले — पर इससे मेरा चश्मा तक नहीं हिला!",
     "spokenHindi": "हम्म, ठीक था लाडले — पर इससे मेरा चश्मा तक नहीं हिला!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__reaction_00.mp3",
-    "byteLength": 31536
+    "byteLength": 31824
   },
   {
     "dialogueId": "mnoj__reaction_01",
@@ -2823,7 +3425,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "जोश अच्छा है बेटा, पर अब असली ताक़त का जवाब सुन!",
     "spokenHindi": "जोश अच्छा है बेटा, पर अब असली ताक़त का जवाब सुन!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__reaction_01.mp3",
-    "byteLength": 31248
+    "byteLength": 31680
   },
   {
     "dialogueId": "mnoj__reaction_02",
@@ -2837,7 +3439,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे बस इतना ही? सुबह का वॉर्म-अप इससे ज़्यादा तगड़ा होता है!",
     "spokenHindi": "अरे बस इतना ही? सुबह का वॉर्म-अप इससे ज़्यादा तगड़ा होता है!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__reaction_02.mp3",
-    "byteLength": 41328
+    "byteLength": 41760
   },
   {
     "dialogueId": "mnoj__special_01",
@@ -2851,7 +3453,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "धरती संभाल ले लाडले — मनोज भूचाल ब्रेकर!",
     "spokenHindi": "धरती संभाल ले लाडले — मनोज भूचाल ब्रेकर!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__special_01.mp3",
-    "byteLength": 26784
+    "byteLength": 27072
   },
   {
     "dialogueId": "mnoj__special_02",
@@ -2865,7 +3467,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब सीधा भूचाल आएगा — भूचाल ब्रेकर!",
     "spokenHindi": "अब सीधा भूचाल आएगा — भूचाल ब्रेकर!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__special_02.mp3",
-    "byteLength": 24624
+    "byteLength": 24768
   },
   {
     "dialogueId": "mnoj__comeback_00",
@@ -2879,7 +3481,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब तक सिर्फ़ आराम से खेल रहा था लाडले — अब असली ज़ोर देख!",
     "spokenHindi": "अब तक सिर्फ़ आराम से खेल रहा था लाडले — अब असली ज़ोर देख!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__comeback_00.mp3",
-    "byteLength": 34560
+    "byteLength": 34848
   },
   {
     "dialogueId": "mnoj__comeback_01",
@@ -2893,7 +3495,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "शेर थोड़ा पीछे हटे तो छलाँग और लंबी होती है — संभल जा!",
     "spokenHindi": "शेर थोड़ा पीछे हटे तो छलाँग और लंबी होती है — संभल जा!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__comeback_01.mp3",
-    "byteLength": 34416
+    "byteLength": 34704
   },
   {
     "dialogueId": "mnoj__comeback_02",
@@ -2907,7 +3509,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "गुर्जर हार मानने वालों में से नहीं है लाडले — अब देख पलटवार!",
     "spokenHindi": "गुरजर हार मानने वालों में से नहीं है लाडले — अब देख पलटवार!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__comeback_02.mp3",
-    "byteLength": 33552
+    "byteLength": 33840
+  },
+  {
+    "dialogueId": "mnoj__comeback_03",
+    "fighterId": "MNOJ",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "comeback"
+    ],
+    "text": "Khet ki mitti mein pale hain... tere jaise bahut dekhe!",
+    "hindi": "खेत की मिट्टी में पले हैं... तेरे जैसे बहुत देखे!",
+    "spokenHindi": "खेत की मिट्टी में पले हैं... तेरे जैसे बहुत देखे!",
+    "assetUrl": "/audio/dialogues/mnoj/mnoj__comeback_03.mp3",
+    "byteLength": 37584
   },
   {
     "dialogueId": "mnoj__taunt_00",
@@ -2921,7 +3537,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "इतना उछल क्यों रहा है लाडले? ज़मीन गरम लग रही है क्या?",
     "spokenHindi": "इतना उछल क्यों रहा है लाडले? ज़मीन गरम लग रही है क्या?",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__taunt_00.mp3",
-    "byteLength": 36144
+    "byteLength": 36576
   },
   {
     "dialogueId": "mnoj__taunt_01",
@@ -2935,7 +3551,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "तेरा कॉम्बो देख के मुझे दोपहर की नींद आ रही है भाई!",
     "spokenHindi": "तेरा कॉम्बो देख के मुझे दोपहर की नींद आ रही है भाई!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__taunt_01.mp3",
-    "byteLength": 30240
+    "byteLength": 30528
   },
   {
     "dialogueId": "mnoj__taunt_02",
@@ -2949,7 +3565,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "थोड़ा दूध बादाम पी के आना अगली बार, अभी बहुत हल्का है तू!",
     "spokenHindi": "थोड़ा दूध बादाम पी के आना अगली बार, अभी बहुत हल्का है तू!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__taunt_02.mp3",
-    "byteLength": 34560
+    "byteLength": 34992
+  },
+  {
+    "dialogueId": "mnoj__taunt_03",
+    "fighterId": "MNOJ",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "taunt"
+    ],
+    "text": "Itna mat akad, hawa nikal jaayegi!",
+    "hindi": "इतना मत अकड़, हवा निकल जाएगी!",
+    "spokenHindi": "इतना मत अकड़, हवा निकल जाएगी!",
+    "assetUrl": "/audio/dialogues/mnoj/mnoj__taunt_03.mp3",
+    "byteLength": 21456
   },
   {
     "dialogueId": "mnoj__victory_00",
@@ -2963,7 +3593,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "गुर्जर ही कह दे लाडला, बजरी माफिया! शांत, सॉलिड, और पूरी इज़्ज़त के साथ जीत!",
     "spokenHindi": "गुरजर ही कह दे लाडला, बजरी माफिया! शांत, सॉलिड, और पूरी इज़्ज़त के साथ जीत!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__victory_00.mp3",
-    "byteLength": 48816
+    "byteLength": 49248
   },
   {
     "dialogueId": "mnoj__victory_01",
@@ -2977,7 +3607,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बोला था ना लाडले — पाँच मिनट भी नहीं लगे। अगला बुलाओ!",
     "spokenHindi": "बोला था ना लाडले — पाँच मिनट भी नहीं लगे। अगला बुलाओ!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__victory_01.mp3",
-    "byteLength": 36720
+    "byteLength": 37152
   },
   {
     "dialogueId": "mnoj__victory_02",
@@ -2991,7 +3621,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब जा के थोड़ा आराम कर और देसी घी के पराठे खा के वापस आना!",
     "spokenHindi": "अब जा के थोड़ा आराम कर और देसी घी के पराठे खा के वापस आना!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__victory_02.mp3",
-    "byteLength": 35712
+    "byteLength": 36144
   },
   {
     "dialogueId": "mnoj__defeat_00",
@@ -3005,7 +3635,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "वाह लाडले! मान गए, आज तू पूरी तैयारी करके आया था!",
     "spokenHindi": "वाह लाडले! मान गए, आज तू पूरी तैयारी करके आया था!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__defeat_00.mp3",
-    "byteLength": 38736
+    "byteLength": 39168
   },
   {
     "dialogueId": "mnoj__defeat_01",
@@ -3019,7 +3649,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चलो, आज तूने दिल जीत लिया — पर रीमैच में पूरा हिसाब होगा!",
     "spokenHindi": "चलो, आज तूने दिल जीत लिया — पर रीमैच में पूरा हिसाब होगा!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__defeat_01.mp3",
-    "byteLength": 33696
+    "byteLength": 34128
   },
   {
     "dialogueId": "mnoj__defeat_02",
@@ -3033,7 +3663,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अच्छा खेला भाई! अगली बार डबल ज़ोर के साथ मैदान में मिलेंगे!",
     "spokenHindi": "अच्छा खेला भाई! अगली बार डबल ज़ोर के साथ मैदान में मिलेंगे!",
     "assetUrl": "/audio/dialogues/mnoj/mnoj__defeat_02.mp3",
-    "byteLength": 39600
+    "byteLength": 40032
   },
   {
     "dialogueId": "ballu-mama__intro_00",
@@ -3049,7 +3679,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "सारे एनिमे और पोकेमोन देख रखे हैं। कब कौन सा अटैक लगाऊँगा पता भी नहीं चलेगा।",
     "spokenHindi": "सारे एनिमे और पोकेमोन देख रखे हैं। कब कौन सा अटैक लगाऊँगा पता भी नहीं चलेगा।",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__intro_00.mp3",
-    "byteLength": 51552
+    "byteLength": 52560
   },
   {
     "dialogueId": "ballu-mama__intro_01",
@@ -3063,7 +3693,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "आजा भांजे! मामा का नया सीज़न आज लाइव रिलीज़ हो रहा है!",
     "spokenHindi": "आजा भांजे! मामा का नया सीज़न आज लाइव रिलीज़ हो रहा है!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__intro_01.mp3",
-    "byteLength": 39456
+    "byteLength": 40320
   },
   {
     "dialogueId": "ballu-mama__intro_02",
@@ -3077,7 +3707,35 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "सुबह चाय के साथ चार एपिसोड ख़त्म किए हैं — अब तेरा चैप्टर क्लोज़!",
     "spokenHindi": "सुबह चाय के साथ चार एपिसोड ख़त्म किए हैं — अब तेरा चैप्टर क्लोज़!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__intro_02.mp3",
-    "byteLength": 35424
+    "byteLength": 36144
+  },
+  {
+    "dialogueId": "ballu-mama__intro_03",
+    "fighterId": "BALLU MAMA",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Beta, tera muqabla mama se hai... koi cartoon nahi!",
+    "hindi": "बेटा, तेरा मुकाबला मामा से है... कोई cartoon नहीं!",
+    "spokenHindi": "बेटा, तेरा मुकाबला मामा से है... कोई cartoon नहीं!",
+    "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__intro_03.mp3",
+    "byteLength": 37440
+  },
+  {
+    "dialogueId": "ballu-mama__intro_04",
+    "fighterId": "BALLU MAMA",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "intro"
+    ],
+    "text": "Darshil beta, tension mat le... mama aa gaye!",
+    "hindi": "Darshil बेटा, tension मत ले... मामा आ गए!",
+    "spokenHindi": "Darshil बेटा, tension मत ले... मामा आ गए!",
+    "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__intro_04.mp3",
+    "byteLength": 30960
   },
   {
     "dialogueId": "ballu-mama__matchStart_00",
@@ -3091,7 +3749,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "ओये, ओपनिंग सॉन्ग स्किप मत करना — पहला मुक्का वहीं से आएगा!",
     "spokenHindi": "ओये, ओपनिंग सॉन्ग स्किप मत करना — पहला मुक्का वहीं से आएगा!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__matchStart_00.mp3",
-    "byteLength": 31824
+    "byteLength": 32544
   },
   {
     "dialogueId": "ballu-mama__matchStart_01",
@@ -3105,7 +3763,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "गेस कर लेफ्ट आएगा या राइट! स्पॉयलर अलर्ट — दोनों लगने वाले हैं!",
     "spokenHindi": "गेस कर लेफ्ट आएगा या राइट! स्पॉयलर अलर्ट — दोनों लगने वाले हैं!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__matchStart_01.mp3",
-    "byteLength": 40896
+    "byteLength": 41760
   },
   {
     "dialogueId": "ballu-mama__matchStart_02",
@@ -3119,7 +3777,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चलो शुरू करते हैं! आज का बॉस फाइट बिल्कुल आउट ऑफ़ सिलेबस है!",
     "spokenHindi": "चलो शुरू करते हैं! आज का बॉस फाइट बिल्कुल आउट ऑफ़ सिलेबस है!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__matchStart_02.mp3",
-    "byteLength": 43488
+    "byteLength": 44352
   },
   {
     "dialogueId": "ballu-mama__attack_00",
@@ -3133,7 +3791,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "सरप्राइज़ पंच! यह वाला सीक्रेट मूव था!",
     "spokenHindi": "सरप्राइज़ पंच! यह वाला सीक्रेट मूव था!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__attack_00.mp3",
-    "byteLength": 29232
+    "byteLength": 29808
   },
   {
     "dialogueId": "ballu-mama__attack_01",
@@ -3147,7 +3805,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "लेफ्ट दिखा के राइट — कैसा लगा मामा का प्लॉट ट्विस्ट?",
     "spokenHindi": "लेफ्ट दिखा के राइट — कैसा लगा मामा का प्लॉट ट्विस्ट?",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__attack_01.mp3",
-    "byteLength": 25488
+    "byteLength": 26064
   },
   {
     "dialogueId": "ballu-mama__attack_02",
@@ -3161,7 +3819,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक और स्पेशल वार, बिना किसी वॉर्निंग के!",
     "spokenHindi": "एक और स्पेशल वार, बिना किसी वॉर्निंग के!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__attack_02.mp3",
-    "byteLength": 23616
+    "byteLength": 24048
   },
   {
     "dialogueId": "ballu-mama__combo_00",
@@ -3175,7 +3833,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "एक, दो, तीन — यह है मामा का ट्रिपल-एलिमेंट कॉम्बो!",
     "spokenHindi": "एक, दो, तीन — यह है मामा का ट्रिपल-एलिमेंट कॉम्बो!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__combo_00.mp3",
-    "byteLength": 27504
+    "byteLength": 27936
   },
   {
     "dialogueId": "ballu-mama__combo_01",
@@ -3189,7 +3847,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "पहला पंच, दूसरी किक, और तीसरा फुल सस्पेंस धमाका!",
     "spokenHindi": "पहला पंच, दूसरी किक, और तीसरा फुल सस्पेंस धमाका!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__combo_01.mp3",
-    "byteLength": 29520
+    "byteLength": 30096
   },
   {
     "dialogueId": "ballu-mama__combo_02",
@@ -3203,7 +3861,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अभी तो सिर्फ़ ट्रेलर दिखाया है, पूरी पिक्चर अभी बाकी है!",
     "spokenHindi": "अभी तो सिर्फ़ ट्रेलर दिखाया है, पूरी पिक्चर अभी बाकी है!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__combo_02.mp3",
-    "byteLength": 32832
+    "byteLength": 33408
   },
   {
     "dialogueId": "ballu-mama__reaction_00",
@@ -3217,7 +3875,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे वाह! बढ़िया शॉट था, पर मेरे पास अभी दूसरा फ़ॉर्म बाकी है!",
     "spokenHindi": "अरे वाह! बढ़िया शॉट था, पर मेरे पास अभी दूसरा फ़ॉर्म बाकी है!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__reaction_00.mp3",
-    "byteLength": 42336
+    "byteLength": 43200
   },
   {
     "dialogueId": "ballu-mama__reaction_01",
@@ -3231,7 +3889,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अच्छा, फ़िलर एपिसोड वाला पंच मार दिया! अब मेन एपिसोड देख!",
     "spokenHindi": "अच्छा, फ़िलर एपिसोड वाला पंच मार दिया! अब मेन एपिसोड देख!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__reaction_01.mp3",
-    "byteLength": 39024
+    "byteLength": 39744
   },
   {
     "dialogueId": "ballu-mama__reaction_02",
@@ -3245,7 +3903,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "थोड़ा ज़ोर और लगा भाई, इतने में तो मामा की चाय भी नहीं छलकी!",
     "spokenHindi": "थोड़ा ज़ोर और लगा भाई, इतने में तो मामा की चाय भी नहीं छलकी!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__reaction_02.mp3",
-    "byteLength": 33408
+    "byteLength": 34128
   },
   {
     "dialogueId": "ballu-mama__special_01",
@@ -3259,7 +3917,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अब देख आख़िरी एपिसोड का क्लिफ़हैंगर — बल्लू मामा प्लॉट ट्विस्ट!",
     "spokenHindi": "अब देख आख़िरी एपिसोड का क्लिफ़हैंगर — बल्लू मामा प्लॉट ट्विस्ट!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__special_01.mp3",
-    "byteLength": 30960
+    "byteLength": 31680
   },
   {
     "dialogueId": "ballu-mama__special_02",
@@ -3273,7 +3931,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "गार्ड तोड़ने वाला सीक्रेट टेक्नीक — बल्लू मामा प्लॉट ट्विस्ट!",
     "spokenHindi": "गार्ड तोड़ने वाला सीक्रेट टेक्नीक — बल्लू मामा प्लॉट ट्विस्ट!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__special_02.mp3",
-    "byteLength": 28800
+    "byteLength": 29376
+  },
+  {
+    "dialogueId": "ballu-mama__special_03",
+    "fighterId": "BALLU MAMA",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "special"
+    ],
+    "text": "Aaj toh mama ka Pokémon mode ON hai!",
+    "hindi": "आज तो मामा का Pokémon mode ON है!",
+    "spokenHindi": "आज तो मामा का Pokémon mode ON है!",
+    "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__special_03.mp3",
+    "byteLength": 25632
   },
   {
     "dialogueId": "ballu-mama__comeback_00",
@@ -3287,7 +3959,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हीरो की एंट्री हमेशा आख़िरी मिनट में होती है — अब देख मामा का कमबैक!",
     "spokenHindi": "हीरो की एंट्री हमेशा आख़िरी मिनट में होती है — अब देख मामा का कमबैक!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__comeback_00.mp3",
-    "byteLength": 36144
+    "byteLength": 36720
   },
   {
     "dialogueId": "ballu-mama__comeback_01",
@@ -3301,7 +3973,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "पावर बार कम हुआ है, दिमाग का टर्बो मोड अब ऑन हुआ है!",
     "spokenHindi": "पावर बार कम हुआ है, दिमाग का टर्बो मोड अब ऑन हुआ है!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__comeback_01.mp3",
-    "byteLength": 33552
+    "byteLength": 34272
   },
   {
     "dialogueId": "ballu-mama__comeback_02",
@@ -3315,7 +3987,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अभी गेम पलटने वाला है, बस आँखें मत झपकाना!",
     "spokenHindi": "अभी गेम पलटने वाला है, बस आँखें मत झपकाना!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__comeback_02.mp3",
-    "byteLength": 27216
+    "byteLength": 27648
+  },
+  {
+    "dialogueId": "ballu-mama__comeback_03",
+    "fighterId": "BALLU MAMA",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "comeback"
+    ],
+    "text": "Arre beta, mama abhi baaki hain!",
+    "hindi": "अरे बेटा, मामा अभी बाकी हैं!",
+    "spokenHindi": "अरे बेटा, मामा अभी बाकी हैं!",
+    "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__comeback_03.mp3",
+    "byteLength": 22608
   },
   {
     "dialogueId": "ballu-mama__taunt_00",
@@ -3329,7 +4015,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे भाई इतना प्रेडिक्टेबल मत बन, तेरा अगला मूव मैं कल ही देख चुका हूँ!",
     "spokenHindi": "अरे भाई इतना प्रेडिक्टेबल मत बन, तेरा अगला मूव मैं कल ही देख चुका हूँ!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__taunt_00.mp3",
-    "byteLength": 36144
+    "byteLength": 36864
   },
   {
     "dialogueId": "ballu-mama__taunt_01",
@@ -3343,7 +4029,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "मामा से पंगा लेने से पहले कम से कम पाँच सौ एपिसोड देख के आना था!",
     "spokenHindi": "मामा से पंगा लेने से पहले कम से कम पाँच सौ एपिसोड देख के आना था!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__taunt_01.mp3",
-    "byteLength": 36720
+    "byteLength": 37440
   },
   {
     "dialogueId": "ballu-mama__taunt_02",
@@ -3357,7 +4043,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "तेरा गार्ड इतना स्लो खुलता है जैसे पुराने टीवी का रिमोट!",
     "spokenHindi": "तेरा गार्ड इतना स्लो खुलता है जैसे पुराने टीवी का रिमोट!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__taunt_02.mp3",
-    "byteLength": 30816
+    "byteLength": 31392
   },
   {
     "dialogueId": "ballu-mama__victory_00",
@@ -3371,7 +4057,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "बोला था ना — कब कौन सा अटैक लगेगा पता भी नहीं चलेगा! मामा जीत गया!",
     "spokenHindi": "बोला था ना — कब कौन सा अटैक लगेगा पता भी नहीं चलेगा! मामा जीत गया!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__victory_00.mp3",
-    "byteLength": 43056
+    "byteLength": 43920
   },
   {
     "dialogueId": "ballu-mama__victory_01",
@@ -3385,7 +4071,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "नेक्स्ट सीज़न में फिर मिलेंगे! अब जा के थोड़ा आराम कर ले!",
     "spokenHindi": "नेक्स्ट सीज़न में फिर मिलेंगे! अब जा के थोड़ा आराम कर ले!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__victory_01.mp3",
-    "byteLength": 34560
+    "byteLength": 35280
   },
   {
     "dialogueId": "ballu-mama__victory_02",
@@ -3399,7 +4085,21 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "हैप्पी एंडिंग हो गई भाई — और सारे पॉइंट्स मामा के नाम!",
     "spokenHindi": "हैप्पी एंडिंग हो गई भाई — और सारे पॉइंट्स मामा के नाम!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__victory_02.mp3",
-    "byteLength": 29376
+    "byteLength": 29952
+  },
+  {
+    "dialogueId": "ballu-mama__victory_03",
+    "fighterId": "BALLU MAMA",
+    "gender": "male",
+    "neuralVoice": "hi-IN-MadhurNeural",
+    "categories": [
+      "victory"
+    ],
+    "text": "Mama ka experience hai beta... Google par nahi milega!",
+    "hindi": "मामा का experience है बेटा... Google पर नहीं मिलेगा!",
+    "spokenHindi": "मामा का experience है बेटा... Google पर नहीं मिलेगा!",
+    "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__victory_03.mp3",
+    "byteLength": 34128
   },
   {
     "dialogueId": "ballu-mama__defeat_00",
@@ -3413,7 +4113,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "अरे वाह! तूने तो सीक्रेट एंडिंग अनलॉक कर ली — मान गया यार!",
     "spokenHindi": "अरे वाह! तूने तो सीक्रेट एंडिंग अनलॉक कर ली — मान गया यार!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__defeat_00.mp3",
-    "byteLength": 35712
+    "byteLength": 36432
   },
   {
     "dialogueId": "ballu-mama__defeat_01",
@@ -3427,7 +4127,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "यह बस पार्ट वन था! पार्ट टू में मामा नया अटैक लेके आएगा!",
     "spokenHindi": "यह बस पार्ट वन था! पार्ट टू में मामा नया अटैक लेके आएगा!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__defeat_01.mp3",
-    "byteLength": 37296
+    "byteLength": 38016
   },
   {
     "dialogueId": "ballu-mama__defeat_02",
@@ -3441,7 +4141,7 @@ export const DIALOGUE_AUDIO_ENTRIES: readonly DialogueAudioEntry[] = [
     "hindi": "चाय ठंडी होने से पहले एक और रीमैच लगा, अभी असली फ़ॉर्म बाकी है!",
     "spokenHindi": "चाय ठंडी होने से पहले एक और रीमैच लगा, अभी असली फ़ॉर्म बाकी है!",
     "assetUrl": "/audio/dialogues/ballu-mama/ballu-mama__defeat_02.mp3",
-    "byteLength": 39456
+    "byteLength": 40176
   }
 ] as const;
 

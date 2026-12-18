@@ -197,13 +197,15 @@ export class PreviewRenderer {
     const headPos = new THREE.Vector3();
     rig.head.getWorldPosition(headPos);
 
-    const camera = new THREE.PerspectiveCamera(27, width / height, 0.1, 30);
+    // Pull back slightly and center on the head/upper-collar so tall hair, glasses,
+    // foreheads, and chins remain 100% uncropped on every character portrait card.
+    const camera = new THREE.PerspectiveCamera(28, width / height, 0.1, 30);
     camera.position.set(
       headPos.x + 0.16 * scale,
-      headPos.y - 0.01 * scale,
-      headPos.z + 1.44 * scale,
+      headPos.y + 0.015 * scale,
+      headPos.z + 1.72 * scale,
     );
-    camera.lookAt(headPos.x, headPos.y - 0.045 * scale, headPos.z);
+    camera.lookAt(headPos.x, headPos.y - 0.025 * scale, headPos.z);
 
     const dataUrl = this.captureTargetToDataUrl(
       renderer,

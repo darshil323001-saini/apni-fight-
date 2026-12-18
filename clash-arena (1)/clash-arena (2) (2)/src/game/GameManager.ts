@@ -81,6 +81,8 @@ export class GameManager extends xb.Script {
   private maxCombo = 0;
   private p1ComebackTriggered = false;
   private p2ComebackTriggered = false;
+  private firstHitTriggered = false;
+  private dominanceTriggered = false;
   private popupCounter = 1;
 
   // Runtime & software WebGL guard
@@ -533,12 +535,20 @@ export class GameManager extends xb.Script {
     this.onScreenChangeListeners.forEach((cb) => cb('ACTIVE_MATCH'));
     this.emitSnapshot();
 
+    this.audioManager.playSFX('entrance');
+
     // Two-character Hindi banter exchange at match start: P1 intro -> P2 witty reply!
     this.dialogueManager.trigger(this.selectedP1, 'intro', {
+      opponentId: this.selectedP2,
+      preferredTags: ['entrance', 'boss'],
+      triggerReason: 'match-intro',
       followUp: {
         fighterId: this.selectedP2,
         category: 'matchStart',
         delayMs: 360,
+        opponentId: this.selectedP1,
+        preferredTags: ['matchStart', 'darshilLink'],
+        triggerReason: 'match-start-reply',
       },
     });
   }
@@ -559,6 +569,8 @@ export class GameManager extends xb.Script {
     this.winnerSlot = 0;
     this.p1ComebackTriggered = false;
     this.p2ComebackTriggered = false;
+    this.firstHitTriggered = false;
+    this.dominanceTriggered = false;
     this.roundBannerText =
       this.gameMode === 'TRAINING'
         ? 'TRAINING MODE'
@@ -567,9 +579,17 @@ export class GameManager extends xb.Script {
           : `ROUND ${this.roundNumber}`;
 
     if (this.roundNumber === 2) {
-      this.dialogueManager.trigger(this.selectedP2, 'matchStart');
+      this.dialogueManager.trigger(this.selectedP2, 'matchStart', {
+        opponentId: this.selectedP1,
+        preferredTags: ['matchStart', 'darshilLink'],
+        triggerReason: 'round-2-start',
+      });
     } else if (this.roundNumber === 3) {
-      this.dialogueManager.trigger(this.selectedP1, 'comeback');
+      this.dialogueManager.trigger(this.selectedP1, 'comeback', {
+        opponentId: this.selectedP2,
+        preferredTags: ['comeback'],
+        triggerReason: 'final-round-comeback',
+      });
     }
   }
 
@@ -826,8 +846,9 @@ export class GameManager extends xb.Script {
       this.particleSystem.spawnDust(fighter.x, 0, 0, 5);
     }
     if (res.triggeredSpecial) {
+      const opponent = fighter.slot === 1 ? this.p2 : this.p1;
       this.audioManager.playMegaSFX(fighter.config.megaMove.sfxStyle);
-      this.specialBannerText = `MEGA MOVE — ${fighter.config.name}: ${fighter.config.megaMove.name}!`;
+      this.specialBannerText = `MEGA MOVE — ${fighter.config.displayName}: ${fighter.config.megaMove.name}!`;
       this.specialBannerColor = fighter.config.accentHex;
       this.specialBannerTimer = 1.75;
       this.cameraManager.triggerSpecialFocus(fighter.x);
@@ -839,12 +860,16 @@ export class GameManager extends xb.Script {
       );
       this.arenaManager.triggerCrowdCheer(1.0);
       this.dialogueManager.trigger(fighter.config.id, 'special', {
-        forceSignature: Math.random() < 0.65,
+        forceSignature: Math.random() < 0.52,
+        opponentId: opponent.config.id,
+        preferredTags: ['special', 'boss', 'pokemon'],
+        triggerReason: 'special-move',
       });
       this.vibrate(45);
     } else if (res.triggeredMainMove) {
+      const opponent = fighter.slot === 1 ? this.p2 : this.p1;
       this.audioManager.playSFX('main_move');
-      this.specialBannerText = `${fighter.config.name}: ${fighter.config.mainMove.name}!`;
+      this.specialBannerText = `${fighter.config.displayName}: ${fighter.config.mainMove.name}!`;
       this.specialBannerColor = fighter.config.accentHex;
       this.specialBannerTimer = 1.15;
       this.particleSystem.spawnMainMoveBurst(
@@ -855,7 +880,11 @@ export class GameManager extends xb.Script {
         fighter.facing,
       );
       this.arenaManager.triggerCrowdCheer(0.65);
-      this.dialogueManager.trigger(fighter.config.id, 'attack');
+      this.dialogueManager.trigger(fighter.config.id, 'attack', {
+        opponentId: opponent.config.id,
+        preferredTags: ['heavyHit'],
+        triggerReason: 'main-move',
+      });
       this.vibrate(24);
     } else if (res.startedAttack === 'punch' || res.startedAttack === 'kick') {
       this.audioManager.playSFX('whiff');
@@ -963,22 +992,51 @@ export class GameManager extends xb.Script {
       }
       this.vibrate(hit.isComboFinisher ? [18, 22, 34] : heavyHit ? 24 : 16);
 
-      // Rich two-character conversational Hindi banter during combat!
-      if (hit.attackerCombo >= 3) {
+      // Smart contextual two-character Hindi banter during combat!
+      if (!this.firstHitTriggered) {
+        this.firstHitTriggered = true;
+        this.dialogueManager.trigger(attacker.config.id, 'attack', {
+          opponentId: defender.config.id,
+          preferredTags: ['firstHit', 'boss'],
+          triggerReason: 'first-hit',
+        });
+      } else if (
+        !this.dominanceTriggered &&
+        defender.health > 0 &&
+        attacker.health >= defender.health + 35
+      ) {
+        this.dominanceTriggered = true;
+        this.dialogueManager.trigger(attacker.config.id, 'taunt', {
+          opponentId: defender.config.id,
+          preferredTags: ['dominating'],
+          triggerReason: 'dominating-lead',
+        });
+      } else if (hit.attackerCombo >= 3) {
         this.dialogueManager.trigger(attacker.config.id, 'combo', {
+          opponentId: defender.config.id,
+          preferredTags: ['combo'],
+          triggerReason: 'combo-3plus',
           followUp: {
             fighterId: defender.config.id,
             category: 'reaction',
             delayMs: 320,
+            opponentId: attacker.config.id,
+            triggerReason: 'combo-reaction',
           },
         });
-      } else if (Math.random() < 0.22) {
-        this.dialogueManager.trigger(attacker.config.id, 'attack');
+      } else if (Math.random() < (heavyHit ? 0.34 : 0.22)) {
+        this.dialogueManager.trigger(attacker.config.id, 'attack', {
+          opponentId: defender.config.id,
+          preferredTags: heavyHit ? ['heavyHit'] : undefined,
+          triggerReason: heavyHit ? 'heavy-hit' : 'clean-attack',
+        });
       } else if (Math.random() < 0.28) {
-        this.dialogueManager.trigger(
-          defender.config.id,
-          Math.random() < 0.6 ? 'reaction' : 'taunt',
-        );
+        const reactCat = Math.random() < 0.6 ? 'reaction' : 'taunt';
+        this.dialogueManager.trigger(defender.config.id, reactCat, {
+          opponentId: attacker.config.id,
+          preferredTags: reactCat === 'reaction' ? ['reaction'] : undefined,
+          triggerReason: reactCat === 'reaction' ? 'hit-reaction' : 'counter-taunt',
+        });
       }
 
       // Low-health comeback declaration (< 30% HP)
@@ -989,7 +1047,11 @@ export class GameManager extends xb.Script {
         defender.health < defender.maxHealth * 0.3
       ) {
         this.p1ComebackTriggered = true;
-        this.dialogueManager.trigger(defender.config.id, 'comeback');
+        this.dialogueManager.trigger(defender.config.id, 'comeback', {
+          opponentId: attacker.config.id,
+          preferredTags: ['comeback', 'lowHealth'],
+          triggerReason: 'low-health-comeback',
+        });
       } else if (
         defender.slot === 2 &&
         !this.p2ComebackTriggered &&
@@ -997,12 +1059,16 @@ export class GameManager extends xb.Script {
         defender.health < defender.maxHealth * 0.3
       ) {
         this.p2ComebackTriggered = true;
-        this.dialogueManager.trigger(defender.config.id, 'comeback');
+        this.dialogueManager.trigger(defender.config.id, 'comeback', {
+          opponentId: attacker.config.id,
+          preferredTags: ['comeback', 'lowHealth'],
+          triggerReason: 'low-health-comeback',
+        });
       }
     }
 
     this.xrModule.updateSpatialStatus(
-      `${this.p1.config.name} ${Math.round(this.p1.health)} HP  vs  ${this.p2.config.name} ${Math.round(this.p2.health)} HP`,
+      `${this.p1.config.displayName} ${Math.round(this.p1.health)} HP  vs  ${this.p2.config.displayName} ${Math.round(this.p2.health)} HP`,
     );
     this.emitSnapshot();
   }
@@ -1036,11 +1102,15 @@ export class GameManager extends xb.Script {
 
     if (this.p1Rounds >= ROUNDS_TO_WIN || this.p2Rounds >= ROUNDS_TO_WIN) {
       this.matchWinnerSlot = this.p1Rounds >= ROUNDS_TO_WIN ? 1 : 2;
-      this.roundBannerText = `${winnerFighter.config.name} WINS!`;
+      this.roundBannerText = `${winnerFighter.config.displayName} WINS!`;
       this.audioManager.playSFX(
         this.matchWinnerSlot === 1 ? 'victory' : 'defeat',
       );
-      this.dialogueManager.trigger(winnerFighter.config.id, 'victory');
+      this.dialogueManager.trigger(winnerFighter.config.id, 'victory', {
+        opponentId: loserFighter.config.id,
+        preferredTags: ['victory'],
+        triggerReason: 'match-victory',
+      });
 
       if (this.gameMode === 'TOURNAMENT') {
         this.tournamentManager.recordPlayerMatchResult(
@@ -1053,10 +1123,14 @@ export class GameManager extends xb.Script {
     } else {
       this.roundBannerText =
         this.matchTimer <= 0
-          ? `TIME UP! ${winnerFighter.config.name} TAKES ROUND ${this.roundNumber}`
-          : `K.O.! ${winnerFighter.config.name} WINS ROUND ${this.roundNumber}`;
+          ? `TIME UP! ${winnerFighter.config.displayName} TAKES ROUND ${this.roundNumber}`
+          : `K.O.! ${winnerFighter.config.displayName} WINS ROUND ${this.roundNumber}`;
       this.roundEndTimer = 2.8;
-      this.dialogueManager.trigger(loserFighter.config.id, 'defeat');
+      this.dialogueManager.trigger(loserFighter.config.id, 'defeat', {
+        opponentId: winnerFighter.config.id,
+        preferredTags: ['defeat', 'loss'],
+        triggerReason: 'round-defeat',
+      });
       this.screenState = 'ROUND_RESULT';
       this.onScreenChangeListeners.forEach((cb) => cb('ROUND_RESULT'));
     }

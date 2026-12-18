@@ -82,6 +82,8 @@ export interface DialogueLine {
   hindi: string;
   /** Optional phonetic Devanagari override sent ONLY to TTS for smooth natural pronunciation */
   ttsHindi?: string;
+  /** Optional contextual tags used by the Smart Combat Dialogue System */
+  tags?: string[];
 }
 
 export interface FighterDialogueLibrary {
@@ -198,6 +200,7 @@ export interface FighterVoiceProfile {
 export interface FighterConfig {
   id: FighterId;
   name: FighterId;
+  displayName: string;
   title: string;
   gender: 'male' | 'female';
   role: string;
@@ -305,6 +308,7 @@ export interface ActiveSubtitle {
   dialogueId?: string;
   assetUrl?: string;
   gender?: 'male' | 'female';
+  triggerReason?: string;
   text: string;
   hindi: string;
   accentHex: string;
